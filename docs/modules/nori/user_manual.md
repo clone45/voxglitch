@@ -4,19 +4,19 @@
 
 ## Overview
 
-Nori is a preset synthesizer. You can select a sound using two knobs and play it immediately. The presets include sounds such as marimbas, wobble basses, choirs, drones and sitars.
+Nori is a preset synthesizer. You can select a sound with two knobs and play it immediately. The presets include marimbas, wobble basses, choirs, drones and sitars.
 
-Nori contains **31 synthesis engines**, including analog-style subtractive synthesis, FM, wavetable synthesis, physical models of strings, winds and struck objects, vocal synthesis, wave sequencing, and more. Nori includes **537 presets** organized into **12 banks**. Each preset selects an engine and sets its parameters. Each engine has its own set of controls on Nori's screen. You can use the presets as they are or adjust their parameters.
+Nori contains **31 synthesis engines**, including analog-style subtractive synthesis, FM, wavetable synthesis, physical models of strings, winds and struck objects, vocal synthesis, wave sequencing, and others. Nori includes **537 presets** organized into **12 banks**. Each preset selects a synthesis engine and specifies its parameter values. Each engine has its own set of controls on Nori's screen. You can use the presets without modification or adjust their parameters.
 
-Nori is polyphonic. It accepts notes from a polyphonic cable, its built-in keyboard, or both simultaneously. It also has two assignable modulation inputs, **P1** and **P2**, which can control almost any parameter on the screen.
+Nori supports polyphonic playback through a polyphonic cable, its built-in keyboard, or both simultaneously. It has two assignable modulation inputs, **P1** and **P2**, which can control almost any parameter on the screen.
 
 ## Quick Start
 
-1. Add Nori to your patch. The screen briefly displays a splash screen before showing the first preset. (Click the screen to skip the splash screen.)
+1. Add Nori to your patch. A splash screen appears briefly before the first preset is displayed. (Click the screen to skip the splash screen.)
 2. Patch **LEFT** and **RIGHT** to your audio interface.
-3. Click the keys on Nori's keyboard. You should hear the first preset.
+3. Click the keys on Nori's keyboard to hear the first preset.
 4. Use **BANK** to select a category (Bass, Keys, Pads and so on) and **PRESET** to select a sound within that category. The top line of the screen displays the current bank and preset, for example `PADS 27/62: GLASS CATHEDRAL`.
-5. To play Nori from other modules in your patch, connect a polyphonic **V/Oct** cable to **PITCH** and a matching **gate** cable to **GATE**. If you use a MIDI-CV module, set it to polyphonic mode and connect its pitch and gate outputs to these inputs. Patch its velocity output into **VEL** if you want to use velocity.
+5. To play Nori from other modules in your patch, connect a polyphonic **V/Oct** cable to **PITCH** and a matching **gate** cable to **GATE**. If you use a MIDI-CV module, set it to polyphonic mode and connect its pitch and gate outputs to these inputs. Connect its velocity output to **VEL** if you want to use velocity.
 
 The remaining sections explain how to use the screen, configure P1/P2 routing, save sounds, and use each synthesis engine.
 
@@ -24,7 +24,7 @@ The remaining sections explain how to use the screen, configure P1/P2 routing, s
 
 ## The panel
 
-The following table lists the controls and ports along the top of the panel, from left to right.
+The following table describes the controls and ports along the top of the panel, from left to right.
 
 | Control | What it does |
 |---|---|
@@ -33,27 +33,27 @@ The following table lists the controls and ports along the top of the panel, fro
 | **PITCH** | Polyphonic 1 V/octave pitch input. |
 | **GATE** | Polyphonic gate input, with one note per channel. |
 | **VEL** | Polyphonic velocity input, 0 to 10 V. |
-| **P1**, **P2** | Two assignable inputs for control voltages or triggers. Use the **ROUTING** button on the screen to select what they control. |
+| **P1**, **P2** | Two assignable inputs for control voltages or triggers. Use the **ROUTING** button on the screen to assign these inputs to parameters. |
 | **LEFT**, **RIGHT** | Stereo audio outputs. |
 
-The **screen** and the **keyboard** are located below these controls and ports.
+The **screen** and **keyboard** are below these controls and ports.
 
 ### Inputs and outputs
 
-- **PITCH** (1 V/oct, polyphonic): Each pitch channel corresponds to the same channel on GATE. 0 V corresponds to middle C (C4).
-- **GATE** (gate, polyphonic): A note starts when its channel rises above 1 V and ends when it falls below 0.1 V. The input supports up to 16 channels.
-- **VEL** (0 to 10 V, polyphonic): 10 V corresponds to full velocity. A mono cable sets the same velocity for every channel. When the input is unpatched, every note plays at full velocity. The effect of velocity depends on the engine. It usually affects loudness and brightness, but it can also control mallet strike force or breath attack.
+- **PITCH** (1 V/oct, polyphonic): Each pitch channel corresponds to the same channel on GATE. A voltage of 0 V corresponds to middle C (C4).
+- **GATE** (gate, polyphonic): A note starts when the voltage on its channel rises above 1 V and ends when it falls below 0.1 V. The input supports up to 16 channels.
+- **VEL** (0 to 10 V, polyphonic): A voltage of 10 V corresponds to full velocity. A mono cable supplies the same velocity to every channel. When the input is unpatched, every note plays at full velocity. The effect of velocity varies by engine. Velocity usually controls loudness and brightness, but it can also control mallet strike force or breath attack.
 - **P1**, **P2** (any voltage, mono): See [Modulating with P1 and P2](#modulating-with-p1-and-p2). If you connect a polyphonic cable, Nori uses only the first channel.
-- **LEFT**, **RIGHT** (audio, stereo): These outputs produce a signal of a few volts for a typical note. A safety limiter gradually reduces signals above 8 V to prevent peaks from exceeding 10 V.
+- **LEFT**, **RIGHT** (audio, stereo): The output signal for a typical note is a few volts. A safety limiter gradually reduces signals above 8 V to prevent peaks from exceeding 10 V.
 
 ### The keyboard
 
-The keyboard covers two octaves, from C3 to C5 inclusive. Click a key to play it.
+The keyboard has a range of two octaves, from C3 to C5 inclusive. Click a key to play a note.
 
-- **Velocity**: The position at which you click a key determines the note's velocity. Click near the back of the key for low velocity or near the front edge for high velocity.
-- **Glissando**: Hold the mouse button and drag across the keys. The pitch changes as the mouse moves between keys without restarting the note.
+- **Velocity**: The position where you click a key determines the note's velocity. Click near the back of the key for low velocity or near the front edge for high velocity.
+- **Glissando**: Hold the mouse button and drag across the keys. The pitch changes as you move the mouse between keys without restarting the note.
 
-You can use the keyboard and the GATE input simultaneously. This allows you to audition sounds using the keyboard while a sequencer is connected.
+You can use the keyboard and the GATE input simultaneously. This allows you to audition sounds with the keyboard while a sequencer is connected.
 
 ***
 
@@ -76,25 +76,25 @@ You can use the keyboard and the GATE input simultaneously. This allows you to a
 | Vocal Sounds | 30 |
 | FX | 57 |
 
-Within each bank, presets that use the same engine are generally grouped together. Adjacent presets are often variations of similar sounds.
+Within each bank, presets that use the same engine are generally grouped together. Adjacent presets often have similar sounds with different settings.
 
 ### What happens when you change presets
 
-When you change presets, Nori immediately applies the new preset's engine and settings. Any held notes continue playing using the new preset. You can change presets while a sequence is playing.
+When you change presets, Nori immediately applies the engine and settings of the selected preset. Any held notes continue playing with the new preset. You can change presets while a sequence is playing.
 
-**Selecting another preset with PRESET discards your edits.** If you modify a preset and select another one, returning to the original preset restores its factory settings. Save the sound before selecting another preset to retain your changes. See [Keeping your sounds](#keeping-your-sounds).
+**Nori retains your preset edits.** If you change a preset's controls, play mode or engine patterns and then select another preset, Nori retains the changes. When you select the edited preset again, Nori restores your settings. The top line of the screen displays `*` after the name of any preset that differs from its factory version. To restore the factory settings, select **Revert preset to factory** from the right-click menu. See [Keeping your sounds](#keeping-your-sounds).
 
-Changing BANK does not change the position of PRESET. When you return to a bank, the selected preset corresponds to the current position of PRESET.
+Changing BANK does not change the position of PRESET. When you return to a bank, Nori selects the preset that corresponds to the current position of PRESET.
 
 ### Play modes: Poly, Mono and Legato
 
-Each preset specifies a play mode. You can change it in the module's right-click menu under **Play mode**:
+Each preset specifies a play mode. You can change this setting under **Play mode** in the module's right-click menu.
 
-- **Poly**: Each note uses a separate voice. Most engines can play up to 6 notes simultaneously. Some engines with long decays, such as Modal and Wind, support more notes. A few engines support fewer notes. The engine chapters specify any different limits. If you exceed the limit, the oldest or quietest note fades out to allow the new note to play.
+- **Poly**: Each note uses a separate voice. Most engines can play up to 6 notes simultaneously. Some engines with long decays, such as Modal and Wind, support more notes. A few engines support fewer notes. The engine chapters specify any different limits. If you exceed the limit, Nori fades out the oldest or quietest note so that the new note can play.
 - **Mono**: Only one note plays at a time. Each new note restarts the sound. If you release a key while holding another, Nori returns to the held note.
-- **Legato**: Only one note plays at a time. If you play a new note while another is held, the pitch changes gradually without restarting the sound. Presets for lead lines, bowed instruments and vocal sounds often use this mode.
+- **Legato**: Only one note plays at a time. If you play a new note while holding another, the pitch changes gradually without restarting the sound. Presets for lead lines, bowed instruments and vocal sounds often use this mode.
 
-The selected play mode is saved with the patch. Selecting a new preset applies that preset's play mode.
+Nori saves the selected play mode with the patch. When you select a new preset, Nori applies that preset's play mode.
 
 ***
 
@@ -108,21 +108,21 @@ The top line of the screen displays the following information:
 
 - **At the left**: The current bank, the preset's position within the bank, and its name, for example `MALLETS AND BELLS 34/47: VIBRAPHONE`.
 - **In the middle**: The name and value of the control under the mouse pointer, for example `DECAY 7.0 S`.
-- **At the right**: The **ROUTING** button displays a summary of the P1/P2 routing, for example `P1:CUT P2:DEC`. Click this button to open the routing screen.
+- **At the right**: The **ROUTING** button displays the current P1/P2 routing in abbreviated form, for example `P1:CUT P2:DEC`. Click this button to open the routing screen.
 
 ### The engine's controls
 
-Each engine displays its own knobs, faders, buttons and graphics below the title line. Although the layout varies between engines, the following instructions apply to their controls:
+Each engine displays its own knobs, faders, buttons and graphics below the title line. The layout varies between engines, but the following instructions apply to their controls:
 
-- Adjust **knobs** by dragging up or down. Hold **Ctrl** (Cmd on a Mac) while dragging for fine adjustment.
+- Adjust **knobs** by dragging up or down. Hold **Ctrl** (Cmd on a Mac) while dragging to make finer adjustments.
 - **Double-click** a knob to restore its default value.
 - **Right-click** a knob to open Rack's standard menu, where you can enter an exact value or reset the knob.
 - You can use **Undo** (Ctrl+Z) to undo any change.
-- The knobs are standard Rack parameters, so **MIDI-Map** and similar modules can control them.
-- **Choice boxes** display the selected setting as text in a box. Depending on the engine, clicking a box either selects the next option or opens a list of available options. Each engine's chapter describes its choice boxes.
+- The knobs are standard Rack parameters, so you can control them using **MIDI-Map** and similar modules.
+- **Choice boxes** display the selected setting as text inside a box. Depending on the engine, clicking a box either selects the next option or opens a list of available options. Each engine's chapter describes its choice boxes.
 - **Labels and section headings** identify the purpose of each group of controls. Hover over a control to view its exact value in the title line.
 
-Many engines have more controls than can fit on the screen at once. You can **scroll** through these controls using the scroll bar at the right edge of the screen. The mouse wheel continues to scroll the Rack workspace as usual.
+Many engines have more controls than the screen can display at once. You can **scroll** through the controls using the scroll bar at the right edge of the screen. The mouse wheel continues to scroll the Rack workspace as usual.
 
 Some engines include additional graphical displays and controls. The Modal engine displays the object being struck and the decay of each partial. The Relay engine includes a step sequencer that you can edit by dragging. The Talk and Choir engines display their phonemes. The engine chapters at the end of this manual describe these screens in detail.
 
@@ -130,7 +130,7 @@ Some engines include additional graphical displays and controls. The Modal engin
 
 ## Modulating with P1 and P2
 
-P1 and P2 are assignable inputs that can modulate any control on the screen. For example, you can connect an LFO to P1 and assign it to a filter's cutoff, or connect an envelope to P2 and assign it to a decay parameter. You can also use a trigger to activate an engine's clock or reset function.
+P1 and P2 are assignable inputs that can modulate any on-screen control. For example, you can connect an LFO to P1 and assign it to a filter's cutoff control, or connect an envelope to P2 and assign it to a decay parameter. You can also use a trigger signal to activate an engine's clock or reset function.
 
 ### The routing screen
 
@@ -140,10 +140,10 @@ Click **ROUTING** in the title line to display the list of routes instead of the
 
 Each route occupies one row:
 
-- **The source key** (P1 or P2): Click the key to change the route's source between P1 and P2.
-- **The target**: Click the target to choose which control the route modulates. A selection window displays the engine's controls in groups, with tabs along the top. Click a control to select it.
+- **The source key** (P1 or P2): Click the key to switch the route's source between P1 and P2.
+- **The target**: Click the target to choose which control the route modulates. The selection window organizes the engine's controls into groups using tabs along the top. Click a control to select it.
 - **The depth**: This sets the amount of modulation applied to the target, from −100 % to +100 %. Click or drag along the bar to set the depth, or drag the percentage value up or down for fine adjustment. Double-click to set the depth to 0 %. Negative depths reverse the direction of modulation.
-- **The cross** deletes the route when clicked.
+- **The cross**: Click the cross to delete the route.
 
 Click **+ ADD ROUTE** to add a route. Nori creates the route when you select its target. You can have up to 8 routes.
 
@@ -154,51 +154,52 @@ You can undo any routing edit with Ctrl+Z.
 A route adds a modulation amount to the knob's current value without changing its position. At 100 % depth, the following voltage ranges apply:
 
 - Most controls are **bipolar**. An input of −5 V to +5 V modulates the control across its full range, centred on the knob's current value.
-- Controls typically modulated by an envelope, such as levels, are **unipolar**. An input of 0 V to 10 V increases the control's value from its current setting by an amount equivalent to its full range.
+- Controls typically modulated by an envelope, such as levels, are **unipolar**. An input of 0 V to 10 V increases the control's value from its current setting by an amount equal to its full range.
 - Pitch-related controls use **1 V per octave** where applicable.
 
-Each route's row displays the voltage range it uses. Nori limits the modulated value to the control's own range. For choice controls, modulation selects one of the available options.
+Each route's row displays its voltage range. Nori limits the modulated value to the control's range. For controls with discrete options, modulation selects one of the available options.
 
 ### Triggers
 
-Some engines provide **functions** in addition to parameter controls, such as **CLOCK** and **RESET** on the sequencing engines. These functions appear alongside the controls in the target selection window. A route assigned to a function activates that function each time the input rises above 1 V. The input must fall below 0.1 V before the function can be triggered again. Depth does not affect triggers.
+Some engines have **functions** in addition to parameter controls, such as **CLOCK** and **RESET** on the sequencing engines. These functions appear alongside the controls in the target selection window. A route assigned to a function activates it each time the input voltage rises above 1 V. The input voltage must fall below 0.1 V before the function can be triggered again. Depth does not affect triggers.
 
 ### Routes and presets
 
-Many presets include predefined routes. Most of these presets assign P1 and P2 to two controls intended for expressive modulation. You can modulate these presets by connecting a signal to P1 or P2 without configuring routes.
+Many presets include predefined routes. Most of these presets assign P1 and P2 to two controls suitable for expressive modulation. You can modulate these presets by connecting a signal to P1 or P2 without configuring any routes.
 
 The following rules apply when changing presets:
 
 - Nori removes the routes provided by the previous preset and adds the routes provided by the new preset.
 - **Nori retains your own routes.** This includes any route you create and any preset route whose source, target or depth you modify.
 - If one of your routes has the same input and target as a route in the new preset, Nori uses your route instead.
-- A route whose target belongs to a different engine remains inactive until you select another preset that uses the corresponding engine.
+- A route whose target belongs to a different engine remains inactive until you select another preset that uses that engine.
 
 ***
 
 ## Keeping your sounds
 
-Nori provides three ways to save your current sound:
+There are three ways to save your current sound in Nori:
 
-- **The patch.** Saving your Rack patch saves Nori's complete configuration, including the original preset, all on-screen control values, the play mode and the P1/P2 routes. Reopening the patch restores these settings.
-- **Rack module presets.** Right-click Nori and choose **Preset > Save as** to save the current sound as a Rack preset file. You can load the file into any instance of Nori using **Preset > Load**. This is the easiest way to create your own preset library.
-- **Duplicating the module.** Ctrl+D creates a copy of Nori with its current sound. You can adjust the settings on the copy and compare the result with the original.
+- **The patch.** Saving your Rack patch saves Nori's complete configuration, including the original preset, all on-screen control values, the play mode, the P1/P2 routes and any edits you have made to other presets. Reopening the patch restores these settings.
+- **Rack module presets.** Right-click Nori and choose **Preset > Save as** to save the current sound as a Rack preset file. You can load this file into any instance of Nori using **Preset > Load**. This is the easiest way to create your own preset library.
+- **Duplicating the module.** Press Ctrl+D to create a copy of Nori with its current sound. You can adjust the settings on the copy and compare the result with the original.
 
 ### Randomize
 
-Rack's **Randomize** function (right-click, or Ctrl+R) randomizes the controls of the current engine. When **Smart randomize** is enabled (the default; see the right-click menu), each engine uses its own randomization rules. These rules vary controls that produce useful sound variations, generally preserve settings such as tuning, tempo and overall level, and avoid parameter combinations likely to produce silent or harsh sounds. Disable Smart randomize to randomize the controls without these restrictions. BANK and PRESET are never randomized.
+Rack's **Randomize** function (right-click, or Ctrl+R) randomizes the controls of the current engine. When **Smart randomize** is enabled (the default; see the right-click menu), each engine uses its own randomization rules. These rules vary controls that produce useful sound variations while generally preserving settings such as tuning, tempo and overall level. They also avoid parameter combinations that are likely to produce silent or harsh sounds. Disable Smart randomize to randomize the controls without these restrictions. BANK and PRESET are never randomized.
 
 ### Initialize
 
-Rack's **Initialize** function (right-click, or Ctrl+I) loads the first preset of the first bank and removes all user-defined routes.
+Rack's **Initialize** function (right-click, or Ctrl+I) loads the first preset of the first bank, removes all user-defined routes and restores every edited preset to its factory settings.
 
 ***
 
 ## The right-click menu
 
-- **Smart randomize**: Enables or disables Smart randomize as described above. It is enabled by default, and its setting is saved with the patch.
+- **Smart randomize**: Enables or disables Smart randomize as described above. It is enabled by default, and the setting is saved with the patch.
 - **Play mode**: Selects Poly, Mono or Legato. See [Play modes](#play-modes-poly-mono-and-legato).
-- **Developer > Copy sound as preset JSON**: Copies the current sound, including its routes, to the clipboard as text in Nori's own preset format. This is useful for sharing a sound with another user or sending it to Voxglitch.
+- **Revert preset to factory**: Restores the current preset to its factory settings and discards your edits to it. This item is unavailable if the preset has not been edited.
+- **Revert all edited presets**: Restores every edited preset to its factory settings. The right side of the menu item displays the number of presets with retained edits.
 
 ***
 
@@ -210,7 +211,7 @@ When you add a Nori module to a patch, its screen displays an animation for abou
 
 # The engines
 
-Each preset uses one of Nori's 31 engines. This section describes how each engine generates sound, what appears on its screen, how its controls work and which presets use it.
+Each preset uses one of Nori's 31 engines. This section describes how each engine generates sound, what its screen displays, how its controls work and which presets use it.
 
 The following table lists each engine, the number of presets that use it and the banks containing those presets. Click an engine's name to open its chapter.
 
@@ -218,24 +219,24 @@ The following table lists each engine, the number of presets that use it and the
 |---|---|---|---|
 | [FM](./engines/fm.md) | Uses six-operator FM synthesis similar to that of classic 1980s FM keyboards. Sounds include electric pianos, bells, basses, mallets and woodwinds. | 39 | Bass, Keys, Organ, Mallets and Bells, Plucks, Strings, Pads, Brass, Woodwinds, Leads, Vocal Sounds |
 | [Analog](./engines/analog.md) | Provides a complete virtual-analog synthesizer with oscillators, filters, envelopes and LFOs. | 34 | Bass, Plucks, Pads, Brass, Leads, FX |
-| [Howl](./engines/howl.md) | Simulates a driven electric guitar: a picked string, a pedal, six amps, a speaker cabinet and feedback that makes held notes sustain or bloom into a harmonic. | 34 | Bass, Plucks, Strings, Woodwinds, Leads, FX |
+| [Howl](./engines/howl.md) | Simulates a driven electric guitar, including a picked string, a pedal, six amps and a speaker cabinet. Feedback allows held notes to sustain or gradually change to a harmonic. | 34 | Bass, Plucks, Strings, Woodwinds, Leads, FX |
 | [Modal](./engines/modal.md) | Simulates the resonances of struck and bowed objects, including marimbas, vibraphones, bells, bowls, glasses, steel pans and drums. | 33 | Bass, Keys, Mallets and Bells, Plucks, Pads, Leads, FX |
-| [Chip](./engines/chip.md) | Recreates the waveforms and playing techniques of early video-game sound chips. | 30 | Bass, Keys, Mallets and Bells, Plucks, Pads, Leads, FX |
+| [Chip](./engines/chip.md) | Reproduces the waveforms and playing techniques of early video-game sound chips. | 30 | Bass, Keys, Mallets and Bells, Plucks, Pads, Leads, FX |
 | [Gloam](./engines/gloam.md) | Produces dark, slowly changing drones suitable for cinematic background sounds. Each note simulates an ensemble of eight players. | 24 | Bass, Strings, Pads, Brass, Woodwinds, Vocal Sounds, FX |
 | [Wub](./engines/wub.md) | Produces wobble bass sounds for dubstep and related styles. | 20 | Bass, Leads, FX |
 | [Phase](./engines/phase.md) | Uses phase distortion instead of a filter. A single SHAPE control changes the waveform from a sine wave to a saw, square or pulse wave. | 19 | Bass, Keys, Mallets and Bells, Strings, Pads, Brass, Leads, FX |
 | [Relay](./engines/relay.md) | Uses wave sequencing with vector mixing. Each of the four oscillators plays a sequence of waveforms. | 19 | Bass, Keys, Mallets and Bells, Plucks, Strings, Pads, Brass, Woodwinds, Leads, Vocal Sounds, FX |
-| [Undertone](./engines/undertone.md) | Divides the fundamental frequency to generate the undertone series and processes the resulting tones through fixed formant filters. | 19 | Bass, Organ, Pads, Leads, Vocal Sounds, FX |
-| [Tines](./engines/tines.md) | Simulates tine and reed electric pianos with pickup, amp, phaser, chorus and tremolo. | 19 | Bass, Keys, Mallets and Bells, Pads |
-| [Strings](./engines/strings.md) | Simulates violin, viola, cello and double bass as individual instruments or sections, using bowed, plucked or struck playing techniques. | 18 | Bass, Strings, Pads, Leads, FX |
+| [Undertone](./engines/undertone.md) | Generates the undertone series by dividing the fundamental frequency and processes the resulting tones through fixed formant filters. | 19 | Bass, Organ, Pads, Leads, Vocal Sounds, FX |
+| [Tines](./engines/tines.md) | Simulates tine and reed electric pianos with a pickup, amp, phaser, chorus and tremolo. | 19 | Bass, Keys, Mallets and Bells, Pads |
+| [Strings](./engines/strings.md) | Simulates violin, viola, cello and double bass as individual instruments or sections. It supports bowed, plucked and struck playing techniques. | 18 | Bass, Strings, Pads, Leads, FX |
 | [Swarm](./engines/swarm.md) | Uses up to eight oscillators per note to produce buzzing unison sounds or chords. | 18 | Bass, Strings, Pads, Leads, FX |
 | [Wind](./engines/wind.md) | Simulates air-driven instruments, including organ pipes, flutes, recorders, reeds, harmonium and accordion. | 18 | Keys, Organ, Pads, Woodwinds, Leads, FX |
 | [Waveguide](./engines/waveguide.md) | Uses a physical model of a plucked string to produce guitar, harp, banjo, koto, pizzicato and synth pluck sounds. | 17 | Bass, Mallets and Bells, Plucks, Strings |
 | [Wavetable](./engines/wavetable.md) | Uses wavetable synthesis with two oscillators and two filters. | 17 | Bass, Keys, Mallets and Bells, Plucks, Strings, Pads, Brass, Leads, Vocal Sounds, FX |
-| [Fold](./engines/fold.md) | Uses west-coast synthesis and processes a complex oscillator's output through a wavefolder and a low-pass gate. | 17 | Bass, Mallets and Bells, Plucks, Pads, Leads, FX |
-| [Bark](./engines/bark.md) | Uses a physical model of an electric piano to simulate a hammer striking a tine or reed and a pickup detecting its vibration. | 17 | Bass, Keys, Mallets and Bells, Pads |
-| [Strum](./engines/strum.md) | Simulates the strummed-chord instruments of the early 1980s, such as electronic chord harps, with built-in rhythms and an auto-bass. | 17 | Keys, Mallets and Bells, Plucks, Pads, FX |
-| [Ribbon](./engines/ribbon.md) | Models the 1928 ribbon-and-ring electronic instrument, including its glissando and expression key. | 17 | Strings, Pads, Leads, Vocal Sounds, FX |
+| [Fold](./engines/fold.md) | Uses west-coast synthesis with a complex oscillator whose output passes through a wavefolder and a low-pass gate. | 17 | Bass, Mallets and Bells, Plucks, Pads, Leads, FX |
+| [Bark](./engines/bark.md) | Uses a physical model of an electric piano in which a hammer strikes a tine or reed and a pickup detects its vibration. | 17 | Bass, Keys, Mallets and Bells, Pads |
+| [Strum](./engines/strum.md) | Simulates strummed-chord instruments from the early 1980s, such as electronic chord harps, with built-in rhythms and an auto-bass. | 17 | Keys, Mallets and Bells, Plucks, Pads, FX |
+| [Ribbon](./engines/ribbon.md) | Models the ribbon-and-ring electronic instrument from 1928, including its glissando and expression key. | 17 | Strings, Pads, Leads, Vocal Sounds, FX |
 | [Horn](./engines/horn.md) | Uses a physical model of brass instruments, including trumpet, horn, trombone and tuba. | 16 | Bass, Pads, Brass, Leads, FX |
 | [Choir](./engines/choir.md) | Generates sung vowel sounds for choirs, ensembles, solo voices and formant pads. | 16 | Pads, Leads, Vocal Sounds, FX |
 | [Chorus Poly](./engines/chorus-poly.md) | Provides a polyphonic analog voice similar to those of classic 1980s polyphonic synthesizers. Sounds include strings, pads, polyphonic brass and pulse basses. | 15 | Bass, Keys, Organ, Mallets and Bells, Strings, Pads, Brass, Woodwinds |
@@ -245,5 +246,5 @@ The following table lists each engine, the number of presets that use it and the
 | [Sitar](./engines/sitar.md) | Simulates a string on a sitar's jawari bridge, including sympathetic strings and note bending by pulling the string (meend). | 5 | Plucks |
 | [Acid](./engines/acid.md) | Produces 303-style acid bass sounds with distortion. | 3 | Bass |
 | [Acid Machine](./engines/acid-machine.md) | Uses a sequenced 303 to play an acid bass line in the key of the held note. | 3 | Bass |
-| [Fretboard](./engines/fretboard.md) | Simulates a bass string striking the frets during slap, pop and forceful pick or finger playing. | 3 | Bass |
+| [Fretboard](./engines/fretboard.md) | Simulates a bass string striking the frets during slap and pop techniques or forceful playing with a pick or fingers. | 3 | Bass |
 | [Ladder](./engines/ladder.md) | Uses three oscillators and a 24 dB ladder filter, similar to classic monophonic synthesizers. | 2 | Bass |
