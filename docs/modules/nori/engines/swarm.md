@@ -1,8 +1,8 @@
-# Swarm2
+# Swarm
 
-![The Swarm2 engine](../images/engine_swarm2.jpg)
+![The Swarm engine](../images/engine_swarm.jpg)
 
-Swarm2 plays up to eight oscillators per note. When all oscillators play the same pitch, they produce a thick, buzzing **unison** sound (several oscillators playing the same pitch). The oscillators can also play the notes of a selected chord or interval pattern, allowing a single key to play octaves, fifths, a chord or the harmonic series. The engine is designed to vary the oscillator pitches between these two settings. You can set the pitches manually, modulate them with CV, or have them move towards or away from the played note automatically at the start of each note. Swarm2 is suitable for leads, basses, pads, string-like layers and effects that change over time.
+Swarm plays up to eight oscillators per note. When all oscillators play the same pitch, they produce a thick, buzzing **unison** sound (several oscillators playing the same pitch). The oscillators can also play the notes of a selected chord or interval pattern, allowing a single key to play octaves, fifths, a chord or the harmonic series. The engine is designed to vary the oscillator pitches between these two settings. You can set the pitches manually, modulate them with CV, or have them move towards or away from the played note automatically at the start of each note. Swarm is suitable for leads, basses, pads, string-like layers and effects that change over time.
 
 ## How it makes sound
 
@@ -24,7 +24,7 @@ The combined oscillator signal for each note passes through the following stages
 
 After the notes are summed, the signal passes through a reverb (the room), followed by LEVEL and a soft limiter that gradually limits peaks above about 4.5 V. When several notes sound together, their combined level is reduced slightly so that a chord is not much louder than a single note. The level of a single note is never reduced.
 
-Swarm2 plays up to 8 notes at once.
+Swarm plays up to 8 notes at once.
 
 ## The screen
 
@@ -74,7 +74,7 @@ On the routing screen, the engine's controls are grouped under the tabs SWARM, S
 - **SPREAD** contains VOICING, SPREAD, LOCK and SMEAR.
 - **MOTION** contains BLOOM, BLOOM TIME, SWAY and SWAY RATE (the BLOOM and SWAY sections).
 
-Swarm2 has no functions for P1 and P2 to trigger.
+Swarm has no functions for P1 and P2 to trigger.
 
 ## SWARM
 

@@ -1,12 +1,12 @@
-# Strings2
+# Strings
 
-![The Strings2 engine](../images/engine_strings2.jpg)
+![The Strings engine](../images/engine_strings.jpg)
 
-Strings2 is a physical model of the bowed string family, which includes the violin, viola, cello and double bass. Each note can be played by a single player or a section of up to eight players. The strings can be bowed, plucked with the finger (**pizzicato**) or struck with the wooden stick of the bow (**col legno**). Strings2 can be used for solo string lines, string sections, slow string pads, short detached notes, tremolo effects and pizzicato basses.
+Strings is a physical model of the bowed string family, which includes the violin, viola, cello and double bass. Each note can be played by a single player or a section of up to eight players. The strings can be bowed, plucked with the finger (**pizzicato**) or struck with the wooden stick of the bow (**col legno**). Strings can be used for solo string lines, string sections, slow string pads, short detached notes, tremolo effects and pizzicato basses.
 
 ## How it makes sound
 
-When a violinist draws the bow across a string, the bow hair grips the string, pulls it along, releases it and grips it again once per cycle. This produces a bright, buzzy waveform similar to a sawtooth. Strings2 begins each bowed note with the string already vibrating in this pattern, producing a clean sound from the first cycle, as with a skilled player. The model also simulates the following aspects of string playing:
+When a violinist draws the bow across a string, the bow hair grips the string, pulls it along, releases it and grips it again once per cycle. This produces a bright, buzzy waveform similar to a sawtooth. Strings begins each bowed note with the string already vibrating in this pattern, producing a clean sound from the first cycle, as with a skilled player. The model also simulates the following aspects of string playing:
 
 - **The bow.** The speed of the bow determines the loudness. Increasing the bow pressure or loudness makes the tone brighter. The position of the bow on the string determines the balance of the harmonics. Bowing near the bridge produces a thin, glassy tone, while bowing over the fingerboard produces a softer tone with fewer upper harmonics.
 - **The hair.** Rosin on the bow hair produces a quiet hiss that varies with each cycle of the string's vibration. It also introduces slight variations between cycles, as on a real instrument.
@@ -18,9 +18,9 @@ A plucked string uses the same string model with a pulse-shaped waveform. The hi
 
 The string signals pass through the **body** model, which uses a set of resonances based on the wooden body of a violin, viola, cello or double bass. These resonances shape the tone of every note. Vibrato also produces variations in tone as the harmonics move through the body's resonant frequencies. The left and right outputs use slightly different versions of the body model to produce stereo width. The instrument's four **open strings** (the strings not being played) also resonate with notes that share their harmonics. These resonances continue briefly after a note ends.
 
-When you play a chord, Strings2 reduces the overall level slightly so that the chord is not much louder than a single note. This level adjustment does not apply when playing a single note. The combined signal then passes through a reverb (the **room**).
+When you play a chord, Strings reduces the overall level slightly so that the chord is not much louder than a single note. This level adjustment does not apply when playing a single note. The combined signal then passes through a reverb (the **room**).
 
-Strings2 can play up to 8 notes simultaneously, with up to 8 players per note.
+Strings can play up to 8 notes simultaneously, with up to 8 players per note.
 
 ## The screen
 
@@ -50,7 +50,7 @@ Some controls behave differently depending on the selected stroke:
 - **ROSIN** and **TREMOLO** affect only bowed notes.
 - **ATTACK**, **PRESSURE**, **POSITION** and **LENGTH** behave differently for plucked and struck notes. These differences are explained in the description of each control.
 
-On the routing screen, the engine's controls are grouped under the tabs INSTRUMENT, BOW, STROKE, LEFT HAND, SECTION, BODY and ROOM. The two tremolo knobs appear under STROKE as Tremolo and Tremolo speed. The room's knobs and LEVEL appear under ROOM. Strings2 has no trigger functions.
+On the routing screen, the engine's controls are grouped under the tabs INSTRUMENT, BOW, STROKE, LEFT HAND, SECTION, BODY and ROOM. The two tremolo knobs appear under STROKE as Tremolo and Tremolo speed. The room's knobs and LEVEL appear under ROOM. Strings has no trigger functions.
 
 ## INSTRUMENT
 
@@ -94,7 +94,7 @@ The amplitude of the displayed movement depends on the level of the most recentl
 |---|---|
 | **BOW** | Sets the dynamic, from soft to loud. This setting represents the speed of the bow. Increasing it makes the tone brighter. At zero, the bow does not move and bowed notes are silent. For plucked and struck notes, BOW sets how hard the string is plucked or struck. A harder pluck produces a louder, brighter note that begins at a slightly higher pitch before settling to the intended pitch. BOW is the main control for expression. See [Tips](#tips). |
 | **PRESSURE** | Sets how hard the bow hair presses against the string. Low settings produce a light, airy tone with more audible hiss (**flautando**). Higher settings produce a fuller, brighter tone. Above 80 %, excessive bow pressure makes the tone rough and uneven. The title line displays the word ROUGH in this range. For plucked and struck notes, PRESSURE sets the hardness of the finger or stick. Higher settings produce a brighter tone. |
-| **POSITION** | Sets the point where the bow contacts the string. Low settings place the bow over the fingerboard (**sul tasto**), producing a soft tone with fewer upper harmonics. The middle setting corresponds to the normal bowing position (**ordinario**). High settings place the bow close to the bridge (**sul ponticello**), producing a thin, glassy tone with a weaker fundamental. Strings2 increases the level near the bridge to compensate. For plucked and struck notes, POSITION sets the plucking point. Higher settings move this point closer to the bridge and produce a brighter tone. |
+| **POSITION** | Sets the point where the bow contacts the string. Low settings place the bow over the fingerboard (**sul tasto**), producing a soft tone with fewer upper harmonics. The middle setting corresponds to the normal bowing position (**ordinario**). High settings place the bow close to the bridge (**sul ponticello**), producing a thin, glassy tone with a weaker fundamental. Strings increases the level near the bridge to compensate. For plucked and struck notes, POSITION sets the plucking point. Higher settings move this point closer to the bridge and produce a brighter tone. |
 | **ROSIN** | Sets the amount of hiss from the bow hair and the degree of variation in the string's motion between cycles. The hiss varies with the bow's motion and the vibration of the string, making it part of the instrument's tone. At zero, there is no added rosin effect. ROSIN has no effect on plucked and struck notes. |
 | **VEL** | Sets how much the velocity of each note affects the dynamic, attack and accent. At higher settings, lower-velocity notes are quieter, have fewer upper harmonics, take slightly longer to reach full level, and have a less pronounced accent and less sharp attack. At zero, every note plays at the dynamic set by BOW, regardless of velocity. |
 

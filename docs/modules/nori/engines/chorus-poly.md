@@ -1,21 +1,21 @@
-# Juno
+# Chorus Poly
 
-![The Juno engine](../images/engine_juno.jpg)
+![The Chorus Poly engine](../images/engine_chorus_poly.jpg)
 
-Juno is a polyphonic analog-style synthesizer voice modelled on the classic polyphonic synthesizers of the 1980s. Each note has one oscillator with a sawtooth, a pulse wave and a sub-oscillator, a resonant low-pass filter, and one envelope. All notes share one LFO, a high-pass filter and a stereo chorus. Juno is designed for synth strings, pads, polyphonic brass, chord stabs and pulse basses.
+Chorus Poly is a polyphonic analog-style synthesizer voice modelled on the classic polyphonic synthesizers of the 1980s. Each note has one oscillator with a sawtooth, a pulse wave and a sub-oscillator, a resonant low-pass filter, and one envelope. All notes share one LFO, a high-pass filter and a stereo chorus. Chorus Poly is designed for synth strings, pads, polyphonic brass, chord stabs and pulse basses.
 
 ## How it makes sound
 
-Juno uses subtractive synthesis. An oscillator produces waveforms containing many harmonics, a filter removes some of those harmonics, and an envelope controls the filter and volume over the duration of each note. Each note passes through the following stages:
+Chorus Poly uses subtractive synthesis. An oscillator produces waveforms containing many harmonics, a filter removes some of those harmonics, and an envelope controls the filter and volume over the duration of each note. Each note passes through the following stages:
 
-- **The DCO.** DCO stands for digitally controlled oscillator. The classic polyphonic synthesizers used this design to keep every voice in tune. Juno's oscillator produces three synchronized waveforms simultaneously. The **sawtooth** can be switched on or off. The **pulse wave** can be switched on or off, and its width can be set manually or modulated. The **sub-oscillator** produces a square wave one octave below the played note and has its own level control. A shared **noise** generator can also be mixed with these waveforms. The pulse wave and sawtooth are phase-aligned so that their combined signal sounds fuller and has a higher level than either waveform alone. The oscillators run continuously without restarting their waveforms when a new note is played. They do not drift or detune relative to each other, so the voices remain exactly in tune.
+- **The DCO.** DCO stands for digitally controlled oscillator. The classic polyphonic synthesizers used this design to keep every voice in tune. Chorus Poly's oscillator produces three synchronized waveforms simultaneously. The **sawtooth** can be switched on or off. The **pulse wave** can be switched on or off, and its width can be set manually or modulated. The **sub-oscillator** produces a square wave one octave below the played note and has its own level control. A shared **noise** generator can also be mixed with these waveforms. The pulse wave and sawtooth are phase-aligned so that their combined signal sounds fuller and has a higher level than either waveform alone. The oscillators run continuously without restarting their waveforms when a new note is played. They do not drift or detune relative to each other, so the voices remain exactly in tune.
 - **The VCF** is a 24 dB per octave resonant low-pass filter. This figure indicates the rate at which the filter attenuates frequencies above the cutoff. The cutoff is modulated by the envelope, the LFO, the pitch of the played note and its velocity. At high resonance settings, the filter produces its own tone.
 - **The VCA** is an amplifier controlled by either the envelope or the key's gate (on while the key is held and off when it is released).
 - **One envelope** (ADSR) is provided per note. It controls the filter, the amplifier (when the VCA follows the envelope) and, optionally, the pulse width.
 
 Each voice is mono. After the voices are summed, the signal passes through a **high-pass filter** with fixed settings, the **LEVEL** control and a **stereo chorus**. The chorus mixes the signal with slightly delayed copies whose delay times vary continuously, increasing the perceived width of the sound and adding subtle modulation. The chorus produces the stereo signal. With the chorus off, both outputs carry the same mono signal.
 
-Juno plays up to 6 notes at once.
+Chorus Poly plays up to 6 notes at once.
 
 ## The screen
 
@@ -40,11 +40,11 @@ Hover over a control to see its name and exact value in the title line. The titl
 
 ### On the routing screen
 
-On the routing screen, the controls are grouped under the tabs LFO, DCO, HPF, VCF, VCA, ENV, CHORUS and PLAY, and are listed by their full names. Cutoff responds to P1/P2 at 1 V per octave. Sub, Noise, Level and Sustain are unipolar (0 V to 10 V). The other continuous controls are bipolar. Juno has no trigger functions.
+On the routing screen, the controls are grouped under the tabs LFO, DCO, HPF, VCF, VCA, ENV, CHORUS and PLAY, and are listed by their full names. Cutoff responds to P1/P2 at 1 V per octave. Sub, Noise, Level and Sustain are unipolar (0 V to 10 V). The other continuous controls are bipolar. Chorus Poly has no trigger functions.
 
 ## LFO
 
-Juno has one LFO (low-frequency oscillator) that produces a triangle wave shared by all notes. It can modulate the pitch (vibrato), filter cutoff and pulse width. The modulation depth for each parameter is set in the DCO and VCF sections. Because the LFO is shared, its modulation is synchronized across all notes in a chord.
+Chorus Poly has one LFO (low-frequency oscillator) that produces a triangle wave shared by all notes. It can modulate the pitch (vibrato), filter cutoff and pulse width. The modulation depth for each parameter is set in the DCO and VCF sections. Because the LFO is shared, its modulation is synchronized across all notes in a chord.
 
 | Control | What it does |
 |---|---|
@@ -108,7 +108,7 @@ The VCA (voltage-controlled amplifier) controls the loudness of each note.
 
 ## ENV
 
-Juno has one envelope per note. It controls the filter (through ENV in the VCF section), the amplifier (when the VCA MODE is ENV) and the pulse width (when the PWM MODE is ENV).
+Chorus Poly has one envelope per note. It controls the filter (through ENV in the VCF section), the amplifier (when the VCA MODE is ENV) and the pulse width (when the PWM MODE is ENV).
 
 | Control | What it does |
 |---|---|

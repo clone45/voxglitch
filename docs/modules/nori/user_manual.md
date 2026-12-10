@@ -226,8 +226,8 @@ The following table lists each engine, the number of presets that use it and the
 | [Undertone](./engines/undertone.md) | Divides the fundamental frequency to generate the undertone series and processes the resulting tones through fixed formant filters. | 19 | Bass, Organ, Pads, Leads, Vocal Sounds, FX |
 | [Tines](./engines/tines.md) | Simulates tine and reed electric pianos with pickup, amp, phaser, chorus and tremolo. | 19 | Bass, Keys, Mallets and Bells, Pads |
 | [Wub](./engines/wub.md) | Produces wobble bass sounds for dubstep and related styles. | 19 | Bass, Leads, FX |
-| [Strings2](./engines/strings2.md) | Simulates violin, viola, cello and double bass as individual instruments or sections, using bowed, plucked or struck playing techniques. | 18 | Bass, Strings, Pads, Leads, FX |
-| [Swarm2](./engines/swarm2.md) | Uses up to eight oscillators per note to produce buzzing unison sounds or chords. | 18 | Bass, Strings, Pads, Leads, FX |
+| [Strings](./engines/strings.md) | Simulates violin, viola, cello and double bass as individual instruments or sections, using bowed, plucked or struck playing techniques. | 18 | Bass, Strings, Pads, Leads, FX |
+| [Swarm](./engines/swarm.md) | Uses up to eight oscillators per note to produce buzzing unison sounds or chords. | 18 | Bass, Strings, Pads, Leads, FX |
 | [Wind](./engines/wind.md) | Simulates air-driven instruments, including organ pipes, flutes, recorders, reeds, harmonium and accordion. | 18 | Keys, Organ, Pads, Woodwinds, Leads, FX |
 | [Waveguide](./engines/waveguide.md) | Uses a physical model of a plucked string to produce guitar, harp, banjo, koto, pizzicato and synth pluck sounds. | 17 | Bass, Mallets and Bells, Plucks, Strings |
 | [Wavetable](./engines/wavetable.md) | Uses wavetable synthesis with two oscillators and two filters. | 17 | Bass, Keys, Mallets and Bells, Plucks, Strings, Pads, Brass, Leads, Vocal Sounds, FX |
@@ -237,7 +237,7 @@ The following table lists each engine, the number of presets that use it and the
 | [Ribbon](./engines/ribbon.md) | Models the 1928 ribbon-and-ring electronic instrument, including its glissando and expression key. | 17 | Strings, Pads, Leads, Vocal Sounds, FX |
 | [Horn](./engines/horn.md) | Uses a physical model of brass instruments, including trumpet, horn, trombone and tuba. | 16 | Bass, Pads, Brass, Leads, FX |
 | [Choir](./engines/choir.md) | Generates sung vowel sounds for choirs, ensembles, solo voices and formant pads. | 16 | Pads, Leads, Vocal Sounds, FX |
-| [Juno](./engines/juno.md) | Provides a polyphonic analog voice similar to those of classic 1980s polyphonic synthesizers. Sounds include strings, pads, polyphonic brass and pulse basses. | 15 | Bass, Keys, Organ, Mallets and Bells, Strings, Pads, Brass, Woodwinds |
+| [Chorus Poly](./engines/chorus-poly.md) | Provides a polyphonic analog voice similar to those of classic 1980s polyphonic synthesizers. Sounds include strings, pads, polyphonic brass and pulse basses. | 15 | Bass, Keys, Organ, Mallets and Bells, Strings, Pads, Brass, Woodwinds |
 | [Talk](./engines/talk.md) | Produces a synthesized voice similar to those of early speech machines. The voice speaks or sings short phrases at the played pitch. | 15 | Pads, Leads, Vocal Sounds, FX |
 | [Basic](./engines/basic.md) | Uses classic subtractive synthesis with two oscillators. | 7 | Bass, Keys, Organ, Pads, Leads |
 | Organ | Simulates a drawbar tonewheel organ with a rotary speaker. | 6 | Organ |
