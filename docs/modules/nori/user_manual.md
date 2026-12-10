@@ -6,7 +6,7 @@
 
 Nori is a preset synthesizer. You can select a sound using two knobs and play it immediately. The presets include sounds such as marimbas, wobble basses, choirs, drones and sitars.
 
-Nori contains **30 synthesis engines**, including analog-style subtractive synthesis, FM, wavetable synthesis, physical models of strings, winds and struck objects, vocal synthesis, wave sequencing, and more. Nori includes **500 presets** organized into **12 banks**. Each preset selects an engine and sets its parameters. Each engine has its own set of controls on Nori's screen. You can use the presets as they are or adjust their parameters.
+Nori contains **31 synthesis engines**, including analog-style subtractive synthesis, FM, wavetable synthesis, physical models of strings, winds and struck objects, vocal synthesis, wave sequencing, and more. Nori includes **537 presets** organized into **12 banks**. Each preset selects an engine and sets its parameters. Each engine has its own set of controls on Nori's screen. You can use the presets as they are or adjust their parameters.
 
 Nori is polyphonic. It accepts notes from a polyphonic cable, its built-in keyboard, or both simultaneously. It also has two assignable modulation inputs, **P1** and **P2**, which can control almost any parameter on the screen.
 
@@ -63,18 +63,18 @@ You can use the keyboard and the GATE input simultaneously. This allows you to a
 
 | Bank | Presets |
 |---|---|
-| Bass | 80 |
+| Bass | 84 |
 | Keys | 48 |
 | [Organ](./engines/organ.md) | 21 |
 | Mallets and Bells | 47 |
-| Plucks | 37 |
-| Strings | 28 |
-| Pads | 62 |
+| Plucks | 45 |
+| Strings | 30 |
+| Pads | 64 |
 | Brass | 22 |
-| Woodwinds | 16 |
-| Leads | 55 |
+| Woodwinds | 17 |
+| Leads | 72 |
 | Vocal Sounds | 30 |
-| FX | 54 |
+| FX | 57 |
 
 Within each bank, presets that use the same engine are generally grouped together. Adjacent presets are often variations of similar sounds.
 
@@ -210,7 +210,7 @@ When you add a Nori module to a patch, its screen displays an animation for abou
 
 # The engines
 
-Each preset uses one of Nori's 30 engines. This section describes how each engine generates sound, what appears on its screen, how its controls work and which presets use it.
+Each preset uses one of Nori's 31 engines. This section describes how each engine generates sound, what appears on its screen, how its controls work and which presets use it.
 
 The following table lists each engine, the number of presets that use it and the banks containing those presets. Click an engine's name to open its chapter.
 
@@ -218,14 +218,15 @@ The following table lists each engine, the number of presets that use it and the
 |---|---|---|---|
 | [FM](./engines/fm.md) | Uses six-operator FM synthesis similar to that of classic 1980s FM keyboards. Sounds include electric pianos, bells, basses, mallets and woodwinds. | 39 | Bass, Keys, Organ, Mallets and Bells, Plucks, Strings, Pads, Brass, Woodwinds, Leads, Vocal Sounds |
 | [Analog](./engines/analog.md) | Provides a complete virtual-analog synthesizer with oscillators, filters, envelopes and LFOs. | 34 | Bass, Plucks, Pads, Brass, Leads, FX |
+| [Howl](./engines/howl.md) | Simulates a driven electric guitar: a picked string, a pedal, six amps, a speaker cabinet and feedback that makes held notes sustain or bloom into a harmonic. | 34 | Bass, Plucks, Strings, Woodwinds, Leads, FX |
 | [Modal](./engines/modal.md) | Simulates the resonances of struck and bowed objects, including marimbas, vibraphones, bells, bowls, glasses, steel pans and drums. | 33 | Bass, Keys, Mallets and Bells, Plucks, Pads, Leads, FX |
 | [Chip](./engines/chip.md) | Recreates the waveforms and playing techniques of early video-game sound chips. | 30 | Bass, Keys, Mallets and Bells, Plucks, Pads, Leads, FX |
-| [Gloam](./engines/gloam.md) | Produces dark, slowly changing drones suitable for cinematic background sounds. Each note simulates an ensemble of eight players. | 22 | Bass, Strings, Pads, Brass, Woodwinds, Vocal Sounds, FX |
+| [Gloam](./engines/gloam.md) | Produces dark, slowly changing drones suitable for cinematic background sounds. Each note simulates an ensemble of eight players. | 24 | Bass, Strings, Pads, Brass, Woodwinds, Vocal Sounds, FX |
+| [Wub](./engines/wub.md) | Produces wobble bass sounds for dubstep and related styles. | 20 | Bass, Leads, FX |
 | [Phase](./engines/phase.md) | Uses phase distortion instead of a filter. A single SHAPE control changes the waveform from a sine wave to a saw, square or pulse wave. | 19 | Bass, Keys, Mallets and Bells, Strings, Pads, Brass, Leads, FX |
 | [Relay](./engines/relay.md) | Uses wave sequencing with vector mixing. Each of the four oscillators plays a sequence of waveforms. | 19 | Bass, Keys, Mallets and Bells, Plucks, Strings, Pads, Brass, Woodwinds, Leads, Vocal Sounds, FX |
 | [Undertone](./engines/undertone.md) | Divides the fundamental frequency to generate the undertone series and processes the resulting tones through fixed formant filters. | 19 | Bass, Organ, Pads, Leads, Vocal Sounds, FX |
 | [Tines](./engines/tines.md) | Simulates tine and reed electric pianos with pickup, amp, phaser, chorus and tremolo. | 19 | Bass, Keys, Mallets and Bells, Pads |
-| [Wub](./engines/wub.md) | Produces wobble bass sounds for dubstep and related styles. | 19 | Bass, Leads, FX |
 | [Strings](./engines/strings.md) | Simulates violin, viola, cello and double bass as individual instruments or sections, using bowed, plucked or struck playing techniques. | 18 | Bass, Strings, Pads, Leads, FX |
 | [Swarm](./engines/swarm.md) | Uses up to eight oscillators per note to produce buzzing unison sounds or chords. | 18 | Bass, Strings, Pads, Leads, FX |
 | [Wind](./engines/wind.md) | Simulates air-driven instruments, including organ pipes, flutes, recorders, reeds, harmonium and accordion. | 18 | Keys, Organ, Pads, Woodwinds, Leads, FX |
