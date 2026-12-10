@@ -72,8 +72,8 @@ The style knob has five settings. The title line displays the name of the select
 
 | Style | Readout | What it does |
 |---|---|---|
-| **FINGER** | Finger | Simulates plucking each note with the soft pad of a finger. The bend in the string is always rounded, with a minimum time of 0.8 ms regardless of the HARDNESS setting. This produces an attack with less high-frequency content. |
-| **PICK** | Pick | Simulates plucking each note with the hard edge of a pick. The bend in the string is always sharp, with a maximum time of 0.05 ms. This produces a brighter attack. |
+| **FINGER** | Finger | Simulates plucking each note with the soft pad of a finger. The bend in the string is always rounded, with a minimum time of 2.5 ms regardless of the HARDNESS setting. This produces an attack with less high-frequency content. |
+| **PICK** | Pick | Simulates plucking each note with the hard edge of a pick. The bend in the string is always sharp, with a maximum time of 0.03 ms, and the pick adds a scrape of noise (NOISE at least 35 %). This produces a brighter attack. |
 | **THUMB** | Thumb | Simulates striking each note with the thumb. |
 | **POP** | Pop | Every note is plucked. A **pop** is a playing technique in which a finger is placed under the string and pulls it away from the fretboard. When released, the string strikes the frets. The pull distance is 1.3 times the STRENGTH setting, and the pluck angle is at least 76 deg. This causes the string to strike the frets even at low ANGLE settings. |
 | **SLAP** | Slap | Notes on the low strings (B, E and A) are struck with the thumb. Notes on the D and G strings are plucked using the pop technique. Slap bass players typically use these techniques on the respective strings. **Slap** refers to striking the string with the side of the thumb so that it hits the frets. |
