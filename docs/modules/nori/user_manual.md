@@ -251,24 +251,36 @@ The following table lists each engine, the number of presets that use it and the
 
 ***
 
-# Presets by engine
+# Presets by bank
 
-The following list shows the presets that use each engine.
+The following list shows the presets in each bank, in the order in which they appear in Nori. Read down each column.
 
-### Acid
+<table>
+<tr>
+<td valign="top">
 
+### Bass
+
+- Pluck Bass
+- Ladder Bass
+- Glide Bass
+- FM Bass
+- Hollow FM Bass
+- Snap Bass
+- Round Sub
 - Acid Saw
 - Acid Square
 - Acid Overdrive
-
-### Acid Machine
-
 - Driving Acid Line
 - Dub Acid Line
 - Overdriven Acid Line
-
-### Analog
-
+- Chorus Pulse Bass
+- Slap Bass
+- Fretboard Pick Bass
+- Fretboard Finger Bass
+- Finger Bass
+- Pick Bass
+- Upright Bass
 - Synthwave Stab Bass
 - Synthwave Unison Bass
 - Hoover
@@ -280,33 +292,83 @@ The following list shows the presets that use each engine.
 - Pure Sub
 - 808 Dirty
 - Toad Bass
-- Needle
-- Warm Analog Pad
-- PWM Polysynth Pad
-- Resonant Sweep Pad
-- Halo Pad
-- Dark Drone Pad
-- Supersaw Pad
-- Warhog
-- Jam 13
-- Big 12 dB Brass
-- 24 dB Poly Brass
-- Brass Stab
-- Sync Sweep Lead
-- Supersaw Lead
-- Mono Saw Lead
-- Whine Lead
-- Chiff Lead
-- Fifths Lead
-- Screaming Lead
-- Chip Pulse Lead
-- Future Lead
-- Thin Hissy
-- Replicator
-
-### Bark
-
+- Membrane Bass
+- Reese Wobble
+- FM Growl Bass
+- Industrial Grind
+- Triangle Bass
+- Square Bass
+- Arp Bass
+- Octave Hopper
+- Acid Chip Bass
+- Bent Saw Bass
+- Reso Pluck Bass
+- Ring Slap Bass
+- Techno Bounce
+- AI Slop Bass
+- Step Bass
+- Morph Bass
+- Folded Bass
+- Rubber Bass
+- Divided Bass
+- Polymeter Bass
+- Sub Stairs
 - Bark Tine Bass
+- Staccato Tuba
+- Tine Bass
+- Growl Reed Bass
+- Arco Bass
+- Upright Pizzicato
+- Hive Bass
+- Hornet Bass
+- Square Drone Bass
+- Tectonic Sub
+- Pulse Below
+- Half-Time Wub
+- Triplet Roller
+- Rate Switcher
+- Yoi Growl
+- Says Wow
+- Yah Yah Riddim
+- Riddim Zipper
+- Neuro Reese
+- Fold Monster
+- Tearout
+- Dub Pressure
+- Wub Per Note
+- Stab and Roll
+- Bass Marimba
+- Log Drum Bass
+- Glass Bass
+- Sub Rumble
+- Grind Bass
+- Chug Bass
+- Octave Under Bass
+- Phasor Warp
+
+### Keys
+
+- Glass Keys
+- FM E.Piano
+- Reed Piano
+- Clav
+- Polysynth Stab
+- Funk Keys
+- Chorus Harpsichord
+- FM E.Piano 1
+- FM Harpsichord
+- Split Filter Keys
+- Organ Chip
+- Crystal Arp
+- Gated Chords
+- Echo Chords
+- Bent Tine Piano
+- Bent Harpsichord
+- Conclave
+- Musette Accordion
+- Tine Keys
+- Songbook Chords
+- Bossa Strum
 - Bare Tines
 - Barking Tines
 - Bell Tines
@@ -319,256 +381,81 @@ The following list shows the presets that use each engine.
 - Reed Keys
 - Bark Snarling Reed
 - Spring Tines
-- Tonebar Bells
-- Struck Reeds
-- Bark Tine Haze
-- Drifting Tines
+- Velvet Tines
+- Bark Tines
+- Glass Tines
+- Phase Tines
+- Ping Pong Tines
+- Hollow Tines
+- Overdriven Tines
+- Worn Tines
+- Soul Reed
+- Tremolo Reed
+- Snarling Reed
+- Mellow Reed
+- Sixties Combo Piano
+- Celesta
+- Toy Piano
 
-### Basic
+</td>
+<td valign="top">
 
-- Pluck Bass
-- Glass Keys
-- Simple Organ
-- Soft Pad
-- Retro-Lead
-- Glide Lead
-- Mouser
+### Organ
 
-### Chip
-
-- Triangle Bass
-- Square Bass
-- Arp Bass
-- Octave Hopper
-- Acid Chip Bass
-- Organ Chip
-- Crystal Arp
-- Gated Chords
-- Echo Chords
-- Bell Chip
-- Ring Bells
-- Blip Pluck
-- Pluck Arp
-- Polyrhythm Pluck
-- Evolving Arp
-- Crushed Pad
-- Slow Drift Arp
-- Pulse Hero
-- Chip Arp
-- Hollow Lead
-- Octave Sweep Arp
-- Euclid Arp
-- One Finger Arp
-- Chip Sync
-- Chip Kick
-- Noise Hat
-- Chip Snare
-- Laser
-- Pickup
-- Swing Hats
-
-### Choir
-
-- Angel Pad
-- Vowel Drone
-- Sung Lead
-- Cathedral Choir
-- Aria
-- Low Chant
-- Children's Choir
-- Doo Section
-- Mmm-Ahh
-- Lah Singers
-- Breath Choir
-- Tenor Section
-- Swaying Vowels
-- Giant Voice
-- Tiny Choir
-- Haunted Choir
-
-### Chorus Poly
-
-- Chorus Pulse Bass
-- Polysynth Stab
-- Funk Keys
-- Chorus Harpsichord
-- Chorus Organ
-- Chorused Bell
-- String Machine
-- Chorus Strings
-- Sweep Pad
-- Warm Chorus Pad
-- Orchestral Pad
-- Release Sweep
-- Poly Brass
-- Chorus Brass
-- Clarinet
-
-### FM
-
-- FM Bass
-- Hollow FM Bass
-- Snap Bass
-- Round Sub
-- FM E.Piano
-- Reed Piano
-- Clav
-- FM E.Piano 1
-- FM Harpsichord
 - Organ
+- Chorus Organ
 - FM Pipe Organ
+- Simple Organ
+- Tonewheel Jazz
+- Full Tonewheel
+- Gospel Drawbars
+- Rock Overdrive
+- Soft Ballad Organ
+- Whistle Organ
+- Principal Chorus
+- Full Plenum
+- Stopped Flute
+- Flute Celeste
+- Gamba Celeste
+- Trumpet Stop
+- Vox Humana Trem
+- Parlour Harmonium
+- Mixture Stop
+- Radio Hall Organ
+- Reed Mixture
+
+### Mallets and Bells
+
 - Bell
 - Marimba
 - Glass
+- Chorused Bell
 - FM Vibes
 - FM Glockenspiel
 - FM Xylophone
 - FM Tubular Bells
-- Filter Pluck
-- FM Harp
-- FM Koto
-- FM Sitar
-- FM Guitar
-- FM Banjo
-- FM Strings
-- FM Pizzicato
-- Detuned Pad
-- Metallic Pad
-- Air Pad
-- Brass
-- FM Flute
-- FM Piccolo
-- FM Oboe
-- FM Clarinet
-- FM Bassoon
-- FM Recorder
-- FM Pan Flute
-- Sync Lead
-- FM Voice
-
-### Fold
-
-- Folded Bass
-- Rubber Bass
+- Renda
+- Silver Hammers
+- Modal Mallet
+- Bell Chip
+- Ring Bells
+- Bent Bell
+- Window Mallet
+- Tine Rain
+- Kalimba Steps
 - Gate Marimba
 - Folded Bell
 - Bamboo Chime
 - Tongue Drum
-- Bongo Ping
-- Folded Pluck
-- Rubber Pluck
-- Gourd Pluck
-- Folded Drone
-- Shoreline Pad
-- Timbre Lead
-- Zero Cross Lead
-- Random Pings
-- Ring Swirl
-- Ocean Wash
-
-### Fretboard
-
-- Slap Bass
-- Fretboard Pick Bass
-- Fretboard Finger Bass
-- Nylon Guitar
-
-### Gloam
-
-- Tectonic Sub
-- Pulse Below
-- Cluster Strings
-- Slow Bow Bed
-- Evolving Organoid
-- Slow Leviathan
-- Quiet Colossus
-- Lydian Aurora
-- Black Sun
-- Standing Stone
-- Deckard
-- Submerged
-- Low Brass Tide
-- Reed Fog
-- Hollow Congregation
-- Mountain Throat
-- Endless Descent
-- Rising Dread
-- Bowed Metal
-- Wind in the Wires
-- Glass Vigil
-- Hull Stress
-- Landing Bay
-- High Tension
-
-### Horn
-
-- Staccato Tuba
-- Horn Swell
-- Solo Trumpet
-- Stem Mute Trumpet
-- Cup Mute Trumpet
-- Flugel Ballad
-- Band Cornet
-- Four French Horns
-- Stopped Horn
-- Slide Trombone
-- Plunger Growl
-- Mellow Euphonium
-- Fanfare Trio
-- Lip Slur Horn
-- Doit Lead
-- Alphorn Valley
-
-### Howl
-
-- Grind Bass
-- Chug Bass
-- Octave Under Bass
-- Edge of Breakup
-- Wide Chime
-- Muted Drive
-- Slapback Twang
-- Warm Neck
-- Twelve String
-- Muted Echo
-- Tremolo Surf
-- Feedback Fifths
-- Endless Strings
-- Glass Flute
-- Wire Wall
-- Machine Chug
-- Drop Riff
-- Crunch Stack
-- Hot Lead
-- Singing Sustain
-- Octave Bloom
-- Twelfth Howl
-- Octave Fuzz
-- Sputter Fuzz
-- Low Rate Lead
-- Wire Line
-- Combo Growl
-- Brutal
-- Bender
-- Banger
-- Pinch Scream
-- Feedback Squeal
-- Drill Press
-- Dying Radio
-
-### Ladder
-
-- Ladder Bass
-- Glide Bass
-
-### Modal
-
-- Bass Marimba
-- Log Drum Bass
-- Glass Bass
-- Sub Rumble
-- Celesta
-- Toy Piano
+- Tine Plate
+- Bell Sweep
+- Bar Chimes
+- Marimba Ladder
+- Tonebar Bells
+- Struck Reeds
+- Tine Celeste
+- Electric Vibes
+- Electric Thumb Piano
 - Concert Marimba
 - Marimba Roll
 - Xylophone
@@ -586,102 +473,73 @@ The following list shows the presets that use each engine.
 - Timpani
 - Bell Plate
 - Hyoshigi
-- Hammered Dulcimer
-- Glass Armonica
-- Bowed Vibraphone
-- Temple Bowls
-- Wind Harp
-- Singing Saw
-- Crystal Lead
-- Tam-Tam Swell
-- Temple Bell
-- Disoriented
 
-### Organ
+### Plucks
 
-- Tonewheel Jazz
-- Full Tonewheel
-- Gospel Drawbars
-- Rock Overdrive
-- Soft Ballad Organ
-- Whistle Organ
-
-### Phase
-
-- Bent Saw Bass
-- Reso Pluck Bass
-- Ring Slap Bass
-- Techno Bounce
-- AI Slop Bass
-- Bent Tine Piano
-- Bent Harpsichord
-- Conclave
-- Bent Bell
-- Window Mallet
-- Bent Strings
-- Breathing Pad
-- Formant Pad
-- Stepped Sweep Pad
-- Phase Horns
-- Reso Sweep Lead
-- Square Bend Lead
-- Bright and Clear
-- Noise Surf
-
-### Relay
-
-- Step Bass
-- Morph Bass
-- Tine Keys
-- Tine Rain
-- Kalimba Steps
+- Filter Pluck
+- FM Harp
+- FM Koto
+- FM Sitar
+- FM Guitar
+- FM Banjo
+- Steel-String Guitar
+- Nylon-String Guitar
+- Clean Electric Guitar
+- Muted Electric Guitar
+- Concert Harp
+- Banjo
+- Koto
+- Synth Pluck
+- Needle
+- Cosmos
+- Bitcrush Pluck
+- Soft Transport
+- Blip Pluck
+- Pluck Arp
+- Polyrhythm Pluck
+- Evolving Arp
 - Strummed Steps
-- Bowed Motion
-- Glass Cathedral
-- Night Transit
-- Drift Choir
-- Rust Horizon
-- Brass Motion
-- Chiff Flute
-- Overtone Lead
-- Syllable Chain
-- Whisper Steps
-- Clockwork
-- Scrub Wheel
-- Concrete
-
-### Ribbon
-
-- Palm Strings
-- Sympathetic Viol
-- Spring Gambe
-- Diffuser Pad
-- Palm Halo
-- Gong Bloom Pad
-- Ribbon Lead
-- Swooping Sine
-- Gambe Lead
-- Nasal Ribbon
-- Octave Ribbon
-- Ether Voice
-- Soprano Wail
-- Ghost Voice
-- Metal Gong
-- Sci-Fi Swoop
-- Ribbon Wind
-
-### Sitar
-
+- Bongo Ping
+- Folded Pluck
+- Rubber Pluck
+- Gourd Pluck
+- Chord Harp
+- Stacked Thirds
+- Porch Strummer
+- Fingerpicked Harp
 - Sitar
 - Tanpura
 - Electric Sitar
 - SlideTar
 - PolyTar
+- Hammered Dulcimer
+- Edge of Breakup
+- Wide Chime
+- Muted Drive
+- Slapback Twang
+- Warm Neck
+- Twelve String
+- Muted Echo
+- Tremolo Surf
+- Nylon Guitar
+
+</td>
+<td valign="top">
 
 ### Strings
 
-- Arco Bass
-- Upright Pizzicato
+- String Machine
+- Chorus Strings
+- FM Strings
+- FM Pizzicato
+- Pizzicato Strings
+- Imperial
+- PWM Strings
+- Bent Strings
+- Bowed Motion
+- Palm Strings
+- Sympathetic Viol
+- Spring Gambe
 - Solo Violin
 - Solo Cello
 - String Quartet
@@ -694,57 +552,207 @@ The following list shows the presets that use each engine.
 - Pizzicato Section
 - Flautando Strings
 - Con Sordino
-- Adagio Strings
-- Folk Fiddle
-- Col Legno
-- Ponticello Shiver
+- Hive Strings
+- Shimmer Ensemble
+- Cluster Strings
+- Slow Bow Bed
+- Feedback Fifths
+- Endless Strings
 
-### Strum
+### Pads
 
-- Songbook Chords
-- Bossa Strum
-- Tine Plate
-- Bell Sweep
-- Bar Chimes
-- Marimba Ladder
-- Chord Harp
-- Stacked Thirds
-- Porch Strummer
-- Fingerpicked Harp
+- Soft Pad
+- Detuned Pad
+- Metallic Pad
+- Air Pad
+- Sweep Pad
+- Warm Chorus Pad
+- Orchestral Pad
+- Release Sweep
+- Warm Analog Pad
+- PWM Polysynth Pad
+- Resonant Sweep Pad
+- Halo Pad
+- Dark Drone Pad
+- Supersaw Pad
+- Warhog
+- Jam 13
+- Glass Scanner
+- Choir Pad
+- Crushed Pad
+- Slow Drift Arp
+- Breathing Pad
+- Formant Pad
+- Stepped Sweep Pad
+- Vocoder Pad
+- Angel Pad
+- Vowel Drone
+- Chapel Air
+- Glass Cathedral
+- Night Transit
+- Drift Choir
+- Rust Horizon
+- Folded Drone
+- Shoreline Pad
 - Shimmer Strum
 - Music Box Haze
 - Drone Harp
-- One Finger Band
-- Waltz Machine
-- Rain on Strings
-- Zipper Strum
-
-### Swarm
-
-- Hive Bass
-- Hornet Bass
-- Square Drone Bass
-- Hive Strings
-- Shimmer Ensemble
+- Glow Lamp Pad
+- Falling Undertones
+- Prime Drone
+- Bark Tine Haze
+- Drifting Tines
+- Horn Swell
+- Diffuser Pad
+- Palm Halo
+- Gong Bloom Pad
+- Tine Haze
+- Adagio Strings
 - Opening Sky
 - Sunrise Chord
 - Overtone Choir
 - Gathering Dusk
 - Pentatonic Cloud
+- Evolving Organoid
+- Slow Leviathan
+- Quiet Colossus
+- Lydian Aurora
+- Black Sun
+- Standing Stone
+- Deckard
+- Submerged
+- Glass Armonica
+- Bowed Vibraphone
+- Temple Bowls
+- Wind Harp
+
+### Brass
+
+- Brass
+- Poly Brass
+- Chorus Brass
+- Big 12 dB Brass
+- 24 dB Poly Brass
+- Brass Stab
+- Wavefold Brass
+- Phase Horns
+- Brass Motion
+- Solo Trumpet
+- Stem Mute Trumpet
+- Cup Mute Trumpet
+- Flugel Ballad
+- Band Cornet
+- Four French Horns
+- Stopped Horn
+- Slide Trombone
+- Plunger Growl
+- Mellow Euphonium
+- Fanfare Trio
+- Lip Slur Horn
+- Low Brass Tide
+
+### Woodwinds
+
+- Clarinet
+- FM Flute
+- FM Piccolo
+- FM Oboe
+- FM Clarinet
+- FM Bassoon
+- FM Recorder
+- FM Pan Flute
+- Breathy Flute
+- Alto Recorder
+- Pan Pipes
+- Clay Ocarina
+- Wooden Clarinet
+- Pastoral Oboe
+- Chiff Flute
+- Reed Fog
+- Glass Flute
+
+</td>
+<td valign="top">
+
+### Leads
+
+- Retro-Lead
+- Glide Lead
+- Sync Lead
+- Sync Sweep Lead
+- Supersaw Lead
+- Mono Saw Lead
+- Whine Lead
+- Chiff Lead
+- Fifths Lead
+- Screaming Lead
+- Chip Pulse Lead
+- Future Lead
+- Thin Hissy
+- Mouser
+- Supersaw Anthem
+- Sync Sweep Lead
+- Zombie Lead
+- Neon
+- Pulse Hero
+- Chip Arp
+- Hollow Lead
+- Octave Sweep Arp
+- Euclid Arp
+- One Finger Arp
+- Chip Sync
+- Reso Sweep Lead
+- Square Bend Lead
+- Talk Box Lead
+- Vocoder Lead
+- Bright and Clear
+- Sung Lead
+- Blues Harmonica
+- Overtone Lead
+- Timbre Lead
+- Zero Cross Lead
+- Wire Lead
+- Trumpet Mixture
+- Ratio Arp
+- Doit Lead
+- Ribbon Lead
+- Swooping Sine
+- Gambe Lead
+- Nasal Ribbon
+- Octave Ribbon
+- Folk Fiddle
 - Hive Lead
 - Angry Wasp
 - Whistling Flock
 - Blooming Fifths
 - Hollow Swarm Lead
-- Gathering Swarm
-- Breathing Hive
-- Overtone Zip
+- Sync Screech
+- Yoi Lead
+- Pumping Chords
+- Singing Saw
+- Crystal Lead
+- Wire Wall
+- Machine Chug
+- Drop Riff
+- Crunch Stack
+- Hot Lead
+- Singing Sustain
+- Octave Bloom
+- Twelfth Howl
+- Octave Fuzz
+- Sputter Fuzz
+- Low Rate Lead
+- Wire Line
+- Combo Growl
+- Brutal
+- Bender
+- Banger
+- Pinch Scream
 
-### Talk
+### Vocal Sounds
 
-- Vocoder Pad
-- Talk Box Lead
-- Vocoder Lead
+- FM Voice
+- Vowel Morph
 - Singing Machine
 - Robot Choir
 - Whisper Box
@@ -753,135 +761,87 @@ The following list shows the presets that use each engine.
 - Vocoder Choir
 - Count Off
 - Toy Talker
+- Cathedral Choir
+- Aria
+- Low Chant
+- Children's Choir
+- Doo Section
+- Mmm-Ahh
+- Lah Singers
+- Breath Choir
+- Tenor Section
+- Swaying Vowels
+- Syllable Chain
+- Whisper Steps
+- Undertone Choir
+- Vowel Steps
+- Throat Drone
+- Ether Voice
+- Soprano Wail
+- Ghost Voice
+- Hollow Congregation
+- Mountain Throat
+
+### FX
+
+- Replicator
+- Territory
+- Chip Kick
+- Noise Hat
+- Chip Snare
+- Laser
+- Pickup
+- Swing Hats
+- Noise Surf
 - Tin Can Warning
 - Number Station
 - Beatbox Robot
 - Glitch Talker
-
-### Tines
-
-- Tine Bass
-- Growl Reed Bass
-- Velvet Tines
-- Bark Tines
-- Glass Tines
-- Phase Tines
-- Ping Pong Tines
-- Hollow Tines
-- Overdriven Tines
-- Worn Tines
-- Soul Reed
-- Tremolo Reed
-- Snarling Reed
-- Mellow Reed
-- Sixties Combo Piano
-- Tine Celeste
-- Electric Vibes
-- Electric Thumb Piano
-- Tine Haze
-
-### Undertone
-
-- Divided Bass
-- Polymeter Bass
-- Sub Stairs
-- Mixture Stop
-- Radio Hall Organ
-- Reed Mixture
-- Glow Lamp Pad
-- Falling Undertones
-- Prime Drone
-- Wire Lead
-- Trumpet Mixture
-- Ratio Arp
-- Undertone Choir
-- Vowel Steps
-- Throat Drone
+- Giant Voice
+- Tiny Choir
+- Haunted Choir
+- Overblown Pipes
+- Clockwork
+- Scrub Wheel
+- Random Pings
+- Ring Swirl
+- Ocean Wash
+- One Finger Band
+- Waltz Machine
+- Rain on Strings
+- Zipper Strum
 - Bird Calls
 - Tower Bells
 - Ratio Machine
-- Space Chase
-
-### Waveguide
-
-- Finger Bass
-- Pick Bass
-- Upright Bass
-- Membrane Bass
-- Renda
-- Silver Hammers
-- Steel-String Guitar
-- Nylon-String Guitar
-- Clean Electric Guitar
-- Muted Electric Guitar
-- Concert Harp
-- Banjo
-- Koto
-- Synth Pluck
-- Cosmos
-- Pizzicato Strings
-- Imperial
-
-### Wavetable
-
-- Reese Wobble
-- FM Growl Bass
-- Industrial Grind
-- Split Filter Keys
-- Modal Mallet
-- Bitcrush Pluck
-- Soft Transport
-- PWM Strings
-- Glass Scanner
-- Choir Pad
-- Wavefold Brass
-- Supersaw Anthem
-- Sync Sweep Lead
-- Zombie Lead
-- Neon
-- Vowel Morph
-- Territory
-
-### Wind
-
-- Musette Accordion
-- Principal Chorus
-- Full Plenum
-- Stopped Flute
-- Flute Celeste
-- Gamba Celeste
-- Trumpet Stop
-- Vox Humana Trem
-- Parlour Harmonium
-- Chapel Air
-- Breathy Flute
-- Alto Recorder
-- Pan Pipes
-- Clay Ocarina
-- Wooden Clarinet
-- Pastoral Oboe
-- Blues Harmonica
-- Overblown Pipes
-
-### Wub
-
-- Half-Time Wub
-- Triplet Roller
-- Rate Switcher
-- Yoi Growl
-- Says Wow
-- Yah Yah Riddim
-- Riddim Zipper
-- Neuro Reese
-- Fold Monster
-- Tearout
-- Dub Pressure
-- Wub Per Note
-- Stab and Roll
-- Phasor Warp
-- Sync Screech
-- Yoi Lead
-- Pumping Chords
+- Alphorn Valley
+- Metal Gong
+- Sci-Fi Swoop
+- Ribbon Wind
+- Col Legno
+- Ponticello Shiver
+- Gathering Swarm
+- Breathing Hive
+- Overtone Zip
+- Endless Descent
+- Rising Dread
+- Bowed Metal
+- Wind in the Wires
+- Glass Vigil
+- Hull Stress
 - Dub Siren
 - Pew Pew
 - Babble Bot
+- Landing Bay
+- High Tension
+- Space Chase
+- Concrete
+- Tam-Tam Swell
+- Temple Bell
+- Disoriented
+- Feedback Squeal
+- Drill Press
+- Dying Radio
+
+</td>
+</tr>
+</table>
