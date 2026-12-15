@@ -6,7 +6,7 @@
 
 Nori is a preset synthesizer. You can select a sound with two knobs and play it immediately. The presets include marimbas, wobble basses, choirs, drones and sitars.
 
-Nori contains **31 synthesis engines**, including analog-style subtractive synthesis, FM, wavetable synthesis, physical models of strings, winds and struck objects, vocal synthesis, wave sequencing, and others. Nori includes **537 presets** organized into **12 banks**. Each preset selects a synthesis engine and specifies its parameter values. Each engine has its own set of controls on Nori's screen. You can use the presets without modification or adjust their parameters.
+Nori contains **31 synthesis engines**, including analog-style subtractive synthesis, FM, wavetable synthesis, physical models of strings, winds and struck objects, vocal synthesis, wave sequencing, and others. Nori includes **538 presets** organized into **12 banks**. Each preset selects a synthesis engine and specifies its parameter values. Each engine has its own set of controls on Nori's screen. You can use the presets without modification or adjust their parameters.
 
 Nori supports polyphonic playback through a polyphonic cable, its built-in keyboard, or both simultaneously. It has two assignable modulation inputs, **P1** and **P2**, which can control almost any parameter on the screen.
 
@@ -67,7 +67,7 @@ You can use the keyboard and the GATE input simultaneously. This allows you to a
 | Keys | 48 |
 | [Organ](./engines/organ.md) | 21 |
 | Mallets and Bells | 47 |
-| Plucks | 45 |
+| Plucks | 46 |
 | Strings | 30 |
 | Pads | 64 |
 | Brass | 22 |
@@ -244,7 +244,644 @@ The following table lists each engine, the number of presets that use it and the
 | [Basic](./engines/basic.md) | Uses classic subtractive synthesis with two oscillators. | 7 | Bass, Keys, Organ, Pads, Leads |
 | Organ | Simulates a drawbar tonewheel organ with a rotary speaker. | 6 | Organ |
 | [Sitar](./engines/sitar.md) | Simulates a string on a sitar's jawari bridge, including sympathetic strings and note bending by pulling the string (meend). | 5 | Plucks |
+| [Fretboard](./engines/fretboard.md) | Simulates a bass string striking the frets during slap and pop techniques or forceful playing with a pick or fingers. | 4 | Bass, Plucks |
 | [Acid](./engines/acid.md) | Produces 303-style acid bass sounds with distortion. | 3 | Bass |
 | [Acid Machine](./engines/acid-machine.md) | Uses a sequenced 303 to play an acid bass line in the key of the held note. | 3 | Bass |
-| [Fretboard](./engines/fretboard.md) | Simulates a bass string striking the frets during slap and pop techniques or forceful playing with a pick or fingers. | 3 | Bass |
 | [Ladder](./engines/ladder.md) | Uses three oscillators and a 24 dB ladder filter, similar to classic monophonic synthesizers. | 2 | Bass |
+
+***
+
+# Presets by engine
+
+The following list shows the presets that use each engine.
+
+### Acid
+
+- Acid Saw
+- Acid Square
+- Acid Overdrive
+
+### Acid Machine
+
+- Driving Acid Line
+- Dub Acid Line
+- Overdriven Acid Line
+
+### Analog
+
+- Synthwave Stab Bass
+- Synthwave Unison Bass
+- Hoover
+- Reese
+- Wide Reese
+- Wobble Bass
+- 808 Boom
+- Classic 808
+- Pure Sub
+- 808 Dirty
+- Toad Bass
+- Needle
+- Warm Analog Pad
+- PWM Polysynth Pad
+- Resonant Sweep Pad
+- Halo Pad
+- Dark Drone Pad
+- Supersaw Pad
+- Warhog
+- Jam 13
+- Big 12 dB Brass
+- 24 dB Poly Brass
+- Brass Stab
+- Sync Sweep Lead
+- Supersaw Lead
+- Mono Saw Lead
+- Whine Lead
+- Chiff Lead
+- Fifths Lead
+- Screaming Lead
+- Chip Pulse Lead
+- Future Lead
+- Thin Hissy
+- Replicator
+
+### Bark
+
+- Bark Tine Bass
+- Bare Tines
+- Barking Tines
+- Bell Tines
+- Pan Tines
+- Phased Tines
+- Bright Chorus Tines
+- Felt Tines
+- Bark Worn Tines
+- Pedal Tines
+- Reed Keys
+- Bark Snarling Reed
+- Spring Tines
+- Tonebar Bells
+- Struck Reeds
+- Bark Tine Haze
+- Drifting Tines
+
+### Basic
+
+- Pluck Bass
+- Glass Keys
+- Simple Organ
+- Soft Pad
+- Retro-Lead
+- Glide Lead
+- Mouser
+
+### Chip
+
+- Triangle Bass
+- Square Bass
+- Arp Bass
+- Octave Hopper
+- Acid Chip Bass
+- Organ Chip
+- Crystal Arp
+- Gated Chords
+- Echo Chords
+- Bell Chip
+- Ring Bells
+- Blip Pluck
+- Pluck Arp
+- Polyrhythm Pluck
+- Evolving Arp
+- Crushed Pad
+- Slow Drift Arp
+- Pulse Hero
+- Chip Arp
+- Hollow Lead
+- Octave Sweep Arp
+- Euclid Arp
+- One Finger Arp
+- Chip Sync
+- Chip Kick
+- Noise Hat
+- Chip Snare
+- Laser
+- Pickup
+- Swing Hats
+
+### Choir
+
+- Angel Pad
+- Vowel Drone
+- Sung Lead
+- Cathedral Choir
+- Aria
+- Low Chant
+- Children's Choir
+- Doo Section
+- Mmm-Ahh
+- Lah Singers
+- Breath Choir
+- Tenor Section
+- Swaying Vowels
+- Giant Voice
+- Tiny Choir
+- Haunted Choir
+
+### Chorus Poly
+
+- Chorus Pulse Bass
+- Polysynth Stab
+- Funk Keys
+- Chorus Harpsichord
+- Chorus Organ
+- Chorused Bell
+- String Machine
+- Chorus Strings
+- Sweep Pad
+- Warm Chorus Pad
+- Orchestral Pad
+- Release Sweep
+- Poly Brass
+- Chorus Brass
+- Clarinet
+
+### FM
+
+- FM Bass
+- Hollow FM Bass
+- Snap Bass
+- Round Sub
+- FM E.Piano
+- Reed Piano
+- Clav
+- FM E.Piano 1
+- FM Harpsichord
+- Organ
+- FM Pipe Organ
+- Bell
+- Marimba
+- Glass
+- FM Vibes
+- FM Glockenspiel
+- FM Xylophone
+- FM Tubular Bells
+- Filter Pluck
+- FM Harp
+- FM Koto
+- FM Sitar
+- FM Guitar
+- FM Banjo
+- FM Strings
+- FM Pizzicato
+- Detuned Pad
+- Metallic Pad
+- Air Pad
+- Brass
+- FM Flute
+- FM Piccolo
+- FM Oboe
+- FM Clarinet
+- FM Bassoon
+- FM Recorder
+- FM Pan Flute
+- Sync Lead
+- FM Voice
+
+### Fold
+
+- Folded Bass
+- Rubber Bass
+- Gate Marimba
+- Folded Bell
+- Bamboo Chime
+- Tongue Drum
+- Bongo Ping
+- Folded Pluck
+- Rubber Pluck
+- Gourd Pluck
+- Folded Drone
+- Shoreline Pad
+- Timbre Lead
+- Zero Cross Lead
+- Random Pings
+- Ring Swirl
+- Ocean Wash
+
+### Fretboard
+
+- Slap Bass
+- Fretboard Pick Bass
+- Fretboard Finger Bass
+- Nylon Guitar
+
+### Gloam
+
+- Tectonic Sub
+- Pulse Below
+- Cluster Strings
+- Slow Bow Bed
+- Evolving Organoid
+- Slow Leviathan
+- Quiet Colossus
+- Lydian Aurora
+- Black Sun
+- Standing Stone
+- Deckard
+- Submerged
+- Low Brass Tide
+- Reed Fog
+- Hollow Congregation
+- Mountain Throat
+- Endless Descent
+- Rising Dread
+- Bowed Metal
+- Wind in the Wires
+- Glass Vigil
+- Hull Stress
+- Landing Bay
+- High Tension
+
+### Horn
+
+- Staccato Tuba
+- Horn Swell
+- Solo Trumpet
+- Stem Mute Trumpet
+- Cup Mute Trumpet
+- Flugel Ballad
+- Band Cornet
+- Four French Horns
+- Stopped Horn
+- Slide Trombone
+- Plunger Growl
+- Mellow Euphonium
+- Fanfare Trio
+- Lip Slur Horn
+- Doit Lead
+- Alphorn Valley
+
+### Howl
+
+- Grind Bass
+- Chug Bass
+- Octave Under Bass
+- Edge of Breakup
+- Wide Chime
+- Muted Drive
+- Slapback Twang
+- Warm Neck
+- Twelve String
+- Muted Echo
+- Tremolo Surf
+- Feedback Fifths
+- Endless Strings
+- Glass Flute
+- Wire Wall
+- Machine Chug
+- Drop Riff
+- Crunch Stack
+- Hot Lead
+- Singing Sustain
+- Octave Bloom
+- Twelfth Howl
+- Octave Fuzz
+- Sputter Fuzz
+- Low Rate Lead
+- Wire Line
+- Combo Growl
+- Brutal
+- Bender
+- Banger
+- Pinch Scream
+- Feedback Squeal
+- Drill Press
+- Dying Radio
+
+### Ladder
+
+- Ladder Bass
+- Glide Bass
+
+### Modal
+
+- Bass Marimba
+- Log Drum Bass
+- Glass Bass
+- Sub Rumble
+- Celesta
+- Toy Piano
+- Concert Marimba
+- Marimba Roll
+- Xylophone
+- Vibraphone
+- Glockenspiel
+- Tubular Bells
+- Bronze Bell
+- Singing Bowl
+- Crystal Glasses
+- Kalimba
+- Music Box
+- Steel Pan
+- Handpan
+- Gamelan Gender
+- Timpani
+- Bell Plate
+- Hyoshigi
+- Hammered Dulcimer
+- Glass Armonica
+- Bowed Vibraphone
+- Temple Bowls
+- Wind Harp
+- Singing Saw
+- Crystal Lead
+- Tam-Tam Swell
+- Temple Bell
+- Disoriented
+
+### Organ
+
+- Tonewheel Jazz
+- Full Tonewheel
+- Gospel Drawbars
+- Rock Overdrive
+- Soft Ballad Organ
+- Whistle Organ
+
+### Phase
+
+- Bent Saw Bass
+- Reso Pluck Bass
+- Ring Slap Bass
+- Techno Bounce
+- AI Slop Bass
+- Bent Tine Piano
+- Bent Harpsichord
+- Conclave
+- Bent Bell
+- Window Mallet
+- Bent Strings
+- Breathing Pad
+- Formant Pad
+- Stepped Sweep Pad
+- Phase Horns
+- Reso Sweep Lead
+- Square Bend Lead
+- Bright and Clear
+- Noise Surf
+
+### Relay
+
+- Step Bass
+- Morph Bass
+- Tine Keys
+- Tine Rain
+- Kalimba Steps
+- Strummed Steps
+- Bowed Motion
+- Glass Cathedral
+- Night Transit
+- Drift Choir
+- Rust Horizon
+- Brass Motion
+- Chiff Flute
+- Overtone Lead
+- Syllable Chain
+- Whisper Steps
+- Clockwork
+- Scrub Wheel
+- Concrete
+
+### Ribbon
+
+- Palm Strings
+- Sympathetic Viol
+- Spring Gambe
+- Diffuser Pad
+- Palm Halo
+- Gong Bloom Pad
+- Ribbon Lead
+- Swooping Sine
+- Gambe Lead
+- Nasal Ribbon
+- Octave Ribbon
+- Ether Voice
+- Soprano Wail
+- Ghost Voice
+- Metal Gong
+- Sci-Fi Swoop
+- Ribbon Wind
+
+### Sitar
+
+- Sitar
+- Tanpura
+- Electric Sitar
+- SlideTar
+- PolyTar
+
+### Strings
+
+- Arco Bass
+- Upright Pizzicato
+- Solo Violin
+- Solo Cello
+- String Quartet
+- Violin Section
+- Cello Section
+- String Orchestra
+- Marcato Strings
+- Spiccato Strings
+- Tremolo Strings
+- Pizzicato Section
+- Flautando Strings
+- Con Sordino
+- Adagio Strings
+- Folk Fiddle
+- Col Legno
+- Ponticello Shiver
+
+### Strum
+
+- Songbook Chords
+- Bossa Strum
+- Tine Plate
+- Bell Sweep
+- Bar Chimes
+- Marimba Ladder
+- Chord Harp
+- Stacked Thirds
+- Porch Strummer
+- Fingerpicked Harp
+- Shimmer Strum
+- Music Box Haze
+- Drone Harp
+- One Finger Band
+- Waltz Machine
+- Rain on Strings
+- Zipper Strum
+
+### Swarm
+
+- Hive Bass
+- Hornet Bass
+- Square Drone Bass
+- Hive Strings
+- Shimmer Ensemble
+- Opening Sky
+- Sunrise Chord
+- Overtone Choir
+- Gathering Dusk
+- Pentatonic Cloud
+- Hive Lead
+- Angry Wasp
+- Whistling Flock
+- Blooming Fifths
+- Hollow Swarm Lead
+- Gathering Swarm
+- Breathing Hive
+- Overtone Zip
+
+### Talk
+
+- Vocoder Pad
+- Talk Box Lead
+- Vocoder Lead
+- Singing Machine
+- Robot Choir
+- Whisper Box
+- Tiny Robot
+- Giant Robot
+- Vocoder Choir
+- Count Off
+- Toy Talker
+- Tin Can Warning
+- Number Station
+- Beatbox Robot
+- Glitch Talker
+
+### Tines
+
+- Tine Bass
+- Growl Reed Bass
+- Velvet Tines
+- Bark Tines
+- Glass Tines
+- Phase Tines
+- Ping Pong Tines
+- Hollow Tines
+- Overdriven Tines
+- Worn Tines
+- Soul Reed
+- Tremolo Reed
+- Snarling Reed
+- Mellow Reed
+- Sixties Combo Piano
+- Tine Celeste
+- Electric Vibes
+- Electric Thumb Piano
+- Tine Haze
+
+### Undertone
+
+- Divided Bass
+- Polymeter Bass
+- Sub Stairs
+- Mixture Stop
+- Radio Hall Organ
+- Reed Mixture
+- Glow Lamp Pad
+- Falling Undertones
+- Prime Drone
+- Wire Lead
+- Trumpet Mixture
+- Ratio Arp
+- Undertone Choir
+- Vowel Steps
+- Throat Drone
+- Bird Calls
+- Tower Bells
+- Ratio Machine
+- Space Chase
+
+### Waveguide
+
+- Finger Bass
+- Pick Bass
+- Upright Bass
+- Membrane Bass
+- Renda
+- Silver Hammers
+- Steel-String Guitar
+- Nylon-String Guitar
+- Clean Electric Guitar
+- Muted Electric Guitar
+- Concert Harp
+- Banjo
+- Koto
+- Synth Pluck
+- Cosmos
+- Pizzicato Strings
+- Imperial
+
+### Wavetable
+
+- Reese Wobble
+- FM Growl Bass
+- Industrial Grind
+- Split Filter Keys
+- Modal Mallet
+- Bitcrush Pluck
+- Soft Transport
+- PWM Strings
+- Glass Scanner
+- Choir Pad
+- Wavefold Brass
+- Supersaw Anthem
+- Sync Sweep Lead
+- Zombie Lead
+- Neon
+- Vowel Morph
+- Territory
+
+### Wind
+
+- Musette Accordion
+- Principal Chorus
+- Full Plenum
+- Stopped Flute
+- Flute Celeste
+- Gamba Celeste
+- Trumpet Stop
+- Vox Humana Trem
+- Parlour Harmonium
+- Chapel Air
+- Breathy Flute
+- Alto Recorder
+- Pan Pipes
+- Clay Ocarina
+- Wooden Clarinet
+- Pastoral Oboe
+- Blues Harmonica
+- Overblown Pipes
+
+### Wub
+
+- Half-Time Wub
+- Triplet Roller
+- Rate Switcher
+- Yoi Growl
+- Says Wow
+- Yah Yah Riddim
+- Riddim Zipper
+- Neuro Reese
+- Fold Monster
+- Tearout
+- Dub Pressure
+- Wub Per Note
+- Stab and Roll
+- Phasor Warp
+- Sync Screech
+- Yoi Lead
+- Pumping Chords
+- Dub Siren
+- Pew Pew
+- Babble Bot
