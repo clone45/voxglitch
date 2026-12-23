@@ -66,6 +66,10 @@ What it checks, for context (the script is authoritative):
   `-fsyntax-only` is not used because it misses codegen-time warnings)
 - `scripts/static_analysis/analyze.py` reports nothing beyond the baseline
 - `plugin.json` version changed since the last `src/` commit
+- the version has an entry on voxglitch.com/changelog: written in
+  `../voxglitch_website/data/changelog.md` (format at the top of that file) and
+  pushed. Draft it from the commits, show it to Bret, and push the website only
+  on his word.
 - every module's `manualUrl` resolves (HEAD request). A *missing* manualUrl
   is warning-only — fourteen legacy modules have never had one (Bret's call,
   2026-08-29) — but a set-and-broken or non-http URL still fails.

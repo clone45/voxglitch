@@ -419,6 +419,16 @@ def write_library_issue(version, commit_hash, module, kind):
             "title": title, "body": body}
 
 
+def check_changelog():
+    """Check: this version is on voxglitch.com/changelog. The script and the
+    text live in the website repo, shared with the Devices plugin's check."""
+    script = REPO_ROOT.parent / "voxglitch_website" / "scripts" / "check_changelog.py"
+    result = subprocess.run([sys.executable, str(script), "free", get_plugin_version()],
+                            capture_output=True, text=True)
+    return {"name": "Change log entry published", "passed": result.returncode == 0,
+            "detail": (result.stdout + result.stderr).strip()}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--module", help='module name for the issue title, e.g. "Piano Roll"')
@@ -441,6 +451,7 @@ def main():
         check_null_module_in_widget_ctors(),
         check_build_flags(),
         check_version_bumped(args.version_ok),
+        check_changelog(),
         check_module_manual_urls(),
         check_module_manual_urls_reachable(),
         commit_info,
