@@ -30,7 +30,7 @@ struct PianoRollWidget : ModuleWidget
         }
 
         // Screws. The editor column is x-disjoint from every screw box (screws
-        // occupy x 15-30 and, on the 56 HP panel, 810-825 only), which is what
+        // occupy x 15-30 and, on the 54 HP panel, 780-795 only), which is what
         // lets the editor span nearly the full panel height.
         addChild(createWidget<ThemedScrew>(Vec(RACK_GRID_WIDTH, 0)));
         addChild(createWidget<ThemedScrew>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
@@ -106,11 +106,19 @@ struct PianoRollWidget : ModuleWidget
             addChild(editor);
         }
 
-        // SNAP, the eight track squares and REC.
+        // The transport, SNAP, SCALE, the eight track squares, LOCK, MON and REC.
         if (control_bar.size.x > 0.0f && control_bar.size.y > 0.0f)
         {
             control_bar_widget = new PianoRollControlBar(module, control_bar);
             addChild(control_bar_widget);
+
+            // After the bar, so they sit on top of it and take their own clicks.
+            addParam(new PianoRollTransportButton(control_bar_widget,
+                PianoRollTransportButton::SYMBOL_RESET, 0, PianoRoll::RESET_PARAM));
+            addParam(new PianoRollTransportButton(control_bar_widget,
+                PianoRollTransportButton::SYMBOL_STOP, 1, PianoRoll::STOP_PARAM));
+            addParam(new PianoRollTransportButton(control_bar_widget,
+                PianoRollTransportButton::SYMBOL_PLAY, 2, PianoRoll::PLAY_PARAM));
         }
     }
 
@@ -149,6 +157,7 @@ struct PianoRollWidget : ModuleWidget
         // has. The loop marker ignores this and is always bar-locked.
         static const int SNAP_VALUES[6] = {1, 2, 4, 8, 16, 1};
         menu->addChild(createBoolPtrMenuItem("Lock Editor", "", &piano_roll->locked));
+        menu->addChild(createBoolPtrMenuItem("Monitor recording inputs", "", &piano_roll->monitor));
         menu->addChild(createBoolPtrMenuItem("Record armed", "", &piano_roll->rec_armed));
         menu->addChild(createBoolPtrMenuItem("Focus active track", "", &piano_roll->focus));
 

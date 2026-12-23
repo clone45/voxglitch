@@ -20,6 +20,9 @@
 // PREDICT the intermediate note onsets from the previous interval, which for a note
 // sequencer is audible as rushed or dragged 16ths. See rack-port-design.md 6.1.
 //
+// The panel's PLAY / STOP / RESET buttons GATE that clock rather than replace it:
+// while stopped, pulses are still measured but do not advance the pattern.
+//
 
 using namespace piano_roll;
 
@@ -36,8 +39,13 @@ struct PianoRoll : Module
     // JSON), but its field ranges remain useful as validation limits.
     static const int MAX_NOTE_LENGTH = 65535;
 
+    // The transport buttons, all momentary. Params rather than zones in the control
+    // bar so they can be MIDI-mapped. The state they act on is `running`.
     enum ParamIds
     {
+        PLAY_PARAM,
+        STOP_PARAM,
+        RESET_PARAM,
         NUM_PARAMS
     };
 
@@ -95,8 +103,8 @@ struct PianoRoll : Module
     // Deliberately NOT persisted.
     std::set<NoteId> selection;
 
-    // Polyphony channel count per track, derived from note content (see
-    // channelsForTrack) and published by process(). Always in [1, 16].
+    // How many voices each track's NOTES need (see channelsForTrack), 0..16. What
+    // process() publishes is outputChannels(), which adds the monitored inputs.
     //
     // Written by the UI thread on edit, read by the audio thread every sample. A
     // uint8_t store is atomic on every platform Rack targets, so this particular
@@ -132,6 +140,7 @@ struct PianoRoll : Module
     struct Voice
     {
         bool active = false;
+        bool live = false;              // held by a monitored input, not by a note
         int steps_left = 0;
         float voct = 0.0f;
         float retrigger_timer = 0.0f;   // seconds of forced gate-low remaining
@@ -149,6 +158,16 @@ struct PianoRoll : Module
     dsp::SchmittTrigger reset_trigger;
     dsp::TTimer<float> reset_ignore_timer;
     bool ignoring_clock = false;
+
+    // Whether clock pulses advance the pattern. Starts true, and stays true for
+    // patches saved before the transport existed, so a clocked pattern plays
+    // without anyone having to find the PLAY button.
+    bool running = true;
+
+    // Previous level of each transport button, for edge detection.
+    bool play_held = false;
+    bool stop_held = false;
+    bool reset_held = false;
 
     int position = -1;                  // -1 so the first clock plays step 0
     long clock_sample_counter = 0;      // samples since the last ACCEPTED edge
@@ -193,6 +212,7 @@ struct PianoRoll : Module
         bool holding = false;
         int pitch = 60;
         int start_step = 0;
+        bool start_ahead = false;   // start_step was snapped forward and is yet to come
         float held_samples = 0.0f;
 
         // Sampled once, at the gate edge that opened the note, and held for the
@@ -213,6 +233,34 @@ struct PianoRoll : Module
     unsigned int capture_read = 0;      // UI thread only
 
     float step_phase = 0.0f;            // samples since the last step boundary
+
+    // Finished notes whose start step has not been reached yet: played slightly
+    // early, snapped forward, and let go before the beat. Committed at once they
+    // would play again a moment after being heard through the monitor, so they wait
+    // here until their step has gone by. Audio thread only.
+    CapturedNote early_notes[CAPTURE_RING];
+    int early_note_count = 0;
+
+    // ── Monitoring ───────────────────────────────────────────────────────────
+    //
+    // Plays the recording inputs straight through the ACTIVE track's outputs, so
+    // what is being recorded can be heard. Independent of REC, the transport and
+    // LOCK: it changes no notes, so it is as harmless as auditioning a key.
+    //
+    // Live notes are LAYERED with the sequence, as recording is an overdub. They
+    // take free voices from the same pool, and the track is given one extra channel
+    // per input channel so neither side ever steals from the other.
+    bool monitor = true;
+
+    // Where each input channel is sounding. track < 0: nowhere.
+    struct LiveVoice
+    {
+        int track = -1;
+        int channel = 0;
+    };
+
+    LiveVoice live_voices[rack::engine::PORT_MAX_CHANNELS];
+    dsp::SchmittTrigger monitor_gates[rack::engine::PORT_MAX_CHANNELS];
 
     // ── Keys-column preview ──────────────────────────────────────────────────
     //
@@ -240,6 +288,10 @@ struct PianoRoll : Module
     {
         config(NUM_PARAMS, NUM_INPUTS, NUM_OUTPUTS, NUM_LIGHTS);
 
+        configButton(PLAY_PARAM, "Play / pause");
+        configButton(STOP_PARAM, "Stop");
+        configButton(RESET_PARAM, "Reset playhead");
+
         configInput(CLOCK_INPUT, "Clock (one pulse = one 16th step)");
         configInput(RESET_INPUT, "Reset");
         configInput(REC_VOCT_INPUT, "Record V/OCT (polyphonic)");
@@ -253,7 +305,7 @@ struct PianoRoll : Module
             configOutput(GATE_OUTPUTS + track, "Track " + number + " gate");
             configOutput(VELOCITY_OUTPUTS + track, "Track " + number + " velocity");
 
-            track_channels[track] = 1;
+            track_channels[track] = 0;
         }
 
         live_snapshot.store(0);
@@ -309,8 +361,8 @@ struct PianoRoll : Module
     // ── Polyphony ────────────────────────────────────────────────────────────
 
     //
-    // How many output channels this track needs: the maximum number of notes
-    // sounding simultaneously anywhere in the pattern.
+    // How many voices this track's notes need: the maximum number sounding
+    // simultaneously anywhere in the pattern. 0 for an empty track.
     //
     // The sweep is CIRCULAR, not linear, because a note sustains straight through
     // the loop wrap — position wraps to 0 but a sounding note's countdown does not
@@ -366,7 +418,45 @@ struct PianoRoll : Module
         // MANDATORY, not defensive: Port::setChannels() takes a uint8_t and does not
         // clamp, and Port::setVoltage() has no bounds check, so an unclamped count
         // above 16 writes past the end of the port's voltage array.
-        return rack::math::clamp(peak, 1, rack::engine::PORT_MAX_CHANNELS);
+        return rack::math::clamp(peak, 0, rack::engine::PORT_MAX_CHANNELS);
+    }
+
+    int monitoredChannels()
+    {
+        return monitor ? inputs[REC_GATE_INPUT].getChannels() : 0;
+    }
+
+    //
+    // How many channels the track's outputs carry right now, in [1, 16].
+    //
+    // The monitored inputs count for as long as they are patched, not only while a
+    // key is down: dropping a channel the moment its gate fell would cut off the
+    // release of whatever envelope it feeds.
+    //
+    int outputChannels(int track)
+    {
+        int count = track_channels[track];
+        if (track == active_track) count += monitoredChannels();
+
+        // Deleting notes under a held key must not take the key's channel away.
+        for (int channel = 0; channel < rack::engine::PORT_MAX_CHANNELS; channel++)
+        {
+            const LiveVoice &live = live_voices[channel];
+            if (live.track == track) count = std::max(count, live.channel + 1);
+        }
+
+        return rack::math::clamp(count, 1, rack::engine::PORT_MAX_CHANNELS);
+    }
+
+    // The first free channel on a track, or -1.
+    int freeChannel(int track)
+    {
+        int channels = outputChannels(track);
+        for (int channel = 0; channel < channels; channel++)
+        {
+            if (!voices[track][channel].active) return channel;
+        }
+        return -1;
     }
 
     void recomputeTrackChannels()
@@ -391,19 +481,74 @@ struct PianoRoll : Module
 
     // ── Audio ────────────────────────────────────────────────────────────────
 
-    // Silence every voice on every track. Used by reset and by anything that
-    // invalidates the grid a sounding note was timed against.
+    // Silence every SEQUENCED voice on every track. Used by reset and by anything
+    // that invalidates the grid a sounding note was timed against. Live voices were
+    // never timed against it: a held key sounds until it is let go.
     void releaseAllVoices()
     {
         for (int track = 0; track < TRACKS; track++)
         {
             for (int channel = 0; channel < rack::engine::PORT_MAX_CHANNELS; channel++)
             {
+                if (voices[track][channel].live) continue;
+
                 voices[track][channel].active = false;
                 voices[track][channel].steps_left = 0;
                 voices[track][channel].retrigger_timer = 0.0f;
             }
         }
+    }
+
+    // Stop advancing, leaving the playhead where it is so PLAY can resume.
+    void stopPlayback()
+    {
+        running = false;
+        play_timer = 0.0f;
+
+        // Nothing ages the voices while stopped, so a sounding note would hang.
+        releaseAllVoices();
+
+        // A note being recorded has no grid left to measure its length against. One
+        // already finished is kept, but its step may not come round for a while.
+        abortRecording();
+        commitEarlyNotes();
+    }
+
+    // Back to the start of the pattern, without changing whether it is running.
+    // Shared by the RST input and the RESET button.
+    void rewindPlayback()
+    {
+        position = -1;
+        playhead_position = -1;
+        releaseAllVoices();
+
+        // A note being recorded was timed against the old position, so the grid
+        // under it just moved: drop it rather than invent a length.
+        abortRecording();
+        commitEarlyNotes();
+
+        // Deliberately NOT clearing step_samples: the measured clock period is
+        // still valid across a reset, and zeroing it would give the first note
+        // recorded afterwards a garbage length.
+    }
+
+    static bool risingEdge(bool level, bool &held)
+    {
+        bool rose = level && !held;
+        held = level;
+        return rose;
+    }
+
+    void processTransportButtons()
+    {
+        if (risingEdge(params[PLAY_PARAM].getValue() > 0.5f, play_held))
+        {
+            if (running) stopPlayback();
+            else running = true;
+        }
+
+        if (risingEdge(params[STOP_PARAM].getValue() > 0.5f, stop_held)) stopPlayback();
+        if (risingEdge(params[RESET_PARAM].getValue() > 0.5f, reset_held)) rewindPlayback();
     }
 
     //
@@ -433,7 +578,7 @@ struct PianoRoll : Module
                 Voice &voice = voices[track][channel];
                 was_active[track][channel] = voice.active;
 
-                if (voice.active && --voice.steps_left <= 0) voice.active = false;
+                if (voice.active && !voice.live && --voice.steps_left <= 0) voice.active = false;
             }
         }
 
@@ -445,17 +590,11 @@ struct PianoRoll : Module
             if (note.track < 0 || note.track >= TRACKS) continue;
             if (note.length <= 0) continue;
 
-            int channels = track_channels[note.track];
-            int channel = -1;
-
             // First free channel. The channel count is derived from the maximum
-            // simultaneous overlap, so under normal editing a free one always
-            // exists and no voice stealing is needed.
-            for (int c = 0; c < channels; c++)
-            {
-                if (!voices[note.track][c].active) { channel = c; break; }
-            }
-            if (channel < 0) continue;   // only reachable if the count is stale
+            // simultaneous overlap plus the monitored inputs, so a free one exists
+            // and no voice stealing is needed, unless that sum passes 16.
+            int channel = freeChannel(note.track);
+            if (channel < 0) continue;
 
             Voice &voice = voices[note.track][channel];
 
@@ -469,8 +608,12 @@ struct PianoRoll : Module
         }
 
         playhead_position = position;
-        step_phase = 0.0f;
-        play_timer = 0.5f;   // the record snap measures from here
+        play_timer = 0.5f;
+
+        for (int channel = 0; channel < rack::engine::PORT_MAX_CHANNELS; channel++)
+        {
+            record_voices[channel].start_ahead = false;
+        }
     }
 
     // Quantize "now" to the NEAREST step boundary. Past the half-way point we round
@@ -478,7 +621,11 @@ struct PianoRoll : Module
     // early hit land on the beat it was aiming at, so recording never feels late.
     int snapNow(int loop) const
     {
-        int step = position < 0 ? 0 : position;
+        // Rewound and waiting: step 0 is what plays next, however long ago the
+        // last pulse was.
+        if (position < 0) return 0;
+
+        int step = position;
 
         if (step_samples > 1.0f && step_phase > step_samples * 0.5f)
         {
@@ -514,6 +661,46 @@ struct PianoRoll : Module
         capture_write.store(write + 1);
     }
 
+    void commitEarlyNotes()
+    {
+        for (int i = 0; i < early_note_count; i++)
+        {
+            const CapturedNote &note = early_notes[i];
+            emitCapturedNote(note.pitch, note.start, note.length, note.track, note.velocity);
+        }
+        early_note_count = 0;
+    }
+
+    void openRecordedNote(RecordVoice &voice, int channel, int pitch, int loop)
+    {
+        voice.holding = true;
+        voice.pitch = pitch;
+        voice.start_step = snapNow(loop);
+        voice.start_ahead = voice.start_step != position;
+        voice.held_samples = 0.0f;
+        voice.velocity = capturedVelocity(channel);
+    }
+
+    void closeRecordedNote(RecordVoice &voice)
+    {
+        CapturedNote note = { voice.pitch, voice.start_step, recordedLength(voice.held_samples),
+                              active_track, voice.velocity };
+
+        // Only when monitoring. Without it, the sequence playing the note on its
+        // step is the first time anyone hears it.
+        if (monitor && voice.start_ahead && early_note_count < CAPTURE_RING)
+        {
+            early_notes[early_note_count++] = note;
+        }
+        else
+        {
+            emitCapturedNote(note.pitch, note.start, note.length, note.track, note.velocity);
+        }
+
+        voice.holding = false;
+        voice.held_samples = 0.0f;
+    }
+
     int recordedLength(float held_samples) const
     {
         if (step_samples <= 1.0f) return 1;
@@ -542,13 +729,13 @@ struct PianoRoll : Module
 
         // A grid is required to quantize against, and until a clock has been
         // measured there is none.
-        bool can_record = rec_armed && !locked && step_samples > 1.0f && channels > 0;
+        bool can_record = rec_armed && running && !locked && step_samples > 1.0f && channels > 0;
 
         if (!can_record)
         {
-            // Re-arm the Schmitts while disarmed, so arming mid-gate cannot capture
-            // a note whose beginning was never seen.
-            if (!rec_armed)
+            // Re-arm the Schmitts while disarmed or stopped, so arming (or pressing
+            // PLAY) mid-gate cannot capture a note whose beginning was never seen.
+            if (!rec_armed || !running)
             {
                 for (int channel = 0; channel < rack::engine::PORT_MAX_CHANNELS; channel++)
                 {
@@ -575,18 +762,11 @@ struct PianoRoll : Module
 
             if (high)
             {
-                voice.holding = true;
-                voice.pitch = pitch;
-                voice.start_step = snapNow(loop);
-                voice.held_samples = 0.0f;
-                voice.velocity = capturedVelocity(channel);
+                openRecordedNote(voice, channel, pitch, loop);
             }
             else if (voice.holding && gate <= constants::gate_low_trigger)
             {
-                emitCapturedNote(voice.pitch, voice.start_step,
-                                 recordedLength(voice.held_samples), active_track, voice.velocity);
-                voice.holding = false;
-                voice.held_samples = 0.0f;
+                closeRecordedNote(voice);
             }
 
             if (voice.holding)
@@ -594,18 +774,77 @@ struct PianoRoll : Module
                 if (pitch != voice.pitch)
                 {
                     // Close the note in flight and open the next at the boundary.
-                    emitCapturedNote(voice.pitch, voice.start_step,
-                                     recordedLength(voice.held_samples), active_track, voice.velocity);
-                    voice.pitch = pitch;
-                    voice.start_step = snapNow(loop);
-                    voice.held_samples = 0.0f;
-
                     // A legato pitch change is a new note, so it re-reads the
                     // velocity input rather than inheriting the previous attack.
-                    voice.velocity = capturedVelocity(channel);
+                    closeRecordedNote(voice);
+                    openRecordedNote(voice, channel, pitch, loop);
                 }
                 voice.held_samples += 1.0f;
             }
+        }
+    }
+
+    //
+    // Route each recording input channel to a voice on the active track.
+    //
+    // The pitch is passed through as it arrives, unquantized, and followed for as
+    // long as the gate is held, so glides and vibrato are heard. It stays put once
+    // the gate falls, so a releasing envelope does not jump to the next note.
+    //
+    void processMonitor()
+    {
+        int channels = monitoredChannels();
+
+        for (int channel = 0; channel < rack::engine::PORT_MAX_CHANNELS; channel++)
+        {
+            LiveVoice &live = live_voices[channel];
+            bool held = false;
+
+            if (channel < channels)
+            {
+                monitor_gates[channel].process(inputs[REC_GATE_INPUT].getVoltage(channel),
+                                               constants::gate_low_trigger, constants::gate_high_trigger);
+                held = monitor_gates[channel].isHigh();
+            }
+            else
+            {
+                monitor_gates[channel].reset();
+            }
+
+            // Let go, or the active track changed under a held key: the key moves
+            // with it, the same way a recorded note lands on the new track.
+            if (live.track >= 0 && (!held || live.track != active_track))
+            {
+                voices[live.track][live.channel].active = false;
+                voices[live.track][live.channel].live = false;
+                live.track = -1;
+            }
+
+            if (!held) continue;
+
+            if (live.track < 0)
+            {
+                int track = active_track;
+                int free = freeChannel(track);
+                if (free < 0) continue;
+
+                Voice &voice = voices[track][free];
+                voice.active = true;
+                voice.live = true;
+                voice.velocity_volts =
+                    capturedVelocity(channel) / (float)MAX_VELOCITY * VELOCITY_OUTPUT_VOLTS;
+
+                // The channel's previous note may have ended this very sample.
+                if (outputs[GATE_OUTPUTS + track].getVoltage(free) > 0.0f)
+                {
+                    voice.retrigger_timer = RETRIGGER_SECONDS;
+                }
+
+                live.track = track;
+                live.channel = free;
+            }
+
+            voices[live.track][live.channel].voct = inputs[REC_VOCT_INPUT].getPolyVoltage(channel);
         }
     }
 
@@ -613,28 +852,22 @@ struct PianoRoll : Module
     {
         const PlaybackSnapshot &snapshot = snapshots[live_snapshot.load()];
 
-        // ── Reset ────────────────────────────────────────────────────────────
+        // ── Transport ────────────────────────────────────────────────────────
+        processTransportButtons();
+
         if (reset_trigger.process(inputs[RESET_INPUT].getVoltage(),
                                   constants::gate_low_trigger,
                                   constants::gate_high_trigger))
         {
-            position = -1;
-            playhead_position = -1;
-            releaseAllVoices();
-
-            // A note being recorded was timed against the old position, so the grid
-            // under it just moved: drop it rather than invent a length.
-            abortRecording();
+            rewindPlayback();
 
             // Ignore the clock briefly, and re-arm the clock Schmitt so a line that
             // is still high does not fire a phantom step when the window expires.
+            // The jack only: it exists for a reset and a clock cable firing
+            // together, and behind the RESET button it would just eat a step.
             ignoring_clock = true;
             reset_ignore_timer.reset();
             clock_trigger.reset();
-
-            // Deliberately NOT clearing step_samples: the measured clock period is
-            // still valid across a reset, and zeroing it would give the first note
-            // recorded afterwards a garbage length.
         }
 
         if (ignoring_clock && reset_ignore_timer.process(args.sampleTime) >= RESET_IGNORE_SECONDS)
@@ -665,13 +898,25 @@ struct PianoRoll : Module
                     step_samples = (float)clock_sample_counter;
                 }
                 clock_sample_counter = 0;
+                step_phase = 0.0f;   // the record snap measures from here
 
-                advanceStep(snapshot);
+                // Pulses are measured even while stopped, so the step length is
+                // already known when PLAY is pressed.
+                if (running)
+                {
+                    advanceStep(snapshot);
+                    commitEarlyNotes();
+                }
             }
         }
 
         step_phase += 1.0f;
+
+        // The pulse that would have released them is overdue: the clock stopped.
+        if (early_note_count > 0 && step_phase > step_samples * 2.0f) commitEarlyNotes();
+
         processRecording(args, std::max(1, snapshot.loop_steps));
+        processMonitor();
 
         // ── Outputs ──────────────────────────────────────────────────────────
         //
@@ -681,7 +926,7 @@ struct PianoRoll : Module
         // up mono the first time a cable was plugged in.
         for (int track = 0; track < TRACKS; track++)
         {
-            uint8_t channels = track_channels[track];
+            uint8_t channels = (uint8_t)outputChannels(track);
 
             outputs[VOCT_OUTPUTS + track].setChannels(channels);
             outputs[GATE_OUTPUTS + track].setChannels(channels);
@@ -730,7 +975,9 @@ struct PianoRoll : Module
         json_object_set_new(json_root, "loop_length", json_integer(loop_steps));
         json_object_set_new(json_root, "active_track", json_integer(active_track));
         json_object_set_new(json_root, "snap_steps", json_integer(snap_steps));
+        json_object_set_new(json_root, "running", json_boolean(running));
         json_object_set_new(json_root, "rec_armed", json_boolean(rec_armed));
+        json_object_set_new(json_root, "monitor", json_boolean(monitor));
         json_object_set_new(json_root, "locked", json_boolean(locked));
         json_object_set_new(json_root, "focus", json_boolean(focus));
         json_object_set_new(json_root, "velocity_lane_open", json_boolean(velocity_lane_open));
@@ -767,6 +1014,7 @@ struct PianoRoll : Module
         // Clear FIRST. This does not only run on patch load — it also runs on module
         // paste and preset load, into an already-populated module.
         notes.clear();
+        early_note_count = 0;
 
         // Read scalars independently of the note array: a patch missing "notes" must
         // not also lose its loop length. And check key presence explicitly, because
@@ -784,8 +1032,21 @@ struct PianoRoll : Module
         json_t *snap_json = json_object_get(json_root, "snap_steps");
         if (snap_json) snap_steps = std::max(1, (int)json_integer_value(snap_json));
 
+        json_t *running_json = json_object_get(json_root, "running");
+        if (running_json)
+        {
+            if (json_boolean_value(running_json)) running = true;
+            else stopPlayback();
+        }
+
         json_t *rec_json = json_object_get(json_root, "rec_armed");
         if (rec_json) rec_armed = json_boolean_value(rec_json);
+
+        // OFF when absent, unlike a new module: a patch from before monitoring
+        // existed may already route the same keyboard to the same voice, and would
+        // start playing every note twice.
+        json_t *monitor_json = json_object_get(json_root, "monitor");
+        monitor = monitor_json && json_boolean_value(monitor_json);
 
         json_t *locked_json = json_object_get(json_root, "locked");
         if (locked_json) locked = json_boolean_value(locked_json);

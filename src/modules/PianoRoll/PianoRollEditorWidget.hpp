@@ -770,9 +770,11 @@ struct PianoRollEditorWidget : OpaqueWidget
 
     void drawPlayhead(NVGcontext *vg)
     {
-        if (!module || module->playhead_position < 0) return;
+        if (!module) return;
 
-        float x = xOfStep((float)module->playhead_position);
+        // Rewound (-1) draws at step 0, which is where playback will start: a
+        // playhead that vanished on RESET would look like the reset broke it.
+        float x = xOfStep((float)std::max(0, module->playhead_position));
         if (x < layout.grid.pos.x || x > layout.grid.pos.x + layout.grid.size.x) return;
 
         nvgSave(vg);
@@ -1552,6 +1554,9 @@ struct PianoRollEditorWidget : OpaqueWidget
 
     int last_note_length = DEFAULT_NOTE_LENGTH;
 
+    // The playhead as of the previous frame, to notice a reset.
+    int last_playhead = -1;
+
     // Chase the playhead while the transport runs. Transient view state — never
     // persisted, never undone.
     bool follow = true;
@@ -2159,7 +2164,17 @@ struct PianoRollEditorWidget : OpaqueWidget
 
     void updateFollow()
     {
-        if (!follow || !module || drag_mode != DRAG_NONE) return;
+        if (!module) return;
+
+        bool rewound = module->playhead_position < 0 && last_playhead >= 0;
+        last_playhead = module->playhead_position;
+
+        if (!follow || drag_mode != DRAG_NONE) return;
+
+        // While stopped there is no next step to page to, so a reset has to bring
+        // the start of the pattern back into view itself.
+        if (rewound) { scroll_steps = 0.0f; return; }
+
         if (!module->isPlaying() || module->playhead_position < 0) return;
 
         float x = xOfStep((float)module->playhead_position);

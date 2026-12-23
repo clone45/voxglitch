@@ -1,10 +1,12 @@
 //
-// PianoRollControlBar — the strip above the editor: SNAP, the eight track
-// squares, and REC.
+// PianoRollControlBar — the strip above the editor: the transport, SNAP, SCALE,
+// the eight track squares, LOCK, MON and REC.
 //
 // One widget covering the whole bar with an internal zone dispatcher, the same
-// shape as the editor. Three sibling widgets would mean three sets of box
-// arithmetic to keep aligned with the panel rect.
+// shape as the editor. Sibling widgets would mean several sets of box
+// arithmetic to keep aligned with the panel rect. The transport buttons are the
+// exception: they are params, so each is its own ParamWidget
+// (PianoRollTransportButton, below), but this widget still says where they go.
 //
 
 using namespace piano_roll;
@@ -63,9 +65,18 @@ struct PianoRollControlBar : TransparentWidget
     // resized in the panel SVG without touching this.
     static constexpr float PAD = 8.0f;
 
+    // The transport group, at the bar's left end: RESET, STOP, PLAY.
+    static constexpr int TRANSPORT_BUTTONS = 3;
+    static constexpr float TRANSPORT_BUTTON_W = 28.0f;
+    static constexpr float TRANSPORT_BUTTON_H = 26.0f;
+    static constexpr float TRANSPORT_GAP = 4.0f;
+    static constexpr float TRANSPORT_W =
+        TRANSPORT_BUTTONS * TRANSPORT_BUTTON_W + (TRANSPORT_BUTTONS - 1) * TRANSPORT_GAP;
+
     // The snap control is a STACK: the "SNAP" caption (panel SVG artwork) sits
     // on the bar's top half, and this button — half the width of the original
     // side-by-side design — sits beneath it.
+    static constexpr float SNAP_BUTTON_X = PAD + TRANSPORT_W + 14.0f;
     static constexpr float SNAP_BUTTON_W = 32.0f;
     static constexpr float SNAP_BUTTON_H = 16.0f;
     // Widget-local y of the button's top edge: low enough to clear the caption
@@ -76,10 +87,15 @@ struct PianoRollControlBar : TransparentWidget
     // sitting to the right of the snap stack. Wider, because it shows a root
     // and an abbreviation ("C# HMin") rather than a bare fraction.
     static constexpr float SCALE_BUTTON_W = 50.0f;
-    static constexpr float SCALE_BUTTON_X = PAD + SNAP_BUTTON_W + 12.0f;
+    static constexpr float SCALE_BUTTON_X = SNAP_BUTTON_X + SNAP_BUTTON_W + 12.0f;
     static constexpr float TRACK_GAP = 6.0f;
-    static constexpr float REC_W = 46.0f;
-    static constexpr float LOCK_W = 46.0f;
+
+    // LOCK, MON and REC, at the bar's right end in that order.
+    static constexpr int TOGGLE_BUTTONS = 3;
+    static constexpr float TOGGLE_W = 36.0f;
+    static constexpr float TOGGLE_GAP = 4.0f;
+    static constexpr float TOGGLES_W =
+        TOGGLE_BUTTONS * TOGGLE_W + (TOGGLE_BUTTONS - 1) * TOGGLE_GAP;
 
     // The control bar is panel chrome, not a display, so unlike the editor screen
     // it FOLLOWS THE PANEL THEME. rack::settings::preferDarkPanels is the same flag
@@ -95,6 +111,8 @@ struct PianoRollControlBar : TransparentWidget
     NVGcolor valueBackground() const { return darkPanel() ? nvgRGB(0x2c, 0x34, 0x3a) : nvgRGB(0xf6, 0xf8, 0xfa); }
     NVGcolor valueEdge() const { return darkPanel() ? nvgRGB(0x4a, 0x56, 0x5e) : nvgRGB(0xb0, 0xb6, 0xbc); }
     NVGcolor valueText() const { return darkPanel() ? nvgRGB(0xd8, 0xdf, 0xdf) : nvgRGB(0x1a, 0x22, 0x26); }
+    NVGcolor lock_color = nvgRGB(0xb4, 0x1e, 0x1e);
+    NVGcolor monitor_color = nvgRGB(0x2a, 0x7a, 0xc0);
     NVGcolor rec_armed_color = nvgRGB(0xd2, 0x3b, 0x3b);
     NVGcolor rec_idle_color = nvgRGB(0x3a, 0x42, 0x42);
 
@@ -111,14 +129,23 @@ struct PianoRollControlBar : TransparentWidget
     int snapSteps() const { return module ? module->snap_steps : 1; }
     int activeTrack() const { return module ? module->active_track : 0; }
     bool recArmed() const { return module && module->rec_armed; }
+    bool monitoring() const { return !module || module->monitor; }
     bool isLocked() const { return module && module->locked; }
 
     float rowCenterY() const { return box.size.y * 0.5f; }
     float buttonHeight() const { return std::min(22.0f, box.size.y - 12.0f); }
 
+    // Slot 0 is leftmost. Bar-local, like every other rect here.
+    rack::Rect transportRect(int slot) const
+    {
+        return rack::Rect(Vec(PAD + slot * (TRANSPORT_BUTTON_W + TRANSPORT_GAP),
+                              rowCenterY() - TRANSPORT_BUTTON_H * 0.5f),
+                          Vec(TRANSPORT_BUTTON_W, TRANSPORT_BUTTON_H));
+    }
+
     rack::Rect snapRect() const
     {
-        return rack::Rect(Vec(PAD, SNAP_BUTTON_Y),
+        return rack::Rect(Vec(SNAP_BUTTON_X, SNAP_BUTTON_Y),
                           Vec(SNAP_BUTTON_W, SNAP_BUTTON_H));
     }
 
@@ -144,23 +171,27 @@ struct PianoRollControlBar : TransparentWidget
     {
         float size = trackSquareSize();
         float total = PianoRoll::TRACKS * size + (PianoRoll::TRACKS - 1) * TRACK_GAP;
-        float left = (box.size.x - total) * 0.5f;
+
+        // Midway between the groups either side, rather than in the bar's middle.
+        float scale_right = SCALE_BUTTON_X + SCALE_BUTTON_W;
+        float left = (scale_right + toggleRect(0).pos.x - total) * 0.5f;
 
         return rack::Rect(Vec(left + track * (size + TRACK_GAP), rowCenterY() - size * 0.5f),
                           Vec(size, size));
     }
 
-    rack::Rect recRect() const
+    // Slot 0 is leftmost.
+    rack::Rect toggleRect(int slot) const
     {
         float h = buttonHeight();
-        return rack::Rect(Vec(box.size.x - PAD - REC_W, rowCenterY() - h * 0.5f), Vec(REC_W, h));
+        float left = box.size.x - PAD - TOGGLES_W;
+        return rack::Rect(Vec(left + slot * (TOGGLE_W + TOGGLE_GAP), rowCenterY() - h * 0.5f),
+                          Vec(TOGGLE_W, h));
     }
 
-    rack::Rect lockRect() const
-    {
-        float h = buttonHeight();
-        return rack::Rect(Vec(box.size.x - PAD - REC_W - 6.0f - LOCK_W, rowCenterY() - h * 0.5f), Vec(LOCK_W, h));
-    }
+    rack::Rect lockRect() const { return toggleRect(0); }
+    rack::Rect monitorRect() const { return toggleRect(1); }
+    rack::Rect recRect() const { return toggleRect(2); }
 
     static std::string snapLabel(int steps)
     {
@@ -195,8 +226,9 @@ struct PianoRollControlBar : TransparentWidget
         drawSnap(vg, font);
         drawScale(vg, font);
         drawTracks(vg, font);
-        drawLock(vg, font);
-        drawRec(vg, font);
+        drawToggle(vg, font, lockRect(), "LOCK", isLocked(), lock_color, valueEdge());
+        drawToggle(vg, font, monitorRect(), "MON", monitoring(), monitor_color, valueEdge());
+        drawToggle(vg, font, recRect(), "REC", recArmed(), rec_armed_color, rec_idle_color);
 
         TransparentWidget::draw(args);
     }
@@ -313,20 +345,18 @@ struct PianoRollControlBar : TransparentWidget
         }
     }
 
-    void drawLock(NVGcontext *vg, std::shared_ptr<Font> font)
+    void drawToggle(NVGcontext *vg, std::shared_ptr<Font> font, rack::Rect r, const char *label,
+                    bool on, NVGcolor on_color, NVGcolor idle_edge)
     {
-        rack::Rect r = lockRect();
-        bool locked = isLocked();
-
         nvgBeginPath(vg);
         nvgRoundedRect(vg, r.pos.x, r.pos.y, r.size.x, r.size.y, 3.0f);
-        nvgFillColor(vg, locked ? nvgRGB(0xb4, 0x1e, 0x1e) : valueBackground());
+        nvgFillColor(vg, on ? on_color : valueBackground());
         nvgFill(vg);
 
         nvgBeginPath(vg);
         nvgRoundedRect(vg, r.pos.x + 0.5f, r.pos.y + 0.5f, r.size.x - 1.0f, r.size.y - 1.0f, 3.0f);
         nvgStrokeWidth(vg, 1.0f);
-        nvgStrokeColor(vg, locked ? nvgRGB(0xb4, 0x1e, 0x1e) : valueEdge());
+        nvgStrokeColor(vg, on ? on_color : idle_edge);
         nvgStroke(vg);
 
         if (font)
@@ -334,34 +364,8 @@ struct PianoRollControlBar : TransparentWidget
             nvgFontSize(vg, 11.5f);
             nvgFontFaceId(vg, font->handle);
             nvgTextAlign(vg, NVG_ALIGN_CENTER | NVG_ALIGN_MIDDLE);
-            nvgFillColor(vg, locked ? nvgRGB(0xFF, 0xFF, 0xFF) : labelText());
-            nvgText(vg, r.pos.x + r.size.x * 0.5f, r.pos.y + r.size.y * 0.5f, "LOCK", NULL);
-        }
-    }
-
-    void drawRec(NVGcontext *vg, std::shared_ptr<Font> font)
-    {
-        rack::Rect r = recRect();
-        bool armed = recArmed();
-
-        nvgBeginPath(vg);
-        nvgRoundedRect(vg, r.pos.x, r.pos.y, r.size.x, r.size.y, 3.0f);
-        nvgFillColor(vg, armed ? rec_armed_color : valueBackground());
-        nvgFill(vg);
-
-        nvgBeginPath(vg);
-        nvgRoundedRect(vg, r.pos.x + 0.5f, r.pos.y + 0.5f, r.size.x - 1.0f, r.size.y - 1.0f, 3.0f);
-        nvgStrokeWidth(vg, 1.0f);
-        nvgStrokeColor(vg, armed ? rec_armed_color : rec_idle_color);
-        nvgStroke(vg);
-
-        if (font)
-        {
-            nvgFontSize(vg, 11.5f);
-            nvgFontFaceId(vg, font->handle);
-            nvgTextAlign(vg, NVG_ALIGN_CENTER | NVG_ALIGN_MIDDLE);
-            nvgFillColor(vg, armed ? nvgRGB(0xFF, 0xFF, 0xFF) : labelText());
-            nvgText(vg, r.pos.x + r.size.x * 0.5f, r.pos.y + r.size.y * 0.5f, "REC", NULL);
+            nvgFillColor(vg, on ? nvgRGB(0xFF, 0xFF, 0xFF) : labelText());
+            nvgText(vg, r.pos.x + r.size.x * 0.5f, r.pos.y + r.size.y * 0.5f, label, NULL);
         }
     }
 
@@ -428,6 +432,7 @@ struct PianoRollControlBar : TransparentWidget
         if (snapRect().contains(position)) return true;
         if (scaleRect().contains(position)) return true;
         if (lockRect().contains(position)) return true;
+        if (monitorRect().contains(position)) return true;
         if (recRect().contains(position)) return true;
 
         for (int track = 0; track < PianoRoll::TRACKS; track++)
@@ -463,6 +468,13 @@ struct PianoRollControlBar : TransparentWidget
             if (lockRect().contains(e.pos))
             {
                 module->locked = !module->locked;
+                e.consume(this);
+                return;
+            }
+
+            if (monitorRect().contains(e.pos))
+            {
+                module->monitor = !module->monitor;
                 e.consume(this);
                 return;
             }
@@ -525,5 +537,93 @@ struct PianoRollControlBar : TransparentWidget
     {
         if (cursor_set) { glfwSetCursor(APP->window->win, NULL); cursor_set = false; }
         TransparentWidget::onLeave(e);
+    }
+};
+
+//
+// One transport button: RESET, STOP or PLAY, drawn as the usual symbol.
+//
+// A momentary Switch rather than a zone in the bar, so it gets a tooltip and can
+// be MIDI-mapped. PLAY stays lit while the module is running; it is lit by the
+// module's state, not by its own value, since STOP turns it off too.
+//
+struct PianoRollTransportButton : app::Switch
+{
+    enum Symbol { SYMBOL_RESET, SYMBOL_STOP, SYMBOL_PLAY };
+
+    const PianoRollControlBar *bar = NULL;   // for the themed colours
+    Symbol symbol = SYMBOL_PLAY;
+
+    PianoRollTransportButton(const PianoRollControlBar *bar, Symbol symbol, int slot, int param_id)
+    {
+        this->bar = bar;
+        this->symbol = symbol;
+        this->module = bar->module;
+        this->paramId = param_id;
+        this->momentary = true;
+
+        rack::Rect r = bar->transportRect(slot);
+        box.pos = bar->box.pos.plus(r.pos);
+        box.size = r.size;
+
+        initParamQuantity();
+    }
+
+    bool isPressed()
+    {
+        ParamQuantity *quantity = getParamQuantity();
+        return quantity && quantity->getValue() > 0.5f;
+    }
+
+    void draw(const DrawArgs &args) override
+    {
+        const auto vg = args.vg;
+
+        // No module means the browser thumbnail, which shows a new module's state.
+        bool lit = symbol == SYMBOL_PLAY && (!bar->module || bar->module->running);
+        bool pressed = isPressed();
+
+        // The playhead's green, so the button and the moving line read as one thing.
+        NVGcolor green = nvgRGB(0x3f, 0xb9, 0x50);
+        NVGcolor fill = lit ? green : (pressed ? bar->valueEdge() : bar->valueBackground());
+
+        nvgBeginPath(vg);
+        nvgRoundedRect(vg, 0, 0, box.size.x, box.size.y, 3.0f);
+        nvgFillColor(vg, fill);
+        nvgFill(vg);
+
+        nvgBeginPath(vg);
+        nvgRoundedRect(vg, 0.5f, 0.5f, box.size.x - 1.0f, box.size.y - 1.0f, 3.0f);
+        nvgStrokeWidth(vg, 1.0f);
+        nvgStrokeColor(vg, lit ? green : bar->valueEdge());
+        nvgStroke(vg);
+
+        float cx = box.size.x * 0.5f;
+        float cy = box.size.y * 0.5f;
+
+        nvgBeginPath(vg);
+        switch (symbol)
+        {
+            case SYMBOL_RESET:
+                nvgRect(vg, cx - 6.0f, cy - 5.5f, 2.0f, 11.0f);
+                nvgMoveTo(vg, cx + 6.0f, cy - 5.5f);
+                nvgLineTo(vg, cx + 6.0f, cy + 5.5f);
+                nvgLineTo(vg, cx - 3.0f, cy);
+                nvgClosePath(vg);
+                break;
+
+            case SYMBOL_STOP:
+                nvgRect(vg, cx - 5.0f, cy - 5.0f, 10.0f, 10.0f);
+                break;
+
+            case SYMBOL_PLAY:
+                nvgMoveTo(vg, cx - 4.0f, cy - 6.0f);
+                nvgLineTo(vg, cx + 6.0f, cy);
+                nvgLineTo(vg, cx - 4.0f, cy + 6.0f);
+                nvgClosePath(vg);
+                break;
+        }
+        nvgFillColor(vg, lit ? nvgRGB(0xFF, 0xFF, 0xFF) : bar->valueText());
+        nvgFill(vg);
     }
 };
