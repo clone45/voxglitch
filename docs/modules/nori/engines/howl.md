@@ -29,15 +29,24 @@ Howl plays up to 6 notes at once. With CHORD, each note can play up to three str
 
 ## The screen
 
-The controls are arranged in five rows of sections. Scroll down to see all of them:
+The screen displays a graphical representation of guitar equipment. Scroll down to see all of it.
 
-- **AMP** and **SPEAKER**
-- **PEDAL** and **FEEDBACK**
-- **PICK** and **STRING**
-- **STRINGS** and **LEFT HAND**
-- **GUITAR**, **TOUCH** and **OUT**
+![The guitar on Howl's screen](../images/howl_guitar.jpg)
 
-Four controls use keys instead of knobs: the amp key in AMP, the cabinet key in SPEAKER, the pedal key in PEDAL and the CHORD key in STRINGS. Each key displays its current setting, such as **CRUNCH** or **STACK**. Click a key to open a menu of available settings, then click a setting to select it. OCTAVE is a stepped knob. All other knobs are continuously adjustable.
+**The rig** is at the top:
+
+- **The pedal**, with GAIN, COLOUR and the pedal key.
+- **The amp**, with the amp key and DRIVE, TIGHT, BASS, MID, TREBLE and GATE.
+- **The speaker cabinet** under the amp, with the cabinet key and MIC.
+- **The rack unit** under the pedal, with the output controls TIME, DELAY, ROOM and LEVEL, and a level meter.
+
+**The guitar** is below the rig:
+
+- The LEFT HAND and PICK controls are above the guitar.
+- PICKUP and TONE are on the body of the guitar.
+- The STRING, TOUCH and FEEDBACK controls are below the guitar. CHORD and DOUBLE are in the STRING group.
+
+Four controls use keys instead of knobs: the amp key, the cabinet key, the pedal key and the CHORD key. Each key displays its current setting, such as **CRUNCH** or **STACK**. Click a key to open a menu of available settings, then click a setting to select it. OCTAVE is a stepped knob. All other knobs are continuously adjustable.
 
 Hover over a control to see its name and value in the title line. The readouts use millimetres for positions on the guitar, decibels for the tone controls and the gate, and percentages for most other controls. Several knobs use shorter labels on the screen than in the title line and the routing screen:
 
@@ -56,25 +65,33 @@ Hover over a control to see its name and value in the title line. The readouts u
 | **TIME** | Delay Time |
 | **ROOM** | Reverb |
 
-### The string picture
+### What the drawings show
 
-To the right of the FEEDBACK knobs, a picture shows the string from the nut (left) to the bridge (right). It displays the following elements:
+The drawings are for display only. This includes the footswitch on the pedal. To turn the pedal off, click the pedal key and select **OFF**.
 
-- **The finger**, positioned just behind the fret of the most recent note. No finger is shown for an open string. Before you play a note, the finger indicates the NECK position.
-- **The pick**, shown as a small triangle above the string at the POINT position.
-- **The pickup**, shown as a small box below the string at the PICKUP position.
-- **The palm**, shown as a shaded area over the string next to the bridge when MUTE is turned up. The shaded area increases in size as MUTE increases.
-- **The swinging string.** When feedback sustains a note, the string display shows the vibration pattern of the sustained harmonic between the finger and the bridge. The amplitude of the displayed vibration indicates the strength of the feedback.
+In the rig:
 
-The picture is for display only.
+- **The bubble** next to the pedal shows how the pedal changes a sine wave at the current GAIN and COLOUR settings.
+- **The amp's tubes** glow when a note sounds. The number of small tubes depends on the selected amp. RACK is a solid-state amp, so it shows chips instead.
+- **The speakers** match the selected cabinet, and they move when a note sounds. With DIRECT, there is no cabinet, and a cable connects the amp to the rack unit.
+- **The microphone** moves across the speaker when you turn MIC.
+
+On the guitar:
+
+- **The strings** vibrate on screen while they sound, and a dot marks the fret of each note. When feedback sustains a harmonic, the string displays the vibration pattern of that harmonic.
+- **The pick** is at the POINT position. When DOUBLE is turned up, a second, paler pick appears.
+- **The pickup** is at the PICKUP position.
+- **The palm** is a shaded area next to the bridge that appears when MUTE is turned up.
+- **The hand position** is a shaded area on the neck that moves with NECK.
+- **The tablature** under the neck adds a column each time a note or chord is picked. The numbers indicate the fret positions, and the lowest line represents the low E string.
 
 ### On the routing screen
 
-On the routing screen, the controls are grouped under the tabs AMP, SPEAKER, PEDAL, FEEDBACK, PICK, STRING, LEFT HAND, GUITAR, TOUCH and OUT. The tabs correspond to the screen sections, except that CHORD and DOUBLE, which appear under STRINGS on the screen, are in the STRING tab. **Octave** and **Bend** respond to P1 and P2 at 1 V per octave. **Feedback**, **Pinch**, **Repick**, **Mute**, **Double**, **Glide**, **Vibrato**, **Velocity**, **Vel Mute**, **Delay**, **Reverb** and **Level** are unipolar. The other controls are bipolar. The **PICK** function is under the FUNCTIONS tab (see [PICK](#pick)).
+On the routing screen, the controls are grouped under the tabs AMP, SPEAKER, PEDAL, FEEDBACK, PICK, STRING, LEFT HAND, GUITAR, TOUCH and OUT. **Octave** and **Bend** respond to P1 and P2 at 1 V per octave. **Feedback**, **Pinch**, **Repick**, **Mute**, **Double**, **Glide**, **Vibrato**, **Velocity**, **Vel Mute**, **Delay**, **Reverb** and **Level** are unipolar. The other controls are bipolar. The **PICK** function is under the FUNCTIONS tab (see [PICK](#pick)).
 
 ## AMP
 
-The amp key at the left of the section selects the amp circuit.
+The amp key at the top left of the amp selects the amp circuit.
 
 | Amp | What it is |
 |---|---|
@@ -161,7 +178,9 @@ Howl provides one function, **PICK**. When a route triggers PICK, every held not
 | **MUTE** | Simulates resting the palm on the strings at the bridge. Increasing MUTE shortens the decay time (down to about 60 ms), with the upper partials decaying first. Use this control for chugging and other palm-muted rhythm parts. |
 | **REL** | Sets how quickly a note decays after you release the key, from 10 ms to 4 seconds. REL can only shorten the note's decay time. If REL is longer than the note's natural sustain time, the note retains its natural decay. |
 
-## STRINGS
+## CHORD and DOUBLE
+
+These two controls are in the STRING group on the screen.
 
 | Control | What it does |
 |---|---|

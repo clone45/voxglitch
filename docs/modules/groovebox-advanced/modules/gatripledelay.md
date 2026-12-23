@@ -71,7 +71,7 @@ The X and Y CV inputs use direct additive modulation with +/-5V scaled to +/-1.0
 
 ## Tips
 
-- Send a steady clock from a GAClock or GAClockDiv module into the CLK input to keep the delay times musically locked to your patch tempo. The delay times will automatically adapt when the tempo changes.
+- Send a steady clock from a GABPMClock, GATrackClk, or GAClockDiv module into the CLK input to synchronize the delay times with your patch tempo. The delay times will automatically adapt when the tempo changes.
 - For a classic "The Edge" dotted eighth delay sound, set X to 1.0 and Y to 0.0 to isolate Delay B (dotted 1/8). Use moderate feedback (0.4-0.6) and play sparse, rhythmic patterns.
 - Modulate the X and Y inputs with slow LFOs to sweep through the morph space over time. This creates evolving delay textures where the rhythmic character shifts between the three delay time ratios.
 - Set Y to 1.0 to isolate the 1/4 triplet delay (Delay C), which produces a swinging, off-grid rhythmic feel that works well with straight-time source material.

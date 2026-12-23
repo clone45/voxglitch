@@ -54,4 +54,4 @@ The attack, decay, sustain, and release parameters are synced from the UI module
 - Use multiple envelope modules with different ADSR settings to independently control amplitude and filter cutoff (or other parameters), giving each aspect of the sound its own contour.
 - Because the envelope retriggers from its current level rather than resetting to zero, fast gate sequences produce overlapping envelope shapes that feel smooth and musical rather than choppy.
 - The release parameter supports up to 4 seconds, which is twice the maximum attack and decay times. Use long release values with short gates to create sounds that ring out well beyond the gate duration, useful for reverb-like tails or cymbal-style decays.
-- Connect the output of a StepTrig or Clock module to the GATE input for rhythmic envelope triggering synchronized to the sequencer.
+- Connect the output of a StepTrig, BPM Clock, or TrackClk module to the GATE input to trigger the envelope in sync with the sequencer.

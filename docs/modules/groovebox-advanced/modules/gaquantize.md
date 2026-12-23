@@ -19,7 +19,7 @@ A voltage quantizer that snaps incoming pitch CV to the nearest note in a select
 
 | Parameter | Type | Range | Default | Description |
 |-----------|------|-------|---------|-------------|
-| SCALE | Dropdown | 0-15 (Chromatic, Major, Minor, Pent Maj, Pent Min, Blues, Dorian, Phrygian, Lydian, Mixolydian, Locrian, Harm Min, Mel Min, Hung Min, Hirajoshi, Whole Tone) | Chromatic (0) | Selects which musical scale the input is quantized to. The selection can be offset by the SCL CV input. When set to Chromatic every semitone is valid, so the output simply rounds to the nearest semitone. |
+| SCALE | Dropdown | 0-15 (Chromatic, Major, Minor, Pent Maj, Pent Min, Blues, Dorian, Phrygian, Lydian, Mixolydian, Locrian, Harm Min, Mel Min, Hung Min, Hirajoshi, Whole Tone) | Major (1) | Selects which musical scale the input is quantized to. The selection can be offset by the SCL CV input. When set to Chromatic every semitone is valid, so the output simply rounds to the nearest semitone. |
 | ROOT | Dropdown | 0-11 (C, C#, D, D#, E, F, F#, G, G#, A, A#, B) | C (0) | Sets the root note of the scale. This shifts the entire scale pattern so that the selected note becomes the tonic. Internally, the root is subtracted from the input before scale lookup and added back afterward, so the scale intervals are always applied relative to this root. |
 
 ## Details

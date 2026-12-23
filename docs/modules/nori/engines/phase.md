@@ -15,19 +15,19 @@ The **resonance waveforms** (the four RESO waves) work differently. Each cycle c
 Each note has two lines:
 
 - **Line 1** plays the note at the selected octave.
-- **Line 2** can be tuned to an interval above or below line 1. It can be mixed with line 1, multiplied with line 1 (ring modulation), or used to produce pitched noise.
+- **Line 2** can be tuned to an interval above or below line 1. It can be mixed with line 1, multiplied with line 1 (ring modulation), or used to produce pitched noise. It can also modulate the phase of line 1 (FM).
 
 Each line can also alternate between two waveforms on successive cycles. This adds a frequency component one octave below the note.
 
 Each line has three envelopes: **PITCH**, **SHAPE** and **AMP** (amplitude). Each envelope has up to eight steps. Each step changes the envelope to a new level over a specified time, allowing several attacks, decays and holds within one envelope. One step can remain at its level while the key is held (the sustain step). The steps before the sustain step can repeat in a loop.
 
-Each note also has an LFO that can add vibrato and modulate the shape of both lines. After the voices are combined, the sound passes through a drive stage, a chorus and a reverb.
+Each note also has an LFO that can add vibrato and tremolo and modulate the shape of both lines. After the voices are combined, the sound passes through a drive stage, a chorus, an echo and a reverb.
 
 In Poly mode, Phase plays up to 6 notes at once.
 
 ## The screen
 
-The screen is divided into sections, each with a heading bar. From top to bottom, the sections are LINE 1, LINE 2, ENVELOPES, TIME, KEY FOLLOW and VELOCITY (side by side), LFO, and VOICE and SPACE (side by side). Use the scroll bar at the right edge of the screen to access the lower sections.
+The screen is divided into sections, each with a heading bar. From top to bottom, the sections are LINE 1, LINE 2, ENVELOPES, TIME, KEY FOLLOW and VELOCITY (side by side), LFO, VOICE and SPACE. Use the scroll bar at the right edge of the screen to access the lower sections.
 
 In addition to knobs, the screen has these types of control:
 
@@ -39,7 +39,7 @@ In addition to knobs, the screen has these types of control:
 
 The screen also displays information about the current sound:
 
-- Each line section displays two cycles of the line's waveform.
+- Each line section displays two cycles of the resulting waveform, including the effects of FM and the selected mode of line 2.
 - The envelope editor displays the position of the most recently played note within the envelope.
 
 Every change made on the screen, including each drag in the envelope editor, can be undone with Ctrl+Z.
@@ -50,11 +50,12 @@ On the routing screen, the engine's controls are grouped under the tabs LINE 1, 
 
 | Control | What it does |
 |---|---|
-| **Waveform picture** | The box on the left displays two cycles of line 1's waveform at its current shape. When a second wave is selected, the second cycle displays that wave. While a note is playing, the picture displays the shape of the most recently played note, including changes from the SHAPE envelope, the LFO and the key and velocity settings. When no note is playing, it displays the shape set by the SHAPE knob. |
+| **Waveform picture** | The box on the left displays two cycles of line 1's waveform at its current shape. When a second wave is selected, the second cycle displays that wave. While a note is playing, the picture displays the shape of the most recently played note, including changes from the SHAPE envelope, the LFO and the key and velocity settings. When no note is playing, it displays the shape set by the SHAPE knob. When FM is above zero, the picture includes the effect of line 2 on line 1. While a note is playing, the height of the waveform follows the AMP envelope. |
 | **Wave box** | Displays the current waveform, for example SAW. Click to open the list of waveforms. See the table below. |
 | **Second wave box** | Displays **NO 2ND WAVE** (pale) or the second waveform with a plus sign, for example **+ PULSE**. Click to open the list. The list starts with None, followed by the same waveforms as the wave box. See [Wave pairs](#wave-pairs). |
 | **SHAPE** | Sets the amount of distortion applied to line 1's sine wave, from 0 to 100 %. This sets the maximum shape value for the line. The SHAPE 1 envelope varies the shape between zero and this setting. On SAW, SQUARE, PULSE and SAW PULSE, a setting of zero produces a sine wave. Increasing the setting makes the sound brighter. On the RESO waves, SHAPE sets the frequency of the resonant peak, from the note's own frequency up to 16 times the note frequency (four octaves above it). Changes are smoothed to prevent audible clicks when turning the knob. |
 | **OCT** | Sets line 1's octave relative to the played note. The knob has five positions: −2, −1, 0, +1 and +2 octaves. |
+| **FM** | Sets how much line 2 modulates the phase of line 1, from 0 to 100 %. This is known as frequency modulation (FM). It adds harmonics and can produce a range of soft bell-like and metallic tones. Line 2's pitch settings (SEMI and FINE) determine which harmonics are added, and its AMP 2 envelope controls how the effect changes during the note. Line 2 modulates line 1 even when its own LEVEL is zero. VELOCITY SHAPE and KEY FOLLOW SHAPE also affect the amount of FM. The knob provides finer control at low settings. |
 | **P ENV** | Sets the depth of the PITCH 1 envelope, which determines the amount of pitch change when the envelope is at its highest level (+99). The range is 0 to 48 semitones (four octaves). The knob provides finer control at lower settings. An envelope level of −99 decreases the pitch by the same amount. |
 | **LEVEL** | Sets the level of line 1. |
 
@@ -82,7 +83,7 @@ When a second wave is selected, the line alternates between the first and second
 
 ## LINE 2
 
-Line 2 has the same waveform picture, wave box, second wave box, SHAPE knob and LEVEL knob as line 1. Its SHAPE knob sets the maximum shape value reached by the SHAPE 2 envelope, and its P ENV knob sets the depth of the PITCH 2 envelope. Line 2 has SEMI and FINE knobs instead of an OCT knob. It also has a mode box below its second wave box.
+Line 2 has the same type of waveform picture, wave box, second wave box, SHAPE knob and LEVEL knob as line 1. Its SHAPE knob sets the maximum shape value reached by the SHAPE 2 envelope, and its P ENV knob sets the depth of the PITCH 2 envelope. Line 2 has SEMI and FINE knobs instead of an OCT knob. It also has a mode box below its second wave box. The picture shows the result of the selected mode.
 
 | Control | What it does |
 |---|---|
@@ -174,7 +175,7 @@ When the mouse pointer is over the editor or its keys, the title line displays i
 
 ## KEY FOLLOW
 
-KEY FOLLOW adjusts the sound according to the pitch of the note played. Both controls use C4 as their reference note. Notes above and below C4 are affected in opposite directions.
+KEY FOLLOW adjusts the sound according to the pitch of the note played. Both controls use C4 as their reference note. Notes above and below C4 are affected in opposite directions. In Legato mode, overlapping notes keep the key-follow setting of the first note.
 
 | Control | What it does |
 |---|---|
@@ -199,6 +200,7 @@ Each note has its own LFO, which starts at the beginning of the note. In Legato 
 | **DELAY** | Sets how long a note must be held before the LFO starts, up to 3 seconds. After the delay, the LFO modulation increases gradually over about 0.2 seconds. The knob provides finer adjustment at shorter delay settings. |
 | **PITCH** | Sets the vibrato depth, up to one semitone above and below the played pitch. The knob provides finer adjustment at lower depth settings. Zero disables vibrato. |
 | **SHAPE** | Sets the depth of LFO modulation applied to the shape of both lines, up to half the shape range in either direction. Zero disables shape modulation. |
+| **LEVEL** | Sets the depth of tremolo, from 0 to 100 %. At 100 %, the LFO reduces the level to silence at its lowest point. Zero disables tremolo. |
 
 ## VOICE
 
@@ -206,6 +208,7 @@ Each note has its own LFO, which starts at the beginning of the note. In Legato 
 |---|---|
 | **CLEAN / RAW** | Click to switch between the two settings. **CLEAN** prevents aliasing (harsh, out-of-tune overtones) on high notes. It limits the minimum duration of the fast part of a bent waveform to maintain a consistent tone at every sample rate. It also limits the resonant peak of the RESO waves to below about 11 kHz, reducing resonance on high notes. **RAW** removes these limits. Waveform transitions can occur within a single sample. The resulting aliasing produces a hard, digital sound that is most noticeable on high notes and at high SHAPE settings. |
 | **GLIDE** | Sets the duration of the pitch transition from the previous note to the new note, from 2 milliseconds to 2 seconds. Glide is disabled at the minimum setting. |
+| **STACK** | Plays three copies of each note at the original pitch, a slightly higher pitch and a slightly lower pitch. The higher and lower copies are panned to opposite sides of the stereo output. Increasing STACK increases the detuning, up to 25 cents. At zero, STACK is off. STACK increases CPU usage because each note is generated three times. |
 | **DRIVE** | Applies soft saturation to the combined signal of all notes. It increases the level of quieter parts of the signal while limiting peak levels, increasing loudness and density without hard clipping. Since saturation is applied to the combined signal, it also limits the peaks produced when playing chords. Zero disables drive. |
 | **LEVEL** | Sets the output level. |
 
@@ -214,11 +217,14 @@ Each note has its own LFO, which starts at the beginning of the note. In Legato 
 | Control | What it does |
 |---|---|
 | **Chorus box** | Displays **NO CHORUS**, **SLOW**, **MEDIUM**, **FAST** or **ENSEMBLE**. Click to open the list (Off, Slow, Medium, Fast, Ensemble). SLOW, MEDIUM and FAST are stereo chorus effects with different rates. ENSEMBLE is a string-ensemble chorus. |
+| **ECHO** | Sets the level of the echoes. The echoes alternate between the left and right outputs. Zero disables the echo. |
+| **TIME** | Sets the time between echoes, from 40 ms to 1 second. |
+| **REPEATS** | Sets how long the echoes continue. |
 | **ROOM** | Sets the amount of reverb. Zero disables the reverb. |
 | **SIZE** | Sets the room size of the reverb. |
-| **SPREAD** | Controls the stereo separation of the two lines by panning line 1 to the left and line 2 to the right. At zero, both lines play equally through both outputs. At the maximum setting, line 1 plays only through the left output and line 2 only through the right output. |
+| **SPREAD** | Controls the stereo separation of the two lines by panning line 1 to the left and line 2 to the right. At zero, both lines play equally through both outputs. At the maximum setting, line 1 plays only through the left output and line 2 only through the right output. The chorus reduces this separation because its delayed signal combines both lines. With ENSEMBLE selected, the two lines cannot be separated, because only the delayed signal is heard. |
 
-The signal passes through DRIVE, chorus, LEVEL and reverb, in that order.
+The signal passes through DRIVE, chorus, LEVEL, echo and reverb, in that order.
 
 ## Tips
 
@@ -228,6 +234,7 @@ The signal passes through DRIVE, chorus, LEVEL and reverb, in that order.
 - **Copy and modify an envelope.** Use TO LINE 2 to copy line 1's envelope to line 2. Make small adjustments so the envelopes differ over time. The faint line in the editor displays the other line's envelope while you edit.
 - **Create a gradual change in resonant frequency.** Select a RESO wave and draw a SHAPE envelope that rises or falls slowly. The frequency of the resonant peak changes according to the envelope. Use RESO SOFT for a vocal sound.
 - **Create a bell or metallic sound.** Set line 2's mode to RINGS 1. Set SEMI to a non-octave interval and give both AMP envelopes a fast attack and a long decay. Lower line 1's LEVEL to hear more of the ring-modulated sound.
+- **Create FM sounds.** Set line 1's SHAPE to zero and increase FM. Set SEMI to +12 or +19 for harmonic tones, or to another interval for bell-like tones. Set a short decay on AMP 2 so that the sound is initially bright and becomes softer as the note continues.
 - **Add noise at the start of each note.** Set line 2's mode to NOISE and give AMP 2 a very short decay with no sustain step. Line 2 adds a short burst of pitched noise at the start of each note.
 - **Add a brief pitch change.** Raise P ENV and draw a PITCH envelope that starts at a high value and falls to 0 within a few tens of milliseconds. High P ENV settings combined with a fast decrease in pitch produce kick drum and laser sounds.
 - **Create rhythmic changes while a key is held.** Set a sustain step, enable LOOP and draw a few steps before the sustain step. These steps repeat while the key is held. A looping AMP envelope produces a tremolo or gated rhythm. A looping SHAPE envelope produces a repeating change in tone.

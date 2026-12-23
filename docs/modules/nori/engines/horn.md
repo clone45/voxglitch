@@ -23,19 +23,14 @@ Horn supports up to 6 simultaneous notes, with up to 4 players per note.
 
 ## The screen
 
-The screen is divided into sections, each with a heading bar. The sections appear in the following order from top to bottom:
+The screen has four views, one below the other. Each view consists of a drawing with its controls below it. Use the scroll bar at the right edge of the screen to move between them. From top to bottom, the views are:
 
-- **INSTRUMENT**
-- **BREATH**
-- **LIPS** and **BORE**, side by side
-- **MUTE** and **PLAY**, side by side
-- **EXPRESS** and **VIBRATO**, side by side
-- **GESTURE**
-- **SECTION** and **ROOM**, side by side
+- **The instrument.** The instrument keys are at the top, and the selected instrument is drawn below them. The BREATH knobs, the EXPRESS knobs and a pressure gauge are under the drawing.
+- **The inside of the instrument.** The drawing shows a cross-section of the instrument, from the lips on the left to the bell on the right. The LIPS and BORE knobs, the WAH knob and the mute keys are under the drawing.
+- **The sheet of music.** Three bars show the gestures, the vibrato and the slur. The END keys and the slur keys are on the sheet. The GESTURE, VIBRATO and PLAY knobs are under it.
+- **The stage.** The drawing shows the players in the section on a stage. The SECTION and ROOM controls, LEVEL and an output meter are under the drawing.
 
-Use the scroll bar at the right edge of the screen to access the lower sections.
-
-Five settings use **keys**: the instrument, the mute, the slur type (in PLAY), the end gesture (in GESTURE) and the number of players (in SECTION). Click a key to select it. The selected key has a thick outline. All other controls are knobs.
+Five settings use **keys**: the instrument, the mute, the slur type, the end gesture and the number of players. Click a key to select it. The selected key is dark. All other controls are knobs. The drawings respond to settings and played notes, but not to clicking or dragging.
 
 Hover over a control to see its exact value in the title line. The readout uses the following units:
 
@@ -53,11 +48,11 @@ On the routing screen, the engine's controls are grouped under the tabs INSTRUME
 
 ## INSTRUMENT
 
-This section lets you select the instrument. It also shows the fingering of the current note, the partials and the breath pressure.
+The keys at the top of the screen select the instrument.
 
 | Control | What it does |
 |---|---|
-| **Instrument keys** (**TRUMPET**, **CORNET**, **FLUGEL**, **FRENCH HORN**, **TROMBONE**, **EUPHONIUM**, **TUBA**, **ALPHORN**) | Select the instrument. Each instrument has its own tube length, valves or slide, lip settings, bell, mouthpiece, amount of blare and attack speed. FLUGEL selects the flugelhorn. The selected instrument does not restrict the range of playable notes. Every key plays at its own pitch on every instrument except the alphorn (see below). When you hover over the keys, the title line shows the selected instrument, for example `INSTRUMENT FRENCH HORN`. |
+| **Instrument keys** (**TRUMPET**, **CORNET**, **FLUGEL**, **HORN**, **TROMBONE**, **EUPHONIUM**, **TUBA**, **ALPHORN**) | Select the instrument. Each instrument has its own tube length, valves or slide, lip settings, bell, mouthpiece, amount of blare and attack speed. FLUGEL selects the flugelhorn, and HORN selects the French horn. The selected instrument does not restrict the range of playable notes. Every key plays at its own pitch on every instrument except the alphorn (see below). When you hover over the keys, the title line shows the selected instrument, for example `INSTRUMENT FRENCH HORN`. |
 
 The instruments have the following characteristics:
 
@@ -80,20 +75,25 @@ The alphorn is a long tube with no valves, so it can play only the notes of its 
 
 ### The fingering
 
-The line of text below the instrument keys shows the fingering and partial of the most recently played note:
+While a note sounds, the text at the right of the drawing shows the fingering and partial of the most recently played note:
 
 - **The fingering** appears on the left. For the trumpet, cornet, flugelhorn and French horn, it shows **OPEN**, **VALVE 2**, **VALVE 1**, **VALVES 12**, **VALVES 23**, **VALVES 13** or **VALVES 123**. For the euphonium and tuba, which have a fourth valve, it can also show **VALVE 4**, **VALVES 24**, **VALVES 14**, **VALVES 124**, **VALVES 234**, **VALVES 134** and **ALL FOUR**. For all valved instruments, it shows **EXTENDED** below the fingered range. For the trombone, it shows the slide position, from **POS 1** (slide closed) to **POS 7**, or **SLIDE EXT** below the range. The alphorn always shows **OPEN**.
 - **The partial** appears on the right, for example `PARTIAL 3`. This indicates which partial of the tube the note is played on. Above the fingered range, notes are played on the sixth partial with the fingering OPEN.
 
-When no note is sounding, the fingering display shows the instrument's fingering for middle C.
+No text is shown when no note is sounding.
 
-### The partials display
+### The instrument drawing
 
-The display at the right of the INSTRUMENT section shows the current state of the most recently played note.
+The drawing shows how the most recently played note is performed:
 
-- **The rungs.** The horizontal lines on the right represent twelve partials of the note's current tube length, starting up to six partials below the note's partial. The lines are spaced according to pitch, so the higher partials are closer together, as they are on a real instrument. The line representing the partial selected by the fingering is darker than the others. The currently sounding partial is shown as a thick bar. When the pitch is between two partials, for example during a split note or a slur, none of the lines are thick.
-- **The lips marker.** A small triangle to the right of the lines indicates the target frequency of the lips. It normally appears beside the sounding partial. Its position changes during scoops, split notes and shakes, and when the lips change partial during a slur.
-- **The pressure column.** The tall, narrow box to the left of the lines displays the breath pressure. The lower dotted mark indicates the threshold (25 %), below which the lips do not buzz. The upper dotted mark (80 %) indicates the pressure at which blare begins. The filled bar shows the current pressure of the most recently played note, including the effects of velocity and the increase and decrease in breath pressure. The short horizontal line across the column shows the PRESSURE setting, including any P1/P2 modulation.
+- **The valves and the slide.** The fingers press the valves or, on the French horn, the levers used to play the note. The trombone's slide moves to the position for the note.
+- **The bell.** The instrument raises its bell as the breath pressure increases, and the bell moves with the vibrato. The selected mute is shown in the bell. The plunger and the wah mute respond to the WAH knob.
+- **The waves.** Animated waves appear at the bell while a note sounds. They become darker as the note becomes louder. Blare makes the waves jagged, GROWL makes them rough, FLUTTER divides them into short sections, and AIR adds small specks.
+- **The flying note.** A small musical note leaves the bell each time a note starts. If the note cracks, its stem is broken.
+
+### The pressure gauge
+
+The gauge to the left of the BREATH knobs shows the breath pressure. The needle indicates the current pressure of the most recently played note, including the effects of velocity and changes in breath pressure as it increases and decreases. The mark at the edge of the gauge indicates the PRESSURE setting, including any P1/P2 modulation. The pale part of the scale shows pressures below the threshold (25 %), at which the lips do not buzz. The dark part shows pressures at which blare occurs (above 80 %).
 
 ## BREATH
 
@@ -107,6 +107,16 @@ The display at the right of the INSTRUMENT section shows the current state of th
 | **AIR** | Adds breath noise by introducing small variations in breath pressure and adding a separate air noise component to the note. At zero, there is no added breath noise. |
 
 ## LIPS
+
+![The inside of the instrument on Horn's screen](../images/horn_inside.jpg)
+
+The drawing above the LIPS, BORE and MUTE controls shows the inside of the instrument:
+
+- **The lips** are on the left. They vibrate while a note sounds. LIP and FIRM change their shape.
+- **The mouthpiece, the tube and the bell** change shape with MOUTH, BORE and BELL.
+- **The wave in the tube** shows the partial that is sounding. The number of sections in the wave corresponds to the partial number.
+- **The loops above the tube** represent the extra tubing of the valves. A loop is dark while its valve is pressed. The trombone has one loop, which represents its slide.
+- **The mute** is shown in the bell.
 
 | Control | What it does |
 |---|---|
@@ -133,6 +143,14 @@ A **mute** is an object placed in or over the bell to change the tone of a brass
 | **WAH** | Controls the opening of the WAH and PLUNGER mutes. With WAH selected, low settings lower the resonant frequency (closed), and high settings raise it (open). The frequency ranges from about 800 Hz to 2.6 kHz. With PLUNGER selected, low settings close the plunger over the bell and produce a dark, muffled tone. High settings open the plunger and produce a bright tone. WAH has no effect with the other mutes. Route an envelope or control voltage to WAH to produce speech-like changes in tone. |
 
 ## PLAY
+
+![The sheet of music on Horn's screen](../images/horn_chart.jpg)
+
+The three bars on the sheet of music show the settings of GESTURE, VIBRATO and PLAY. A small ring moves along the line in each bar while a note sounds.
+
+- **The first bar** shows the scoop before the note, the shake above the note, and the fall or doit after the note.
+- **The second bar** shows the vibrato, with its delay, rate and depth.
+- **The third bar** shows the slur between two notes. The line has steps for VALVE, a slope for SLIDE and jumps for LIP.
 
 | Control | What it does |
 |---|---|
@@ -166,16 +184,20 @@ Gestures are pitch variations that brass players add to notes. The tube responds
 | Control | What it does |
 |---|---|
 | **SCOOP** | Starts each note below its intended pitch and raises it to the intended pitch. SCOOP sets the initial pitch difference as a proportion of DEPTH. At 100 %, the initial pitch difference equals the full DEPTH setting. The scoop lasts for half the TIME setting. The effect applies only to new notes, not to slurred notes in Legato mode. At zero, there is no scoop. |
-| **END keys** (**OFF**, **FALL**, **DOIT**) | Select how the note ends when the gate falls. **OFF** ends the note normally. **FALL** lowers the pitch by the DEPTH setting over the duration set by TIME before the release begins. **DOIT** raises the pitch in the same way. The rate of pitch change increases throughout the gesture. The label to the left of the keys reads END. |
+| **END keys** (**OFF**, **FALL**, **DOIT**) | Select how the note ends when the gate falls. **OFF** ends the note normally. **FALL** lowers the pitch by the DEPTH setting over the duration set by TIME before the release begins. **DOIT** raises the pitch in the same way. The rate of pitch change increases throughout the gesture. The keys are in the first bar of the sheet of music. |
 | **DEPTH** | Sets the pitch range of the scoop, fall and doit, from 1 to 24 semitones. The control allows fine adjustment at low depth settings. |
 | **TIME** | Sets the duration of the fall and doit, from 60 milliseconds to 1.5 seconds. The scoop lasts for half this duration. |
 | **SHAKE** | Adds a lip trill toward the next partial above the note. SHAKE controls the amount of pitch variation toward that partial. The trill begins about 120 milliseconds after the start of the note and operates at 1.5 times the vibrato RATE. The pitch interval depends on the note's partial. Lower partials are further apart in pitch than higher partials, so notes on lower partials have a wider trill. At zero, there is no shake. |
 
 ## SECTION
 
+![The stage on Horn's screen](../images/horn_stage.jpg)
+
+The drawing shows the selected number of players, with empty chairs for the remaining players. WIDTH changes the distance between the players. The position of the note above each player shows the effect of DETUNE and LOOSE. The size of the shell behind the players reflects the SIZE setting. The number of ribs in the shell depends on DECAY, and the ribs become darker as you increase ROOM. The OUT meter shows the peak level of the engine's output.
+
 | Control | What it does |
 |---|---|
-| **PLAYERS keys** (**1**, **2**, **3**, **4**) | Select the number of players per note. Each player uses a complete instrument model with independent tuning, timing, breath pressure, lips, vibrato and stereo position. The label below the keys reads PLAYERS. The title line displays the selection, for example `PLAYERS 3 PLAYERS`. |
+| **PLAYERS keys** (**1**, **2**, **3**, **4**) | Select the number of players per note. Each player uses a complete instrument model with independent tuning, timing, breath pressure, lips, vibrato and stereo position. The label above the keys reads PLAYERS. The title line displays the selection, for example `PLAYERS 3 PLAYERS`. |
 | **DETUNE** | Sets the tuning differences between players, with a maximum deviation of 20 cents. The first player is always in tune. The other players have pitch offsets above or below the note at fixed proportions of the DETUNE setting. When multiple players are selected, each key also has a small, fixed tuning offset of up to 3 cents. DETUNE has no effect with a single player. |
 | **LOOSE** | Sets the delay before the other players begin each note, up to 60 milliseconds. The first player starts without a delay. Each additional player has a delay equal to a fixed proportion of the LOOSE setting. LOOSE has no effect with a single player. |
 | **WIDTH** | Sets the stereo separation between players. At zero, all players are centred. A single player is always centred. |
@@ -191,14 +213,14 @@ Gestures are pitch variations that brass players add to notes. The tube responds
 
 ## Tips
 
-- **Use PRESSURE for expression.** PRESSURE controls loudness, brightness and blare together, much like a brass player's breath. Route an envelope, an expression pedal or a MIDI controller CV to PRESSURE through P1 to vary the volume of held notes. PRESSURE is a bipolar control. At 100 % depth, an input of −5 V to +5 V modulates it across its full range around the knob's setting. Check the pressure column when configuring the modulation. If the modulated pressure drops below the threshold mark, the note stops sounding.
+- **Use PRESSURE for expression.** PRESSURE controls loudness, brightness and blare together, as breath pressure does when playing a brass instrument. Route an envelope, an expression pedal or a MIDI controller CV to PRESSURE through P1 to vary the volume of held notes. PRESSURE is a bipolar control. At 100 % depth, an input of −5 V to +5 V modulates it across its full range around the knob's setting. Check the pressure gauge when configuring the modulation. If the modulated pressure falls within the pale part of the scale, the note stops sounding.
 - **Use velocity.** Raise VEL so that softer key presses produce quieter, darker notes and harder key presses produce louder, brassier notes. Use VEL with TONGUE to produce a stronger attack on harder key presses.
 - **Play in Legato mode for slurred phrases.** In Legato mode, playing a note while another is held changes the pitch without restarting the breath or tonguing. The pitch transition follows the slur type selected in PLAY and takes the time set by GLIDE. Slurred notes retain the velocity of the first note and have no scoop or cracking. Select LIP for slurs between partials, as used in bugle calls and lip slurs. Select SLIDE and raise GLIDE for trombone glissandos.
 - **Mono mode re-tongues every note.** In Mono mode, playing a new note while the previous note is still sounding triggers a new TONGUE burst, scoop and chance of cracking. The breath continues between notes. This is useful for fast repeated notes or detached passages.
-- **Choose the instrument for the register.** Each instrument sounds most natural within its fingered range (see the table in [INSTRUMENT](#instrument)). The fingering display shows an actual valve combination or slide position for notes within this range. For notes below this range, it displays EXTENDED or SLIDE EXT.
+- **Choose the instrument for the register.** Each instrument sounds most natural within its fingered range (see the table in [INSTRUMENT](#instrument)). The text beside the drawing shows an actual valve combination or slide position for notes within this range. For notes below this range, it displays EXTENDED or SLIDE EXT.
 - **For a brighter or darker tone,** adjust PRESSURE and BELL first. Use MOUTH and BORE for smaller tonal changes, and LIP and FIRM to adjust the simulated lip response.
 - **For hard, brassy playing,** raise PRESSURE above 80 % and increase BLARE. The trumpet and trombone produce the most blare. Increase TONGUE for a sharp attack.
-- **For soft horn or flugelhorn parts,** select FRENCH HORN or FLUGEL, keep PRESSURE between about 40 % and 60 %, reduce TONGUE and use a longer ATTACK. Increase ROOM.
+- **For soft horn or flugelhorn parts,** select HORN or FLUGEL, keep PRESSURE between about 40 % and 60 %, reduce TONGUE and use a longer ATTACK. Increase ROOM.
 - **For a brass section,** select 2 to 4 players and increase DETUNE and LOOSE slightly. Low settings simulate a well-rehearsed section. Increase WIDTH to increase the stereo separation between players.
 - **For jazz effects,** add SCOOP to the start of notes and select FALL or DOIT as the END. Use DEPTH and TIME to adjust the pitch variation and its speed. Add SHAKE to held notes and use GROWL for a rougher tone. With LIP selected in PLAY, falls and doits follow the partials of the tube, as they do when played on a brass instrument.
 - **For a talking muted sound,** select WAH or PLUNGER and route an envelope or LFO to the WAH knob.

@@ -48,7 +48,7 @@ The module has no configurable parameters and no state that persists between sam
 - Place this module in the Sequencer Control global patch (not in regular step patches). It only functions when the host's Sequencer Control processing path discovers it.
 - To create a simple external step sequencer, patch a stepped CV signal (0-63 range) from an external VCV Rack module through the host's inputs into this module's STEP port. Each voltage level selects a different sequencer step.
 - Use a polyphonic signal source to give each patch in the patch library its own independent step position. For example, use multiple sequencers or a polyphonic sequencer module to drive different patches through different step patterns simultaneously.
-- Combine with GAClock, GACounter, or GASequencer modules inside the Sequencer Control patch to build complex step-selection logic entirely within GrooveboxAdvanced, without needing external modules.
+- Combine with GABPMClock, GACounter, or GASequencer modules inside the Sequencer Control patch to build complex step-selection logic entirely within GrooveboxAdvanced, without needing external modules.
 - Since the step value is a continuous float that gets cast to an integer by the host, fractional values are truncated. A value of 3.7 selects step 3. Use integer-valued CV sources for predictable step selection.
 - When the STEP input is left unconnected, the step values default to 0.0 for all channels, which locks the sequencer on step 0. Always provide a signal to the STEP input when using this module.
 - For mono operation where all patches should follow the same step, simply connect a single monophonic cable. The mono value automatically broadcasts to all 16 patch slots.

@@ -1,6 +1,6 @@
 # PatchSeq User Manual
 
-![PatchSeq](./patchseq-front-panel.png)
+![PatchSeq](./images/patch_seq_overview.jpg)
 
 ## Overview
 
@@ -20,7 +20,7 @@ Think of it as having 16 miniature modular synthesizers that you switch between 
 - **Visual patch editing** - Drag-and-drop module placement with cable routing
 - **External CV integration** - 4 CV inputs routed into patches via Input modules
 - **Multiple outputs** - 4 audio outputs for flexible routing
-- **Sequencer modes** - Forward, Backward, Pendulum, and Random playback
+- **Sequencer modes** - Forward, Backward, Pendulum, Random, and CV Position playback
 - **Step states** - Mute or skip individual steps
 - **Patch randomization** - Multiple randomization strategies for inspiration
 - **Import/Export** - Save and load individual patches as JSON files
@@ -52,9 +52,9 @@ Getting sound from PatchSeq in under a minute:
 
 ### Method 1: Randomize (Fastest)
 
-1. **Connect a clock** to the CLK input (any clock module will work)
-2. **Connect outputs** - Route OUTPUT 1 to your audio interface or mixer
-3. **Click the RAND button** to generate a random patch for the current step
+1. **Connect a clock** to the CLOCK input (any clock module will work)
+2. **Connect outputs** - Route OUT 1 to your audio interface or mixer
+3. **Click the RANDOM button** to generate a random patch for the current step
 4. **Click RUN** to start the sequencer
 5. **Repeat** - Click different step buttons and randomize each one for variety
 
@@ -62,10 +62,12 @@ Getting sound from PatchSeq in under a minute:
 
 1. **Connect clock and outputs** as above
 2. **Click a step button** to select which step to edit
-3. **Drag a Carrier module** from the browser (right panel) onto the canvas
+3. **Drag a Carrier module** from the browser (right side of the screen) onto the canvas
 4. **Drag an Output module** onto the canvas
-5. **Connect them** - Click and drag from Carrier's output to Output's input
-6. **Click RUN** to hear the tone
+5. **Connect them** - Click and drag from Carrier's output to Output's input 1
+6. **Click the Carrier** and adjust its **FREQ** knob to change the pitch
+
+You hear the tone immediately, because PatchSeq plays the selected step while the sequencer is stopped. Click RUN to play the steps in sequence.
 
 ### Minimal Patch Example
 
@@ -73,7 +75,7 @@ The simplest patch that produces sound:
 
 ```
 ┌──────────┐     ┌──────────┐
-│ Carrier  │────▶│  Output  │────▶ OUTPUT 1
+│ Carrier  │────▶│  Output  │────▶ OUT 1
 │  (sine)  │     │          │
 └──────────┘     └──────────┘
 ```
@@ -82,31 +84,33 @@ The simplest patch that produces sound:
 
 - **No sound?** Make sure you have an Output module connected in your patch
 - **Step buttons** select which patch you're editing (the canvas updates)
-- **Red LEDs** above step buttons show the current playback position
+- **An arrow** in a step button shows the current playback position
 - **Press 'R'** while hovering over the module to randomize the current step
 - **Shift+Click** a step button to cycle through Normal → Muted → Skip states
+- **Right-click** a step button to open a menu for that step
 
 ---
 
 ## Host Module Interface
 
-The host module panel contains all the inputs, outputs, and controls for the sequencer.
+The host module panel contains the inputs and outputs, the RUN button, and the RANDOM button. The step buttons are on the screen.
 
 ### Clock and Reset
 
 #### CLK (Clock Input)
 
-The clock input advances the sequencer to the next step on each rising edge (trigger).
+The clock input (labeled CLOCK) advances the sequencer to the next step on each rising edge (trigger).
 
 - **Signal type**: Trigger (rising edge detected at ~1V threshold)
 - **Purpose**: Steps the sequencer forward through the sequence
 - **Rate**: Any clock rate works - the sequencer advances one step per trigger
+- **CV Position mode**: The voltage at this input selects the step directly (see [CV Position Mode](#cv-position-mode))
 
-**Tip**: The clock signal is also available to submodules. Use a **Clock** module inside your patch with its SYNC switch enabled to synchronize internal timing to the external clock.
+**Tip**: The clock signal is also available to submodules. Use a **Clock** module inside your patch with its CLOCK switch set to Sync to synchronize internal timing to the external clock.
 
 #### RST (Reset Input)
 
-The reset input returns the sequencer to step 1 and resets the pendulum direction.
+The reset input (labeled RESET) returns the sequencer to step 1 and resets the pendulum direction. The first clock after a reset keeps the sequencer on step 1.
 
 - **Signal type**: Trigger (rising edge detected at ~1V threshold)
 - **Purpose**: Resets playback position to the beginning
@@ -120,8 +124,8 @@ Both the external clock and reset signals can be accessed inside your patches:
 
 | Host Signal | Submodule | Usage |
 |-------------|-----------|-------|
-| CLK input | **Clock** (SYNC mode) | Sync internal clock to external tempo |
-| RST input | **Reset** | Trigger resets on LFOs, Sequencers, PatGen |
+| CLOCK input | **Clock** (SYNC mode) | Sync internal clock to external tempo |
+| RESET input | **Reset** | Trigger resets on LFOs, Sequencers, PatGen |
 
 **Example: Synchronized LFO**
 ```
@@ -148,17 +152,18 @@ The internal sequencer advances in sync with the host's external clock.
 The MODE input allows CV control of the sequencer's playback mode.
 
 - **Signal type**: CV (0V to 10V)
-- **Purpose**: Selects between the four sequencer modes
+- **Purpose**: Selects between the five sequencer modes
 - **Behavior**: Overrides the menu-selected mode when a cable is connected
 
 **Voltage Ranges:**
 
 | Voltage | Mode |
 |---------|------|
-| 0V - 2.5V | Forward |
-| 2.5V - 5V | Backward |
-| 5V - 7.5V | Pendulum |
-| 7.5V - 10V | Random |
+| 0V - 2V | Forward |
+| 2V - 4V | Backward |
+| 4V - 6V | Pendulum |
+| 6V - 8V | Random |
+| 8V - 10V | CV Position |
 
 **Use Cases:**
 - Modulate with an LFO for constantly changing playback direction
@@ -202,14 +207,14 @@ The LENGTH input modulates the sequence length around the base length set in the
 
 Four general-purpose CV inputs that feed into your patches via the **Input** submodule.
 
-- **Signal type**: CV (±5V, normalized to ±1 internally)
+- **Signal type**: CV (±5V or 0V to 10V)
 - **Purpose**: Route external modulation sources into your patches
 - **Access**: Use an **Input** module inside your patch to access these signals
 
-**Signal Normalization:**
-- External CV is divided by 5 before entering patches
-- ±5V at the jack becomes ±1 inside the patch
-- This matches the internal signal range used by most submodules
+**Signal Levels:**
+- External CV enters the patch unchanged
+- ±5V at the jack is ±5V inside the patch
+- The submodules use the standard VCV Rack levels: ±5V for audio and bipolar CV, 0V to 10V for unipolar CV, 10V for gates and triggers, and 1V per octave for pitch
 
 **Using CV Inputs in Patches:**
 
@@ -238,15 +243,16 @@ Sequencer ──▶ CV 3 ─────┼──▶ Input (out 3) ──▶ VCO
 
 #### RAND (Random Trigger Input)
 
-Triggers patch randomization on rising edge.
+This jack is labeled RANDOM and is directly above the RANDOM button. It triggers patch randomization on a rising edge.
 
 - **Signal type**: Trigger (rising edge detected)
 - **Purpose**: Externally trigger the randomize function
-- **Behavior**: Same as clicking the RAND button
+- **Behavior**: Same as clicking the RANDOM button
 
 **Affected by Rand Button Mode:**
 - **Current patch mode**: Randomizes only the currently selected step
 - **All patches mode**: Randomizes all 16 steps at once
+- **Params only mode**: Randomizes the parameters of the selected step's modules without changing which modules and cables are present
 
 Set the mode via right-click menu → "Rand Button Mode"
 
@@ -259,7 +265,7 @@ Set the mode via right-click menu → "Rand Button Mode"
 
 #### OUTPUT 1-4 (Audio Outputs)
 
-Four audio outputs carrying the signal from your patch's Output module(s).
+The four audio outputs (labeled OUT 1 to OUT 4) carry the signal from your patch's Output module(s).
 
 - **Signal type**: Audio (±5V nominal range)
 - **Purpose**: Main audio outputs from the active patch
@@ -272,9 +278,9 @@ Inside your patch, use an **Output** module with 4 inputs (1, 2, 3, 4):
 ```
 Inside Patch                    │  External World
                                 │
-Carrier ──▶ Output (in 1) ──────┼──▶ OUTPUT 1 ──▶ Mixer/Audio
+Carrier ──▶ Output (in 1) ──────┼──▶ OUT 1 ──▶ Mixer/Audio
                                 │
-Effect ───▶ Output (in 2) ──────┼──▶ OUTPUT 2 ──▶ Separate FX Chain
+Effect ───▶ Output (in 2) ──────┼──▶ OUT 2 ──▶ Separate FX Chain
                                 │
 ```
 
@@ -291,7 +297,7 @@ Effect ───▶ Output (in 2) ──────┼──▶ OUTPUT 2 ──
 **No Sound Troubleshooting:**
 1. Verify you have an **Output** module in your patch
 2. Check that something is connected to the Output module's input(s)
-3. Ensure the step isn't muted (check step button color)
+3. Ensure the step isn't muted (a muted step has an **M** on its step button)
 4. Verify the sequencer is running (RUN light should be lit)
 
 ### Buttons
@@ -322,18 +328,19 @@ This is extremely useful for:
 - Fine-tuning a patch while hearing it in real-time
 - Sound design workflow - edit and hear instantly
 
-**Playback LED Behavior:**
-- **Running**: Red LED follows the current playback position in the sequence
-- **Stopped**: Red LED shows which step is selected (and playing)
+**Playback Position:**
+- **Running**: The step that is playing has an arrow and a shaded background on its step button
+- **Stopped**: No arrow is shown. The step with the dark number bar is selected and is playing
 
 #### RAND Button
 
-Randomizes patches based on the current randomizer settings.
+The RANDOM button randomizes patches based on the current randomizer settings.
 
 - **Current patch mode**: Randomizes only the currently selected step
 - **All patches mode**: Randomizes all 16 steps at once
+- **Params only mode**: Randomizes the parameters of the selected step's modules without changing which modules and cables are present
 
-The button tooltip updates to show the current mode ("Randomize Current Step" or "Randomize All Steps").
+The button tooltip updates to show the current mode ("Randomize Current Step", "Randomize All Steps", or "Randomize Current Step (Params Only)").
 
 **Keyboard Shortcut**: Press **R** while hovering over the module to randomize the current step.
 
@@ -345,7 +352,7 @@ See the [Randomization](#randomization) section for details on randomizer strate
 
 ### Step Buttons
 
-The 16 step buttons along the bottom of the module select which patch you're editing and control step states.
+The 16 step buttons along the top of the screen select which patch you're editing and control step states. Each button shows the step number and a small picture of the step's patch.
 
 #### Click Behaviors
 
@@ -353,6 +360,13 @@ The 16 step buttons along the bottom of the module select which patch you're edi
 |--------|--------|
 | **Click** | Select step for editing (canvas shows that step's patch) |
 | **Shift+Click** | Cycle step state: Normal → Muted → Skip → Normal |
+| **Right-click** | Open the step's menu |
+
+The step's menu contains:
+- **Normal**, **Muted**, **Skipped** - Set the step state
+- **Copy step N to here** - Replace this step's patch with a copy of the selected step's patch (N is the number of the selected step)
+- **Randomize** - Randomize this step's patch
+- **Export to JSON**, **Import from JSON**, **Clear** - Same as in the [Patches submenu](#patches-submenu)
 
 #### Visual Indicators
 
@@ -360,18 +374,16 @@ Each step button displays its current state:
 
 | Appearance | State | Meaning |
 |------------|-------|---------|
-| **Lit (bright)** | Editing | This step is currently selected for editing |
-| **Normal (dim)** | Normal | Step plays normally |
-| **Muted color** | Muted | Step plays but audio is silenced |
-| **Skip color** | Skip | Step is skipped during playback |
-
-**Playback LEDs** (red, above step buttons):
-- Show the current playback position when running
-- Show the selected editing step when stopped
+| **Dark number bar** | Editing | This step is currently selected for editing |
+| **Picture of the patch** | Normal | The step plays normally |
+| **M and a pale picture** | Muted | The step plays but its audio is silenced |
+| **Short bar instead of the picture** | Skip | The step is skipped during playback |
+| **Arrow and shaded background** | Playing | The sequencer is running and this step is the current playback position |
+| **Pale button** | Not used | The step is beyond the sequence length |
 
 ### Step States
 
-Each step can be in one of three states, cycled via Shift+Click:
+Each step can be in one of three states. Use Shift+Click to cycle through the states or select a state from the step button's right-click menu:
 
 #### Normal
 
@@ -419,7 +431,7 @@ When the sequencer is **stopped** and you click a step:
 
 ## Sequencer Modes
 
-PatchSeq offers four playback modes that determine how the sequencer advances through steps. Set the mode via the right-click context menu, or control it dynamically via the MODE CV input.
+PatchSeq offers five playback modes that determine how the sequencer advances through steps. Set the mode via the right-click context menu, or control it dynamically via the MODE CV input.
 
 ### Forward Mode
 
@@ -488,13 +500,23 @@ Each clock pulse jumps to a random step within the sequence length.
 
 **Note**: Random mode respects the sequence length and skip states. Skipped steps are re-rolled until a valid step is found.
 
+### CV Position Mode
+
+The voltage at the CLOCK input selects the step directly. Clock pulses are not counted.
+
+**Characteristics:**
+- The range from 0V to 10V is divided evenly among the steps in the sequence. With 16 steps, each step covers 0.625V
+- The step changes as soon as the voltage enters the range of another step
+- Skip states are ignored. Muted steps are silent
+- The sequencer must be running
+
 ### Mode Selection
 
 #### Via Context Menu
 
 1. Right-click on the module
 2. Select "Sequencer Mode"
-3. Choose from: Forward, Backward, Pendulum, Random
+3. Choose from the following modes: Forward, Backward, Pendulum, Random, CV Position
 
 The selected mode is saved with the patch.
 
@@ -504,10 +526,11 @@ Connect a CV source to the **MODE** input for real-time mode changes:
 
 | Voltage Range | Mode |
 |---------------|------|
-| 0V - 2.5V | Forward |
-| 2.5V - 5V | Backward |
-| 5V - 7.5V | Pendulum |
-| 7.5V - 10V | Random |
+| 0V - 2V | Forward |
+| 2V - 4V | Backward |
+| 4V - 6V | Pendulum |
+| 6V - 8V | Random |
+| 8V - 10V | CV Position |
 
 **Use Cases:**
 - LFO modulation for constantly shifting playback patterns
@@ -518,7 +541,7 @@ Connect a CV source to the **MODE** input for real-time mode changes:
 
 ### Mode Interaction with Skip Steps
 
-All modes respect the Skip state. When the sequencer would land on a skipped step:
+All modes except CV Position observe the Skip state. When the next step is set to Skip:
 
 1. The mode calculates the "natural" next step
 2. If that step is set to Skip, it continues in the same direction
@@ -543,26 +566,27 @@ The PatchSeq interface is divided into:
 
 | Area | Description |
 |------|-------------|
-| **Host Panel** (left) | I/O jacks, buttons, step controls |
-| **Parameter Panel** (middle-left) | Knobs and switches for selected module |
-| **Patch Canvas** (center) | Visual module and cable editor |
-| **Module Browser** (right) | Scrollable list of available modules |
+| **Host Panel** (left and right of the screen) | I/O jacks, RUN and RANDOM buttons |
+| **Step Buttons** (top of the screen) | Step selection and step states |
+| **Patch Canvas** (center of the screen) | Visual module and cable editor |
+| **Module Browser** (right side of the screen) | Scrollable list of available modules |
+| **Parameter Panel** (right side of the screen) | Knobs and switches for the selected module. It replaces the Module Browser while a module is selected |
 
 ### Working with Modules
 
 #### Adding Modules
 
-1. Find the desired module in the **Module Browser** (right panel)
+1. Find the desired module in the **Module Browser** (right side of the screen). If the Parameter Panel is shown instead, click on empty canvas space
 2. **Click and drag** the module onto the canvas
 3. Release to place the module at that position
 
-The module appears with its default parameters. A placeholder message appears on empty canvases: "Drag modules from browser".
+The module appears with its default parameters. A placeholder message appears on empty canvases: "This step is empty. Drag a module here or press Random".
 
 #### Selecting Modules
 
-- **Click** on a module to select it (white border appears)
-- The **Parameter Panel** updates to show that module's controls
-- Click on empty space to deselect
+- **Click** on a module to select it (a thick border appears)
+- The **Parameter Panel** opens on the right side of the screen and shows that module's controls
+- Click on empty space to deselect the module and return to the Module Browser
 
 #### Moving Modules
 
@@ -583,6 +607,8 @@ The module appears with its default parameters. A placeholder message appears on
 2. Select **Delete** from the context menu
 3. All cables connected to that module are also removed
 
+You can also select a module by clicking it, then press **Delete** or **Backspace** while the mouse pointer is over PatchSeq. The Output module cannot be deleted using these keys.
+
 ### Working with Cables
 
 Cables connect module outputs to inputs, creating the signal flow of your patch.
@@ -596,20 +622,15 @@ Cables connect module outputs to inputs, creating the signal flow of your patch.
 **Connection Rules:**
 - Cables can only connect outputs to inputs (or vice versa)
 - Multiple cables can connect to the same output
-- Each input can receive one cable (new cable replaces existing)
+- Multiple cables can connect to the same input (their signals are added together)
+- A module cannot be connected to itself
 - Invalid connections are ignored (no visual feedback)
 
 #### Cable Colors
 
-Cables are color-coded by signal type:
+All cables have the same color. Audio, CV, and trigger signals can be connected to any input.
 
-| Color | Signal Type |
-|-------|-------------|
-| **Blue** | Audio signals |
-| **Green** | CV/modulation |
-| **Yellow** | Triggers/gates |
-
-Feedback cables (delayed by one sample for loop stability) have a special dashed appearance.
+Feedback cables (delayed by one sample for loop stability) have a light line along the middle.
 
 #### Disconnecting Cables
 
@@ -619,19 +640,18 @@ Feedback cables (delayed by one sample for loop stability) have a special dashed
 3. All cables from that port are removed
 
 **Method 2 - Lift and Re-route:**
-1. **Double-click** on a port with cables
+1. **Double-click** on a port with cables, and hold the mouse button on the second click
 2. The most recently connected cable "lifts" from that end
-3. Drag to a new destination or release to delete
+3. Drag to a new destination, or release over empty canvas space to delete
 
 ### Viewport Navigation
 
-The patch canvas has a virtual area larger than the visible viewport (1000x600 virtual vs. ~200x150 viewport). Navigate using:
+The patch canvas has a virtual area of 1000x600, which is larger than the visible viewport of ~505x220. Use the following controls to navigate the canvas:
 
 #### Panning
 
 - **Click and drag** on empty canvas space
 - The viewport scrolls to reveal different parts of the virtual canvas
-- Pan position is saved per-step
 
 #### Auto-Centering
 
@@ -639,15 +659,18 @@ When you switch to a different step (click a step button):
 - The viewport automatically centers on that step's module positions
 - If modules are spread out, it centers on the bounding box center
 - Empty patches center on the default canvas position
+- The previous pan position is not restored
 
 ### Module Browser
 
-The right-hand panel provides access to all available submodules:
+The right side of the screen provides access to all available submodules:
+
+![Module Browser](./images/patch_seq_module_browser.jpg)
 
 #### Browser Layout
 
-- **Header**: "MODULES" title
-- **Scrollable List**: All modules organized by category
+- **Search Field**: Type here to show only the modules whose name or description contains the entered text
+- **Scrollable List**: Lists all modules by function
 - **Scroll Bar**: Drag or scroll wheel to navigate
 
 #### Module Categories
@@ -657,20 +680,21 @@ The browser organizes modules roughly by function:
 | Category | Modules |
 |----------|---------|
 | **I/O** | Input, Output |
-| **Sound Sources** | Carrier, Modulator, Operator, VCO, Voice, KickDrum, SnareDrum, ByteBeat, Sampler |
+| **Sound Sources** | Carrier, Modulator, Operator, VCO, Voice, Noise, KickDrum, SnareDrum, ByteBeat, Sampler, TrigSample |
 | **Modulation** | LFO, Envelope |
-| **Processing** | Filter, Mixer, VCA, Atten, Scale |
+| **Processing** | Filter, Mixer, Mixer 4, Mixer 6, Mixer 8, VCA, XFade, Atten, Scale |
 | **Effects** | Delay, Reverb, Distort, Comb, Pitch, Ring Mod, Wavefolder, Slew |
 | **Sequencing** | Sequencer, PatGen, Quantize |
-| **Utilities** | Clock, Reset, Constant, Debug |
+| **Utilities** | Clock, Reset, Constant, StepTrig, Logic, S&H, Bernoulli, Debug |
 
 #### Module Entry
 
 Each browser entry shows:
 - **Name**: Module type (e.g., "Carrier", "Filter")
 - **Description**: Brief function summary
-- **Accent Bar**: Color indicator (orange for I/O, blue-grey for others)
-- **Drag Handle**: Three dots (`:::`) indicating draggable
+- **Drag Handle**: A group of dots (`:::`) indicates that the module can be dragged
+
+On the canvas, the module's header shows a short form of the name (for example, CAR for Carrier and FLT for Filter).
 
 ### Per-Step Patches
 
@@ -679,7 +703,6 @@ Each of the 16 steps has its own independent patch:
 - **Modules** - Different modules and positions per step
 - **Cables** - Independent cable routing per step
 - **Parameters** - All knob/switch values per step
-- **Pan Position** - Viewport location saved per step
 
 **Editing Workflow:**
 1. Click a step button to select it for editing
@@ -703,20 +726,19 @@ PatchSeq includes over 30 submodules for building complete synthesizer patches. 
 Routes external CV from the host module's CV 1-4 jacks into your patch.
 
 **Outputs:**
-- **1, 2, 3, 4** - Corresponding CV inputs (normalized: ±5V external → ±1 internal)
+- **1, 2, 3, 4** - Corresponding CV inputs (the voltage is passed on unchanged)
 
 **Parameters:** None
 
 **Notes:**
 - One Input module can provide access to all 4 external CV inputs
-- External voltage is divided by 5 for internal use
 - When randomizing, Input modules are automatically added for connected external CV jacks
 
 ---
 
 #### Output
 
-Routes audio from your patch to the host module's OUTPUT 1-4 jacks.
+Routes audio from your patch to the host module's OUT 1-4 jacks.
 
 **Inputs:**
 - **1, 2, 3, 4** - Audio to route to corresponding outputs
@@ -727,7 +749,7 @@ Routes audio from your patch to the host module's OUTPUT 1-4 jacks.
 **Notes:**
 - Multiple Output modules sum together at the host outputs
 - Outputs are soft-limited (tanh saturation) to prevent harsh clipping
-- Output is scaled to ±5V for standard VCV Rack levels
+- Inputs use standard VCV Rack levels (±5V for audio)
 
 ---
 
@@ -791,7 +813,7 @@ Advanced FM operator with extended features for complex FM synthesis.
 
 **Switches:**
 - **MODE**: FM (frequency mod) / PM (phase mod)
-- **FREQ**: Ratio (tracks pitch) / Fixed (absolute Hz)
+- **FREQ**: Ratio (440 Hz multiplied by RATIO) / Fixed (440 Hz, RATIO has no effect)
 
 ---
 
@@ -820,7 +842,9 @@ Complete synthesizer voice: VCO + ADSR + VCA + Filter in one module.
 - **V/O** - V/Oct pitch input
 - **FM** - Frequency modulation
 
-**Output:** Processed audio
+**Outputs:**
+- **OUT** - Processed audio
+- **ENV** - Envelope CV (0V to 10V)
 
 **Parameters:**
 - **WAVE** (0-3): VCO waveform
@@ -844,8 +868,11 @@ FM-based kick drum synthesizer.
 - **TRIG** - Trigger input
 - **VEL** - Velocity CV
 - **PTCH** - Pitch CV
+- **LVL** - Level CV (5V = normal level)
 
-**Output:** Kick audio
+**Outputs:**
+- **OUT** - Kick audio
+- **ENV** - Amplitude envelope CV (0V to 10V)
 
 **Parameters:**
 - **PITCH** (20-200 Hz): Base pitch
@@ -863,6 +890,7 @@ Snare drum synthesizer with tonal body and noise components.
 - **TRIG** - Trigger input
 - **VEL** - Velocity CV
 - **TONE** - Tone CV
+- **LVL** - Level CV (5V = normal level)
 
 **Output:** Snare audio
 
@@ -935,7 +963,7 @@ Low-frequency oscillator for modulation.
 
 **Switches:**
 - **RANGE**: Low (×1) / High (×20, for audio-rate)
-- **OUTPUT**: Uni (0 to +1) / Bi (-1 to +1)
+- **OUTPUT**: Uni (0V to 10V) / Bi (-5V to +5V)
 
 **Notes:** In Low mode, rates as slow as 0.0001 Hz (2.7 hour cycle) are possible.
 
@@ -947,8 +975,9 @@ ADSR envelope generator.
 
 **Inputs:**
 - **GATE** - Gate input
+- **LVL** - Level CV (5V = normal level)
 
-**Output:** Envelope CV (0-1)
+**Output:** Envelope CV (0V to 10V)
 
 **Parameters:**
 - **ATK** (1ms-2s): Attack time
@@ -990,6 +1019,8 @@ Three-input audio mixer.
 - **IN 1, IN 2, IN 3** (0-1): Input levels
 - **MSTR** (0-1): Master output level
 
+**Notes:** Mixer 4, Mixer 6, and Mixer 8 work in the same way and have four, six, and eight inputs.
+
 ---
 
 #### VCA
@@ -998,7 +1029,7 @@ Voltage-controlled amplifier.
 
 **Inputs:**
 - **IN** - Audio input
-- **CV** - Level CV (0-1 range)
+- **CV** - Level CV (0V to 10V)
 
 **Output:** Amplitude-controlled audio
 
@@ -1176,10 +1207,10 @@ Slew limiter / portamento for smoothing signals.
 - **CLK** - Clock input
 - **RST** - Reset trigger
 
-**Output:** Stepped CV (0-1)
+**Output:** Stepped CV (-5V to +5V)
 
 **Parameters:**
-- **S1-S8** (0-1): Step values
+- **S1-S8** (0-1): Step values (0 = -5V, 0.5 = 0V, 1 = +5V)
 
 ---
 
@@ -1237,7 +1268,7 @@ BPM-based clock generator.
 **Switches:**
 - **CLOCK**: Int (internal) / Sync (follows host clock)
 
-**Notes:** When Sync is enabled, the clock follows the host module's external clock input.
+**Notes:** When Sync is enabled, the clock follows the host module's external clock input, and the BPM knob is hidden. DIV 1/1 then outputs every fourth clock pulse, 1/2 outputs every second pulse, and all other settings output every pulse.
 
 ---
 
@@ -1245,7 +1276,7 @@ BPM-based clock generator.
 
 Passes through the host module's reset input signal.
 
-**Output:** Reset trigger (mirrors host RST input)
+**Output:** Reset trigger (mirrors host RESET input)
 
 **Parameters:** None
 
@@ -1260,7 +1291,7 @@ Fixed CV value output.
 **Output:** Constant voltage
 
 **Parameters:**
-- **VALUE** (-1 to +1): Output value
+- **VALUE** (-1 to +1): Output value (-1 = -5V, +1 = +5V)
 
 ---
 
@@ -1275,13 +1306,13 @@ Signal monitor for troubleshooting patches.
 
 **Parameters:** None
 
-**Display:** Shows current input value with 3 decimal places
+**Display:** Shows current input voltage with 3 decimal places
 
 ---
 
 ## Parameter Panel
 
-When you select a module on the canvas, the Parameter Panel (left of canvas) displays that module's adjustable controls.
+When you select a module on the canvas, the Parameter Panel (to the right of the canvas) displays that module's adjustable controls instead of the Module Browser. Click on an empty part of the canvas to return to the browser.
 
 ### Knob Controls
 
@@ -1321,15 +1352,23 @@ PatchSeq includes a powerful randomization system that generates complete, playa
 
 #### Quick Randomize
 
-- **Click RAND button** on the panel
+- **Click the RANDOM button** on the panel
 - **Press 'R' key** while hovering over the module
-- **Send trigger** to the RAND input jack
+- **Send trigger** to the RANDOM input jack
 
 #### Randomize All Steps
 
 To randomize all 16 steps at once:
 1. Right-click → Rand Button Mode → "Randomize all patches"
-2. Click the RAND button (or trigger RAND input)
+2. Click the RANDOM button (or trigger the RANDOM input)
+
+#### Randomize Parameters Only
+
+To keep the modules and cables of the current step and randomize only the parameters:
+- Right-click → "Randomize current step (params only)", or
+- Right-click → Rand Button Mode → "Randomize current patch (params only)", and then click the RANDOM button (or trigger the RANDOM input)
+
+The Output module is not changed. To randomize the parameters of a single module, right-click it on the canvas and select **Randomize**.
 
 ### Randomizer Strategies
 
@@ -1337,14 +1376,14 @@ Each strategy generates patches with different sonic characteristics. Set via ri
 
 | Strategy | Description |
 |----------|-------------|
-| **All** (default) | Randomly picks one of the strategies below each time |
-| **Aggressive** | Dense, complex patches with many modules and connections |
+| **All (Random)** (default) | Randomly selects one of the strategies below each time |
+| **Aggressive/IDM** | Complex patches with many modules and connections |
 | **Classic FM** | Traditional FM synthesis - carrier/modulator stacks |
 | **Ambient** | Slow-evolving, atmospheric patches with reverb and delay |
 | **Experimental** | Unusual routings with feedback, ring mod, wavefolder |
 | **Minimal** | Simple, sparse patches with few modules |
 | **Pure FM** | FM-only patches using Operators |
-| **Subtractive** | VCO + Filter + Envelope architecture |
+| **Basic Subtractive** | VCO + Filter + Envelope architecture |
 | **Rhythmic** | Emphasis on clock-driven elements, drums |
 | **Kitchen Sink** | Maximum variety - can include any module type |
 
@@ -1370,7 +1409,7 @@ This allows external modulation to immediately affect the randomized patch.
 
 ## Context Menu Options
 
-Right-click on the PatchSeq module to access these options:
+Right-click on the panel or on an empty part of the canvas to access these options:
 
 ### Patches Submenu
 
@@ -1380,6 +1419,8 @@ For each step (1-16):
 - **Export to JSON** - Save the patch as a JSON file
 - **Import from JSON** - Load a patch from a JSON file
 - **Clear** - Remove all modules and cables from this step
+
+These three commands are also in the right-click menu of each step button.
 
 ### Behavioral Settings
 
@@ -1396,15 +1437,20 @@ Use disabled mode for organic, evolving sounds where precise phase doesn't matte
 
 Immediately randomizes the currently selected step.
 
+#### Randomize Current Step (Params Only)
+
+Immediately randomizes the parameters of the currently selected step. The modules and cables remain unchanged.
+
 #### Randomizer Strategy
 
 Select which strategy to use (see Randomization section for details).
 
 #### Rand Button Mode
 
-Controls what the RAND button (and RAND input) affects:
+Controls what the RANDOM button (and RANDOM input) affects:
 - **Randomize current patch** - Only the selected step
 - **Randomize all patches** - All 16 steps at once
+- **Randomize current patch (params only)** - Only the parameters of the selected step
 
 ### Sequencer Section
 
@@ -1421,6 +1467,7 @@ Select the playback mode:
 - **Backward** - Steps advance 16, 15, 14... (loops)
 - **Pendulum** - Steps ping-pong: 1, 2...15, 16, 15...2, 1...
 - **Random** - Random step selection each clock
+- **CV Position** - The voltage at the CLOCK input selects the step
 
 **Note**: When the MODE input has a cable connected, it overrides this menu selection.
 
@@ -1440,6 +1487,10 @@ Copies the current step's patch to another step:
 - Select which step to copy to
 - Existing content at destination is replaced
 - Original step remains unchanged
+
+#### Copy Current Step to All Other Steps
+
+Replaces the patches of the other 15 steps with copies of the current step's patch.
 
 #### Shift Patches Left/Right
 
@@ -1513,6 +1564,7 @@ For internal clocks that follow the host:
 |-----|--------|
 | **R** | Randomize current step (while hovering over module) |
 | **Shift+Click** step button | Cycle step state (Normal → Muted → Skip) |
+| **Right-click** step button | Open the menu for that step |
 
 ---
 
@@ -1522,9 +1574,9 @@ For internal clocks that follow the host:
 
 1. Check that you have an **Output** module in your patch
 2. Verify something is connected to the Output module's inputs
-3. Ensure the step isn't **Muted** (check step button color)
+3. Ensure the step isn't **Muted** (a muted step has an **M** on its step button)
 4. Verify the sequencer is **Running** (RUN light should be lit)
-5. Check that OUTPUT 1-4 jacks are connected to your audio interface/mixer
+5. Check that the OUT 1-4 jacks are connected to your audio interface/mixer
 
 ### Steps Sound the Same
 
@@ -1548,4 +1600,4 @@ For internal clocks that follow the host:
 
 1. Add an **Input** module to your patch
 2. Connect the appropriate output (1-4) to your modulation destination
-3. Remember: external ±5V becomes ±1 inside the patch
+3. External voltages enter the patch unchanged, so ±5V remains ±5V

@@ -34,7 +34,7 @@ The screen contains the following elements, from top to bottom:
   - **STRING** and **DAMPING**, side by side
   - **SYMPATHETIC**, **BODY** and **OUT**, side by side
 
-All controls are visible on the screen without scrolling.
+Use the scroll bar at the right edge of the screen to access the bottom row.
 
 All of Waveguide's controls are knobs. Three knobs select from a list of options and display the current option instead of the control name. These are the pair knob in STRING, the tuning knob in SYMPATHETIC and the body knob in BODY. Adjust these knobs in the same way as any other knob. The **OCT** knob also selects from a list, but its label always reads OCT. Hover over it to see the current setting in the title line.
 

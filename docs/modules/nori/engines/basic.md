@@ -2,7 +2,7 @@
 
 ![The Basic engine](../images/engine_basic.jpg)
 
-Basic is a classic two-oscillator subtractive synthesizer. It has a single resonant filter that changes smoothly from low-pass to high-pass, one envelope, two effect slots, a fixed hall reverb, and three LFOs with a modulation matrix. It is suitable for basses, keys, organ-like tones, pads and leads. All stages of synthesis are accessible from one screen, making Basic useful for learning subtractive synthesis.
+Basic is a classic two-oscillator subtractive synthesizer. It has a single resonant filter that changes smoothly from low-pass to high-pass, two envelopes, two effect slots, a fixed hall reverb, and three LFOs with a modulation matrix. It is suitable for basses, keys, organ-like tones, pads and leads. All stages of synthesis are accessible from one screen, making Basic useful for learning subtractive synthesis.
 
 ## How it makes sound
 
@@ -10,7 +10,8 @@ In subtractive synthesis, oscillators generate waveforms containing harmonics, a
 
 - **Two oscillators.** OSC 1 generates a sawtooth, square or triangle wave at the played pitch. OSC 2 has its own waveform selection, which also includes a sine wave, and can be tuned to an interval above or below OSC 1. OSC 2 can also be hard-synced to OSC 1 or used to modulate the frequency of OSC 1 (FM) to produce metallic and bell-like tones.
 - **A filter.** Basic uses a resonant 12 dB state-variable filter. The MORPH control gradually changes the filter type from low-pass (removes high frequencies) through band-pass (retains a band of frequencies around the cutoff) to high-pass (removes low frequencies).
-- **One envelope.** A single ADSR envelope controls both the amplitude of the note and the increase in filter cutoff frequency.
+- **An envelope.** An ADSR envelope controls both the amplitude of the note and the increase in filter cutoff frequency.
+- **A second envelope**, ENV 2. It can control up to two other settings of the note, such as its pitch, pulse width or filter cutoff. Each note has its own ENV 2.
 
 After the notes are summed, the signal passes through the following stages:
 
@@ -20,14 +21,15 @@ After the notes are summed, the signal passes through the following stages:
 
 Three LFOs (low-frequency oscillators) are shared by all notes. The modulation matrix routes each LFO to up to six selectable destinations, including pitch, filter cutoff, tremolo, panning and the effect controls.
 
-Basic supports up to 6 simultaneous notes. It does not respond to velocity, so all notes play at the same level regardless of their velocity.
+Basic supports up to 6 simultaneous notes. It responds to velocity when VEL is above zero.
 
 ## The screen
 
-The screen is divided into sections, each with a heading bar. The sections are arranged in four rows:
+The screen is divided into sections, each with a heading bar. The sections are arranged in five rows:
 
 - **OSC 1** and **OSC 2**
 - **FILTER**, **ENVELOPE** and **OUT**
+- **ENV 2** and **VOICE**
 - **FX A**, **CHAIN** and **FX B**
 - **LFOS** and **MATRIX**
 
@@ -36,20 +38,21 @@ Use the scroll bar at the right edge of the screen to access the lower rows.
 The screen has the following types of controls:
 
 - **Knobs.** Most controls are knobs. Some knobs select an option rather than set a value. Adjust these knobs in the same way as the other knobs. The label displays the selected option, such as **SAW** or **TUBE**. The **SYNC** knob functions as an on/off switch. Its label is pale when sync is off and dark when it is on.
-- **Faders.** The envelope's A, D, S and R controls and the output LEVEL control are vertical faders. Click and drag the handle to adjust its position without an abrupt change in value. Clicking elsewhere along the fader moves the handle directly to that position. You can continue dragging to adjust the value. Double-clicking does not reset a fader; it simply positions the handle twice. To reset a fader, right-click it and choose Initialize.
-- **Boxes in the LFO section.** Clicking an LFO's scope or MODE key selects the next option. Clicking a matrix column heading opens a list of destinations. Each matrix cell contains a bar that you can adjust by clicking or dragging. See [LFOS](#lfos) and [MATRIX](#matrix).
+- **Faders.** The A, D, S and R controls of both envelopes and the output LEVEL control are vertical faders. Click and drag the handle to adjust its position without an abrupt change in value. Clicking elsewhere along the fader moves the handle directly to that position. You can continue dragging to adjust the value. Double-clicking positions the handle twice rather than resetting the fader. To reset a fader, right-click it and choose Initialize.
+- **Boxes in the LFO and ENV 2 sections.** Clicking an LFO's scope or MODE key selects the next option. Clicking a matrix column heading opens a list of destinations. Each matrix cell contains a bar that you can adjust by clicking or dragging. See [LFOS](#lfos) and [MATRIX](#matrix).
 
 Several labels change according to the current settings. The X and Y knobs in each effect slot display the parameter names for the selected effect type, such as **DRIVE** and **TONE** for FUZZ. The CHAIN section displays a diagram of the current effect order.
 
 Hover over any control to display its exact value in the title line. Frequencies are displayed in hertz or kilohertz, times in milliseconds or seconds, tuning in semitones or cents, and the filter envelope amount in octaves.
 
-On the routing screen, the engine's controls are grouped under the tabs OSC 1, OSC 2, FILTER, ENVELOPE, OUT, FX A, FX B, CHAIN, LFOS and MATRIX. The two LFO functions, LFOS: LFO CLOCK and LFOS: LFO RESET, are under FUNCTIONS.
+On the routing screen, the engine's controls are grouped under the tabs OSC 1, OSC 2, FILTER, ENVELOPE, VOICE, OUT, FX A, FX B, CHAIN, LFOS and MATRIX. The two LFO functions, LFOS: LFO CLOCK and LFOS: LFO RESET, are under FUNCTIONS.
 
 ## OSC 1
 
 | Control | What it does |
 |---|---|
 | **Wave** (label shows **SAW**, **SQR** or **TRI**) | Selects the waveform of oscillator 1: sawtooth, square or triangle. The sawtooth has the brightest sound and contains all harmonics. The square wave has a hollow sound. The triangle wave has a soft sound with few upper harmonics. |
+| **PW** | Sets the pulse width of the square wave, from 5 % to 95 %. It applies to both oscillators. At the centre position, the width is 50 %, which is a standard square wave. Other widths produce a thinner, more nasal sound. The label is pale when neither oscillator uses a square wave. |
 
 OSC 1 always plays at the played pitch and at full level. Use OSC 2's LEVEL to adjust the relative levels of the two oscillators.
 
@@ -68,7 +71,7 @@ OSC 1 always plays at the played pitch and at full level. Use OSC 2's LEVEL to a
 
 | Control | What it does |
 |---|---|
-| **CUTOFF** | Sets the filter's cutoff frequency, from 20 Hz to 20 kHz. The cutoff frequency is the same for every note and does not track the played pitch. |
+| **CUTOFF** | Sets the filter's cutoff frequency, from 20 Hz to 20 kHz. The cutoff frequency is the same for every note unless TRACK or ENV 2 changes it. |
 | **RESO** | Sets the resonance, which emphasizes frequencies near the cutoff. High settings produce a pronounced resonant peak with a whistle-like sound. The filter does not self-oscillate. |
 | **MORPH** | Gradually changes the filter type. The leftmost setting selects low-pass, the centre setting selects band-pass, and the rightmost setting selects high-pass. Intermediate settings combine adjacent filter types. The title line displays the current setting, for example `LP`, `LP-BP 40 %`, `BP` or `BP-HP 75 %`. The band-pass output level is increased to maintain a similar level when changing from low-pass to band-pass. |
 | **ENV** | Sets the amount by which the envelope increases the filter cutoff frequency, from zero up to 7 octaves above CUTOFF. At the envelope's maximum level, the cutoff increases by the full amount. During the sustain stage, it increases by the proportion set by S. At zero, the envelope has no effect on the cutoff frequency. |
@@ -98,6 +101,33 @@ In Legato play mode, playing a note while another key is held changes the pitch 
 |---|---|
 | **LEVEL** | Sets the output level using a fader. The level adjustment occurs after the effect slots and before the reverb. |
 | **VERB** | Sets the amount of fixed reverb. The reverb simulates a large, diffuse hall with a decay of about 4 seconds. The reverb begins at a low level about 80 ms after the note starts. As VERB increases, the dry signal level gradually decreases, reaching half its original level at the maximum setting. At high settings, the reverb is more prominent, but the dry note remains audible. At 100 %, the reverb is about twice as loud as the dry note. At zero, the reverb is disabled. When VERB is increased from zero, the reverb starts with an empty buffer, so previously generated reverb is not audible. |
+
+## ENV 2
+
+ENV 2 is a second ADSR envelope. Each note has its own ENV 2, which starts when the note begins and enters its release stage when the note is released. Its A, D, S and R faders have the same ranges as those of the first envelope.
+
+To the right of the faders are two modulation routes. Each route has a box that selects its destination and a bar that sets its depth. Click the box to open the list of destinations. The bar works in the same way as a [matrix cell](#cells). When both bars are set to zero, ENV 2 has no effect.
+
+| Destination | What ENV 2 changes |
+|---|---|
+| **OSC 1+2 PITCH** | The pitch of both oscillators, by up to 3 octaves. Small depths are easier to set near the centre of the bar. |
+| **OSC 2 PITCH** | The pitch of OSC 2, by up to 24 semitones. With SYNC enabled, this produces a sync sweep for each note. |
+| **OSC 2 LEVEL** | The level of OSC 2. |
+| **OSC 2 FM** | The FM amount. |
+| **OSC 1+2 PW** | The pulse width, by up to 45 %. |
+| **FILTER CUTOFF** | The cutoff frequency, by up to 7 octaves up or down. |
+| **FILTER RESO** | The resonance. |
+| **FILTER MORPH** | The filter type. |
+| **LFOS VIB** | The amount of OSC 1+2 PITCH modulation applied to the note by the matrix. With a positive depth, vibrato increases as the envelope rises, so a slow attack delays the vibrato. With a negative depth, vibrato increases as the envelope falls. |
+
+## VOICE
+
+| Control | What it does |
+|---|---|
+| **GLIDE** | Sets the time taken to transition to the pitch of a new note, from 5 ms to 2 seconds. At zero, GLIDE is off. In Mono and Poly play modes, the pitch of each note changes gradually from that of the previous note. In Legato play mode, this transition occurs only when you play a note while holding another key. |
+| **VEL** | Sets how much velocity affects the sound. Softer notes become quieter and darker. At zero, velocity has no effect. Notes at full velocity sound the same at any VEL setting. If nothing is connected to the VEL input, all notes play at full velocity. |
+| **WIDE** | Plays two copies of each note. One copy is tuned slightly lower and placed mostly on the left. The other is tuned slightly higher and placed mostly on the right. Turning up WIDE increases the difference in tuning, up to 20 cents in each direction. At zero, WIDE is off. |
+| **TRACK** | Sets how much the filter cutoff varies with the pitch of the note. At 100 %, the cutoff rises by one octave for each octave you play higher. C4 sounds the same at any setting. |
 
 ## FX A
 
@@ -190,6 +220,7 @@ The default destinations, from left to right, are OSC 1+2 PITCH, OSC 2 PITCH, OS
 | **OSC 2 FINE** | OSC 2's FINE tuning, up to 50 cents in each direction at 100 %. |
 | **OSC 2 LEVEL** | OSC 2's LEVEL. |
 | **OSC 2 FM** | The FM amount. |
+| **OSC 1+2 PW** | PW, the pulse width of both oscillators. This produces pulse width modulation. |
 | **FILTER CUTOFF** | CUTOFF, up to about 5 octaves in each direction at 100 %. |
 | **FILTER RESO** | RESO. |
 | **FILTER MORPH** | MORPH, which varies the filter response between its modes. |
@@ -235,6 +266,9 @@ By default, all cells are set to zero, so the LFOs have no effect on the sound.
 - **Sweep the filter type** by assigning a column to FILTER MORPH. With a moderate RESO setting, this varies the filter response while the sound plays.
 - **Try both CHAIN orders.** With FUZZ in one slot and DELAY in the other, A > B and B > A produce different results. A + B allows you to combine delay or reverb with distortion without applying distortion to the echoes.
 - **Tune COMB and RING by ear.** Their frequencies do not follow the played note, so they work best at low MIX settings for a subtle effect, or with their frequencies set to match the key you are playing in.
+- **For pulse width modulation**, set an oscillator to SQR, assign a matrix column to OSC 1+2 PW and set a moderate amount for a slow LFO.
+- **For a plucked attack on a sustained note**, set ENV 2's S to zero and its D to a short time, then route ENV 2 to FILTER CUTOFF with a positive depth. Keep the first envelope's S high.
+- **For a smooth lead**, use Mono or Legato play mode and increase GLIDE. Turn up WIDE for a wider stereo sound.
 - **Use tempo-synced modulation** by routing a clock to LFOS: LFO CLOCK on the routing screen. Set an LFO's MODE to CLK and use RATE to select the number of clock pulses per cycle. Route a trigger to LFOS: LFO RESET to restart the LFOs on the beat.
 - **Suggested P1/P2 targets** include CUTOFF for filter sweeps, MORPH, OSC 2's PITCH with SYNC on, FM, an effect slot's X control, and the matrix cells themselves. Routing a control voltage to a matrix cell allows you to gradually increase or decrease its modulation amount.
 

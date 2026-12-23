@@ -36,7 +36,7 @@ The screen contains the following elements, from top to bottom:
   - **LEFT HAND** and **NECK**, side by side
   - **STRING**, **PICKUPS** and **OUT**, side by side
 
-All controls are visible on the screen without scrolling. The neck picture is for display only and does not respond to clicks or drags.
+Use the scroll bar at the right edge of the screen to access the bottom row. The neck picture is for display only and does not respond to clicks or drags.
 
 All of Fretboard's controls are knobs. Four knobs select from a list of options and display the selected option instead of the control name. These are the style knob in RIGHT HAND (for example **SLAP**), the octave knob in PITCH (for example **OCT -2**), the strings knob in NECK (**4 STR** or **5 STR**) and the frets knob in NECK (for example **20 FR**). Adjust these knobs in the same way as any other knob.
 

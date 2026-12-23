@@ -24,147 +24,159 @@ Strings can play up to 8 notes simultaneously, with up to 8 players per note.
 
 ## The screen
 
-The screen is divided into sections, each with a heading bar. From top to bottom, the sections are:
+The screen has five views. Use the scroll bar at the right edge of the screen to move between them.
 
-- **INSTRUMENT**
-- **BOW**
-- **STROKE** and **TREMOLO**, side by side
-- **LEFT HAND**
-- **SECTION**
-- **BODY** and **ROOM**, side by side
+1. **The instrument**: the instrument and stroke keys, and BOW
+2. **The stroke**: STROKE and TREMOLO
+3. **The left hand**: VIBRATO, SLIDE and OCTAVE
+4. **The section**: SECTION and TOGETHER
+5. **The body and the room**: BODY, ROOM and the output level
 
-Use the scroll bar at the right edge of the screen to access the lower sections.
+Each view has an illustration that reflects the current settings and is animated as you play. The illustrations represent the most recently played note.
 
-The INSTRUMENT section contains two **rows of keys**. Click a key to select it. The selected key has a thick outline. All other controls on the screen are knobs. The **OCTAVE** knob has five fixed positions. Its label always reads OCTAVE, and the title line displays the selected octave.
+The instrument, stroke and octave are selected using **keys**. Click a key to select it. The selected key is dark. All other controls are knobs. You can also drag the bow in the first view to adjust POSITION.
 
 Hover over a control to see its exact value in the title line. The readout uses the following units:
 
 - Milliseconds or seconds for ATTACK, LENGTH, RELEASE, DELAY, GLIDE, TIMING and the room's DECAY.
 - Hertz for the tremolo SPEED and the vibrato RATE.
-- Cents (hundredths of a semitone) for VIBRATO and TUNING, and semitones for BEND and the body's SIZE.
+- Cents (hundredths of a semitone) for the vibrato DEPTH and TUNING, and semitones for BEND and the body's SIZE.
 - Decibels for TONE.
-- Percentages for the other knobs. The PRESSURE readout also displays ROUGH above 80 %. The POSITION readout also displays the playing position (SUL TASTO, ORDINARIO or SUL PONT.).
+- Percentages for the remaining knobs. The PRESSURE readout also displays ROUGH above 80 %. The POSITION readout also displays the playing position (SUL TASTO, ORDINARIO or SUL PONT.).
 
-Some controls behave differently depending on the selected stroke:
+The behavior of some controls depends on the selected stroke:
 
 - **ROSIN** and **TREMOLO** affect only bowed notes.
-- **ATTACK**, **PRESSURE**, **POSITION** and **LENGTH** behave differently for plucked and struck notes. These differences are explained in the description of each control.
+- **ATTACK**, **PRESSURE**, **POSITION** and **LENGTH** behave differently for plucked and struck notes. See the description of each control for details.
 
-On the routing screen, the engine's controls are grouped under the tabs INSTRUMENT, BOW, STROKE, LEFT HAND, SECTION, BODY and ROOM. The two tremolo knobs appear under STROKE as Tremolo and Tremolo speed. The room's knobs and LEVEL appear under ROOM. Strings has no trigger functions.
+On the routing screen, the engine's controls are grouped under the INSTRUMENT, BOW, STROKE, LEFT HAND, SECTION, BODY and ROOM tabs. The two tremolo knobs are listed under STROKE as Tremolo and Tremolo speed. The room's knobs and LEVEL are listed under ROOM. Strings has no trigger functions.
 
 ## INSTRUMENT
 
-This section selects the instrument and playing technique. It also displays a picture of the string and two lines of text describing the current playing technique.
+The keys at the top of the first view select the instrument and playing technique.
 
 | Control | What it does |
 |---|---|
-| **Instrument keys** (**VIOLIN**, **VIOLA**, **CELLO**, **BASS**, **FULL**) | Select the instrument body, its four open strings and the tonal characteristics of the bow hiss. The selected instrument does not restrict the range of notes. Any note can be played using any body. **FULL** selects the body according to the pitch of each note, as described below. |
-| **Stroke keys** (**BOWED**, **PLUCKED**, **STRUCK**) | Select how the string is played. **BOWED** selects normal bowing (arco). **PLUCKED** selects pizzicato, in which the player plucks the string with a finger. **STRUCK** selects col legno, in which the player strikes the string with the wooden stick of the bow, producing a short, percussive note with the sound of the wooden stick striking the string. |
+| **Instrument keys** (**VIOLIN**, **VIOLA**, **CELLO**, **BASS**, **FULL**) | Select the instrument body, its four open strings and the tonal characteristics of the bow hiss. The selected instrument does not restrict the range of notes. Any note can be played using any instrument body. **FULL** selects the instrument body according to the pitch of each note, as described below. |
+| **Stroke keys** (**BOWED**, **PLUCKED**, **STRUCK**) | Select the playing technique. **BOWED** selects normal bowing (arco). **PLUCKED** selects pizzicato, in which the player plucks the string with a finger. **STRUCK** selects col legno, in which the player strikes the string with the wooden stick of the bow. This produces a short, percussive note that includes the sound of the stick striking the string. |
 
 When you hover over a key, the title line displays the full name of the selected option, for example `STROKE STRUCK (COL LEGNO)` or `INSTRUMENT FULL (BY KEY)`.
 
 ### FULL
 
-With **FULL** selected, each note uses the body of the instrument that would normally play a note of that pitch. From the lowest to the highest pitches, the bodies are double bass, cello, viola and violin. The transitions occur around E♭2, F♯3 and F4. Each transition takes place over half an octave to produce a gradual change in tone rather than an abrupt change at a single key. The body is selected according to the sounding pitch, so OCTAVE, BEND and glides also affect which body a note uses.
+With **FULL** selected, each note uses the body of the instrument that would normally play that pitch. From the lowest to the highest pitches, the instrument bodies are double bass, cello, viola and violin. The transitions occur around E♭2, F♯3 and F4. Each transition takes place over half an octave so that the tone changes gradually rather than abruptly at a single key. The instrument body is selected according to the sounding pitch, so OCTAVE, BEND and glides also affect which body a note uses.
 
-FULL also positions notes in the stereo field according to an orchestral seating arrangement, with higher notes towards the left and lower notes towards the right. The section players for each note are grouped more closely around that note's stereo position. WIDTH controls the overall stereo spread.
+FULL also positions notes in the stereo field according to an orchestral seating arrangement. Higher notes are positioned towards the left and lower notes towards the right. The section players for each note are positioned more closely around that note's stereo position. WIDTH controls the overall stereo spread.
 
-### The text lines
+### The picture
 
-The two lines of text below the keys describe the current playing technique:
+The picture shows the selected instrument and its bow. With **FULL** selected, it shows the instrument playing the newest note.
 
-- **The first line** displays **PIZZICATO** for PLUCKED and **COL LEGNO** for STRUCK. For BOWED, it displays **ARCO, SUL TASTO** (POSITION below 30 %, the bow over the fingerboard), **ARCO, ORDINARIO** (the normal bowing position) or **ARCO, SUL PONTICELLO** (POSITION above 70 %, the bow close to the bridge).
-- **The second line** displays **SOLO** for a single player or **SECTION OF** followed by the number of players, for example `SECTION OF 4`.
+- **Bowed.** The bow moves while a note sounds. It moves faster at higher BOW settings and levels. The bow changes direction at each new stroke and shakes with TREMOLO. POSITION determines the location of the bow on the strings. **Drag the bow along the strings to set POSITION.** Each drag counts as one undo step. PRESSURE bends the bow stick towards the hair, and the effect of ROSIN is displayed as dust.
+- **Plucked.** A finger plucks the string for each note.
+- **Struck.** The bow is turned over so that its wooden stick strikes the string.
 
-Both lines update in response to P1/P2 modulation of POSITION and PLAYERS.
+The dot on the string indicates where the finger stops the string. Both the dot and the instrument move with the vibrato.
 
-### The string picture
+The **magnifying glass** at the lower right displays the motion of the string in slow motion. A bowed string forms two straight lines that meet at a corner. This corner travels around the string. A plucked string vibrates in a triangular shape.
 
-The picture on the right shows a single string viewed from above, with the nut on the left and the bridge on the right.
-
-- **Bowed.** The bow is shown as a vertical stick across the string. Its horizontal position is determined by POSITION. The displayed distance from the bridge is exaggerated to make changes in position easier to see. The stick becomes thicker as PRESSURE increases. During a bowed note, the stick moves up and down. The string is shown as two straight lines that meet at a point, which moves around a pale outline. The animation shows the actual motion of a bowed string at a reduced speed.
-- **Plucked.** A finger is shown above the string at the plucking point. While a note sounds, the string vibrates in a triangular shape with its apex at the plucking point.
-- **Struck.** The wooden stick is shown at an angle above the string.
-
-The amplitude of the displayed movement depends on the level of the most recently played note. When no note is playing, the string is shown as a straight line. The picture also updates in response to P1/P2 modulation of POSITION and PRESSURE.
+Two lines of text below the instrument describe the current playing technique. The first line displays **ARCO**, **SUL TASTO** (POSITION below 30 %), **SUL PONTICELLO** (POSITION above 70 %), **PIZZICATO** or **COL LEGNO**. The second line identifies the players, for example `SOLO VIOLIN` or `5 VIOLINS`. With FULL selected, the second line ends with `BY KEY`.
 
 ## BOW
 
+These controls are in the first view.
+
 | Control | What it does |
 |---|---|
-| **BOW** | Sets the dynamic, from soft to loud. This setting represents the speed of the bow. Increasing it makes the tone brighter. At zero, the bow does not move and bowed notes are silent. For plucked and struck notes, BOW sets how hard the string is plucked or struck. A harder pluck produces a louder, brighter note that begins at a slightly higher pitch before settling to the intended pitch. BOW is the main control for expression. See [Tips](#tips). |
-| **PRESSURE** | Sets how hard the bow hair presses against the string. Low settings produce a light, airy tone with more audible hiss (**flautando**). Higher settings produce a fuller, brighter tone. Above 80 %, excessive bow pressure makes the tone rough and uneven. The title line displays the word ROUGH in this range. For plucked and struck notes, PRESSURE sets the hardness of the finger or stick. Higher settings produce a brighter tone. |
-| **POSITION** | Sets the point where the bow contacts the string. Low settings place the bow over the fingerboard (**sul tasto**), producing a soft tone with fewer upper harmonics. The middle setting corresponds to the normal bowing position (**ordinario**). High settings place the bow close to the bridge (**sul ponticello**), producing a thin, glassy tone with a weaker fundamental. Strings increases the level near the bridge to compensate. For plucked and struck notes, POSITION sets the plucking point. Higher settings move this point closer to the bridge and produce a brighter tone. |
-| **ROSIN** | Sets the amount of hiss from the bow hair and the degree of variation in the string's motion between cycles. The hiss varies with the bow's motion and the vibration of the string, making it part of the instrument's tone. At zero, there is no added rosin effect. ROSIN has no effect on plucked and struck notes. |
-| **VEL** | Sets how much the velocity of each note affects the dynamic, attack and accent. At higher settings, lower-velocity notes are quieter, have fewer upper harmonics, take slightly longer to reach full level, and have a less pronounced accent and less sharp attack. At zero, every note plays at the dynamic set by BOW, regardless of velocity. |
+| **BOW** | Sets the dynamic, from soft to loud, by controlling the bow speed. Higher settings produce a brighter tone. At zero, the bow does not move and bowed notes are silent. For plucked and struck notes, BOW sets how hard the string is plucked or struck. A harder pluck produces a louder, brighter note that starts at a slightly higher pitch before settling to the intended pitch. BOW is the main control for expression. See [Tips](#tips). |
+| **PRESSURE** | Sets how hard the bow hair presses against the string. Low settings produce a light tone with more audible hiss (**flautando**). Higher settings produce a fuller, brighter tone. Above 80 %, excessive bow pressure produces a rough, uneven tone. The title line displays ROUGH in this range. For plucked and struck notes, PRESSURE sets the hardness of the finger or stick. Higher settings produce a brighter tone. |
+| **POSITION** | Sets the point where the bow contacts the string. You can also adjust this control by dragging the bow in the picture. Low settings place the bow over the fingerboard (**sul tasto**), producing a soft tone with fewer upper harmonics. The middle setting corresponds to the normal bowing position (**ordinario**). High settings place the bow close to the bridge (**sul ponticello**), producing a thin tone with prominent upper harmonics and a weaker fundamental. Strings increases the level near the bridge to compensate. For plucked and struck notes, POSITION sets the plucking point. Higher settings move this point closer to the bridge and produce a brighter tone. |
+| **ROSIN** | Sets the amount of hiss from the bow hair and how much the string's motion varies between cycles. The hiss varies with the motion of the bow and the vibration of the string, contributing to the instrument's tone. At zero, there is no added rosin effect. ROSIN has no effect on plucked and struck notes. |
+| **VEL** | Sets how much the velocity of each note affects its dynamic, attack and accent. At higher settings, notes with lower velocities are quieter, contain fewer upper harmonics, take slightly longer to reach full level, and have a less pronounced accent and a less sharp attack. At zero, every note plays at the dynamic set by BOW, regardless of velocity. |
 
 ## STROKE
 
+![The stroke view of the Strings engine](../images/strings_stroke.jpg)
+
+The display represents the stroke as a brush mark whose thickness indicates the level of the note. ATTACK determines how gradually the mark increases in thickness, ACCENT increases its thickness at the start, and BITE adds scratch marks at the tip. A dashed line labelled **BOW OFF** marks the end of LENGTH. At the maximum LENGTH setting, the line is labelled **KEY UP**. The pale section after the line represents RELEASE. The name of the stroke corresponding to the current settings, such as STACCATO or MARCATO, is displayed on the right. A ring indicates the current position along the mark while the note sounds. The time scale is logarithmic, and the display represents a note in the middle of the range.
+
 | Control | What it does |
 |---|---|
-| **ATTACK** | Sets the time the bow takes to reach full speed, from 3 milliseconds to 1.5 seconds. Short settings produce a quick attack. Long settings produce a gradual increase in level. As on real instruments, low notes take longer to reach their full level than high notes. The actual attack time is longer than the displayed value for notes below middle C and shorter for notes above it. For plucked and struck notes, ATTACK controls the softness of the finger contact. Low settings simulate a hard fingernail and produce a brighter tone, while high settings simulate the soft flesh of the finger and produce a darker tone. The title line still displays a time in this case. |
+| **ATTACK** | Sets the time the bow takes to reach full speed, from 3 milliseconds to 1.5 seconds. Short settings produce a quick attack, while long settings produce a gradual increase in level. As on real instruments, low notes take longer to reach their full level than high notes. The actual attack time is longer than the displayed value for notes below middle C and shorter for notes above it. For plucked and struck notes, ATTACK controls the softness of the finger contact. Low settings simulate contact with a hard fingernail and produce a brighter tone. High settings simulate contact with the soft flesh of the finger and produce a darker tone. The title line still displays a time in this case. |
 | **ACCENT** | Temporarily increases the level at the start of each stroke. At the maximum setting, the initial level is up to about twice the normal level. Bowed notes also become brighter. Strongly accented notes start a few cents flat, simulating the effect of increased bow pressure on a string. The accent fades over about 75 milliseconds. Use this control for accented and hammered bow strokes (**marcato**, **martelé**). |
-| **BITE** | Adds a brief burst of noise at the start of each note, simulating the friction of the rosin against the string. At zero, notes start without this additional noise. Above 50 %, bowed notes have an audible scratching sound at the start. Struck notes always include the sound of the stick hitting the string, and BITE increases its level. |
-| **LENGTH** | Sets how long the bow stays on the string, from 30 milliseconds to 3 seconds. Short settings produce short, detached notes (**staccato**, **spiccato**). At the maximum setting, the title line shows WHOLE GATE and the bow stays on the string for as long as the note is held. If you release the note before the LENGTH time has elapsed, the bow leaves the string when you release it. For plucked and struck notes, LENGTH sets how long the string vibrates. At WHOLE GATE, a plucked string vibrates for about 4 seconds at middle C. Low notes have a longer decay than high notes. Struck notes have a decay time of about a fifth of that of plucked notes. |
+| **BITE** | Adds a brief burst of noise at the start of each note, simulating the friction of the rosin against the string. At zero, notes start without this additional noise. Above 50 %, bowed notes have an audible scratching sound at the start. Struck notes always include the sound of the stick hitting the string. BITE increases the level of this sound. |
+| **LENGTH** | Sets how long the bow stays on the string, from 30 milliseconds to 3 seconds. Short settings produce short, detached notes (**staccato**, **spiccato**). At the maximum setting, the title line displays WHOLE GATE and the bow stays on the string for as long as the note is held. If you release the note before the LENGTH time has elapsed, the bow leaves the string when you release it. For plucked and struck notes, LENGTH sets how long the string vibrates. At WHOLE GATE, a plucked string vibrates for about 4 seconds at middle C. Low notes have a longer decay than high notes. The decay time of struck notes is about one fifth of the decay time of plucked notes. |
 | **RELEASE** | Sets how long the string and body continue to resonate after the bow leaves the string, from 30 milliseconds to 4 seconds. Low notes have a longer decay than high notes. The tone becomes darker as the string vibration decays. For plucked and struck notes, releasing the note reduces the remaining decay time to the RELEASE setting if the string would otherwise vibrate for longer. |
 
 ## TREMOLO
 
-Tremolo simulates rapid back-and-forth bowing on a single note. The level decreases briefly at each change of bow direction. Tremolo affects only bowed notes.
+These controls are in the second view, below an image showing half a second of tremolo.
+
+Tremolo simulates rapid back-and-forth bowing on a single note. The level decreases briefly each time the bow changes direction. Tremolo affects only bowed notes.
 
 | Control | What it does |
 |---|---|
-| **DEPTH** | Sets how much the level decreases at each change of bow direction. At zero, tremolo is off. At high settings, individual strokes are clearly audible, and bow noise increases at each change of direction. |
+| **DEPTH** | Sets how much the level decreases at each change of bow direction. At zero, tremolo is off. At high settings, individual bow strokes are clearly audible, and bow noise increases at each change of direction. |
 | **SPEED** | Sets the number of bow strokes per second, from 5 to 20 Hz. |
 
 When playing as a section, each player has a slightly different tremolo rate and starting phase, as in a real string section.
 
-## LEFT HAND
+## The left hand
+
+![The left hand view of the Strings engine](../images/strings_left_hand.jpg)
+
+The third view shows the neck of the instrument and a finger positioned on the string at the pitch of the note. The finger moves back and forth with vibrato and slides along the string with GLIDE and BEND. The line above the neck shows the pitch over time. DEPTH, RATE and DELAY are grouped under **VIBRATO**, and GLIDE and BEND are grouped under **SLIDE**.
 
 | Control | What it does |
 |---|---|
-| **VIBRATO** | Sets the depth of vibrato, up to 50 cents above and below the note. At zero, there is no vibrato. Vibrato also makes the tone slightly fuller as it begins and varies how the harmonics interact with the body's resonances. In a section, the vibrato depth varies slightly between players. |
+| **DEPTH** | Sets the vibrato depth, up to 50 cents above and below the note. At zero, there is no vibrato. Vibrato also makes the tone slightly fuller as it begins and changes how the harmonics interact with the body's resonances. In a section, the vibrato depth varies slightly between players. |
 | **RATE** | Sets the vibrato rate, from 3.5 to 8.5 Hz. The rate varies slightly between players and changes slightly over time. |
-| **DELAY** | Sets the time between the start of a note and the onset of vibrato, up to 1.2 seconds. The vibrato depth then increases gradually. Longer delays also increase the fade-in time. |
-| **GLIDE** | Produces a gradual pitch transition between notes, simulating the movement of the finger along the string. The range is 2 milliseconds to 1 second. At zero, the title line shows OFF and notes change pitch immediately. GLIDE also applies in Poly mode, where each new note transitions from the pitch of the most recently played note. |
-| **BEND** | Adjusts the pitch of all notes by up to two semitones up or down. The centre position is zero. |
-| **OCTAVE** | Transposes the strings by −2, −1, 0, +1 or +2 octaves. The knob has five fixed positions, and the title line shows the selected value. When a single instrument is selected, transposition does not change the instrument body. When FULL is selected, transposition can change which instrument body is used for a note, because the body is selected according to the sounding pitch. |
+| **DELAY** | Sets the time between the start of a note and the start of vibrato, up to 1.2 seconds. The vibrato depth then increases gradually. Longer delays also increase the fade-in time. |
+| **GLIDE** | Changes the pitch gradually between notes, simulating the movement of a finger along the string. The range is 2 milliseconds to 1 second. At zero, the title line displays OFF and notes change pitch immediately. GLIDE also works in Poly mode, where the pitch of each new note changes gradually from the pitch of the most recently played note. |
+| **BEND** | Adjusts the pitch of all notes by up to two semitones in either direction. The centre position is zero. |
+| **OCTAVE** | Transposes the strings by −2, −1, 0, +1 or +2 octaves. Click one of the five keys to select the octave. When a single instrument is selected, transposition does not change the instrument body. When FULL is selected, transposition can change the instrument body used for a note because the body is selected according to the sounding pitch. |
 
 ## SECTION
 
-The SECTION controls determine how many players play each note and how closely their performances match. On the right of the section, eight seat indicators arranged in an arc show the status of each player:
+![The section view of the Strings engine](../images/strings_section.jpg)
 
-- A **filled** seat indicates an active player.
-- A **pale filled seat with an outline** indicates a player whose level is fading in because PLAYERS is between two whole numbers.
-- An **empty outline** indicates an unused seat.
+These controls set the number of players per note and the amount of variation between their performances. PLAYERS and WIDTH are below **SECTION**. TUNING, TIMING and HUMAN are below **TOGETHER**.
 
-A single player occupies the centre position. Additional players are positioned in pairs on either side to keep the section centred.
+The display shows eight chairs, with a player on each occupied chair. When PLAYERS is between two whole numbers, the next player appears pale to indicate that its level is increasing gradually. WIDTH controls the spacing between the chairs. The bow movements reflect the TIMING and HUMAN settings. The target on the right displays one dot per player. The distance of each dot from the centre indicates how much the player's pitch or timing deviates from the note.
+
+When there is only one player, it occupies the centre position. Additional players are positioned in pairs on either side to keep the section centred.
 
 | Control | What it does |
 |---|---|
-| **PLAYERS** | Sets the number of players on each note, from one to eight. The knob adjusts continuously. Between whole numbers, the level of the next player increases gradually. The title line shows SOLO for one player or the number of players with one decimal place, for example `3.5`. Increasing the number of players produces a fuller sound and a wider stereo image without increasing the overall level. |
-| **TUNING** | Sets the differences in pitch between players. The first player is always exactly in tune. The other players are tuned above or below the note, with a maximum deviation of up to 20 cents in either direction. Each player has a consistent tendency to play sharp or flat, with a small additional variation on each note. Low settings produce a section with closely matched tuning. High settings produce greater pitch differences and a more pronounced chorus effect. TUNING has no effect with a single player. |
-| **TIMING** | Sets the differences in note start times between players. At zero, all players start simultaneously. Higher settings increase the differences in timing, with the last player starting up to 70 milliseconds late. The first player always starts on time. The players also stop at slightly different times when the note ends. |
-| **WIDTH** | Sets the stereo separation between players and the differences between the left and right versions of the instrument body. At zero, the output is mono. Higher settings produce a wider stereo image, even with a single player, because of the differences between the left and right bodies. |
-| **HUMAN** | Sets the amount of variation used to simulate human playing. Higher settings introduce gradual variations in pitch and level, cause notes to start a few cents out of tune before settling to the correct pitch, and vary the attack, brightness and accent between strokes. At zero, these variations are disabled. |
+| **PLAYERS** | Sets the number of players per note, from one to eight. The knob adjusts the number continuously. Between whole numbers, the level of the next player increases gradually. The title line displays SOLO for one player or the number of players to one decimal place, for example `3.5`. Increasing the number of players produces a fuller sound and increases the stereo width without increasing the overall level. |
+| **TUNING** | Sets the pitch differences between players. The first player is always exactly in tune. The other players are tuned up to 20 cents above or below the note. Each player has a consistent tendency to play sharp or flat, with a small additional variation on each note. At low settings, the players have similar tuning. Higher settings increase the pitch differences and produce a more pronounced chorus effect. TUNING has no effect with a single player. |
+| **TIMING** | Sets the differences in note start times between players. At zero, all players start at the same time. Higher settings increase the timing differences, with the last player starting up to 70 milliseconds late. The first player always starts on time. The players also stop at slightly different times when the note ends. |
+| **WIDTH** | Sets the stereo separation between players and the differences between the left and right versions of the instrument body. At zero, the output is mono. Higher settings increase the stereo width. This also applies when using a single player because of the differences between the left and right bodies. |
+| **HUMAN** | Controls the amount of variation used to simulate human playing. Higher settings introduce gradual changes in pitch and level. Notes start a few cents out of tune before reaching the correct pitch, and the attack, brightness and accent vary between strokes. At zero, these variations are disabled. |
 
 ## BODY
 
+![The body and room view of the Strings engine](../images/strings_room.jpg)
+
+The fifth view shows the bridge and the frequency response of the body. The bridge illustration shows the effect of MUTE as a clip on the bridge and the effect of RING as rings around the strings. In the frequency response graph, SIZE shifts the resonant frequencies, TONE adjusts the tonal balance and MUTE reduces the high-frequency response. The vertical lines indicate the harmonics of the most recently played note.
+
 | Control | What it does |
 |---|---|
-| **SIZE** | Shifts the body's resonant frequencies down to simulate a larger body or up to simulate a smaller body, by up to 7 semitones, or a fifth. The centre position corresponds to the instrument's normal size. Lower settings produce lower resonances and a darker tone. Higher settings simulate a smaller body with a lighter tone. SIZE does not change the pitch of the notes. |
-| **TONE** | Adjusts the tonal balance by up to 9 dB around a centre frequency of about 900 Hz, producing a darker or brighter tone. The centre position is neutral. TONE keeps the overall loudness approximately constant. |
-| **MUTE** | Simulates a mute clipped onto the bridge (**con sordino**). Higher settings reduce the upper frequencies, producing a softer, more muted tone. At zero, there is no mute. |
-| **RING** | Sets the amount of sympathetic vibration in the instrument's open strings. When a played note shares harmonics with an open string, that string vibrates and continues to resonate after the note ends. This adds resonance after short notes and increases the resonance of notes that share harmonics with the open strings. The open strings are tuned to the instrument: G, D, A, E for the violin; C, G, D, A for the viola and cello; and E, A, D, G for the double bass. At zero, the open strings are silent. |
+| **SIZE** | Adjusts the body's resonant frequencies up or down by up to 7 semitones (a fifth) to simulate changes in body size. The centre position corresponds to the instrument's normal size. Lower settings simulate a larger body with lower resonant frequencies and a darker tone. Higher settings simulate a smaller body with higher resonant frequencies and a lighter tone. SIZE does not change the pitch of the notes. |
+| **TONE** | Adjusts the tonal balance by up to 9 dB around a centre frequency of approximately 900 Hz, producing a darker or brighter tone. The centre position is neutral. TONE keeps the overall loudness approximately constant. |
+| **MUTE** | Simulates a mute clipped onto the bridge (**con sordino**). Higher settings reduce the high-frequency response, producing a softer, more muted tone. At zero, the mute has no effect. |
+| **RING** | Controls the amount of sympathetic vibration in the instrument's open strings. When a played note shares harmonics with an open string, that string vibrates and continues to resonate after the note ends. This adds resonance after short notes and increases the resonance of notes that share harmonics with the open strings. The open string tunings are G, D, A, E for the violin; C, G, D, A for the viola and cello; and E, A, D, G for the double bass. At zero, the open strings are silent. |
 
 ## ROOM
 
+The picture shows a side view of the simulated room. SIZE adjusts the room size, DECAY controls the duration of the echoes, and ROOM controls their darkness.
+
 | Control | What it does |
 |---|---|
-| **ROOM** | Sets the amount of reverb. At zero, the sound is dry. As ROOM increases, the level of the direct sound gradually decreases, reaching half its original level at the maximum setting. |
+| **ROOM** | Sets the amount of reverb. At zero, the sound is dry. As ROOM increases, the direct sound level gradually decreases to half its original level at the maximum setting. |
 | **SIZE** | Sets the size of the simulated room, from a small chamber to a concert hall. |
-| **DECAY** | Sets the reverb decay time, from 0.8 to 8 seconds, independently of the room size. |
-| **LEVEL** | Sets the output level. |
+| **DECAY** | Sets the reverb decay time from 0.8 to 8 seconds, independently of the room size. |
+| **LEVEL** | Sets the output level. The adjacent meter displays the output level. |
 
 ## Tips
 
@@ -179,7 +191,7 @@ A single player occupies the centre position. Additional players are positioned 
 - **For tremolo,** raise the tremolo DEPTH and use a high SPEED setting. Route an envelope to DEPTH to vary the amount of tremolo during a held note.
 - **For a pizzicato bass,** select BASS or CELLO and PLUCKED. Use LENGTH to set the decay time of each note, and lower ATTACK for a brighter, more pronounced plucking sound.
 - **Try FULL for parts that cover a wide range.** Each note uses the body of the instrument appropriate to its pitch. The notes are positioned across the stereo field to simulate the arrangement of instruments in an orchestra.
-- **Suggested P1/P2 targets** include BOW for dynamics, BEND for pitch bends, POSITION and PRESSURE for tone changes, VIBRATO for expressive vibrato, the tremolo DEPTH, and PLAYERS to vary the number of players from a solo instrument to a section. You can also route a control voltage to the Stroke control to switch between bowed, plucked and struck playing.
+- **Suggested P1/P2 targets** include BOW for dynamics, BEND for pitch bends, POSITION and PRESSURE for tone changes, the vibrato DEPTH for expressive vibrato, the tremolo DEPTH, and PLAYERS to vary the number of players from a solo instrument to a section. You can also route a control voltage to the Stroke control to switch between bowed, plucked and struck playing.
 
 ***
 

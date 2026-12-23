@@ -6,7 +6,7 @@
 
 Nori is a preset synthesizer. You can select a sound with two knobs and play it immediately. The presets include marimbas, wobble basses, choirs, drones and sitars.
 
-Nori contains **31 synthesis engines**, including analog-style subtractive synthesis, FM, wavetable synthesis, physical models of strings, winds and struck objects, vocal synthesis, wave sequencing, and others. Nori includes **538 presets** organized into **12 banks**. Each preset selects a synthesis engine and specifies its parameter values. Each engine has its own set of controls on Nori's screen. You can use the presets without modification or adjust their parameters.
+Nori contains **33 synthesis engines**, including analog-style subtractive synthesis, FM, wavetable synthesis, physical models of strings, winds and struck objects, vocal synthesis, wave sequencing, and others. Nori includes **596 presets** organized into **12 banks**. Each preset selects a synthesis engine and specifies its parameter values. Each engine has its own set of controls on Nori's screen. You can use the presets without modification or adjust their parameters.
 
 Nori supports polyphonic playback through a polyphonic cable, its built-in keyboard, or both simultaneously. It has two assignable modulation inputs, **P1** and **P2**, which can control almost any parameter on the screen.
 
@@ -63,18 +63,18 @@ You can use the keyboard and the GATE input simultaneously. This allows you to a
 
 | Bank | Presets |
 |---|---|
-| Bass | 84 |
-| Keys | 48 |
+| Bass | 86 |
+| Keys | 52 |
 | [Organ](./engines/organ.md) | 21 |
-| Mallets and Bells | 47 |
-| Plucks | 46 |
-| Strings | 30 |
-| Pads | 64 |
-| Brass | 22 |
+| Mallets and Bells | 58 |
+| Plucks | 64 |
+| Strings | 32 |
+| Pads | 76 |
+| Brass | 24 |
 | Woodwinds | 17 |
-| Leads | 72 |
+| Leads | 75 |
 | Vocal Sounds | 30 |
-| FX | 57 |
+| FX | 61 |
 
 Within each bank, presets that use the same engine are generally grouped together. Adjacent presets often have similar sounds with different settings.
 
@@ -92,7 +92,7 @@ Each preset specifies a play mode. You can change this setting under **Play mode
 
 - **Poly**: Each note uses a separate voice. Most engines can play up to 6 notes simultaneously. Some engines with long decays, such as Modal and Wind, support more notes. A few engines support fewer notes. The engine chapters specify any different limits. If you exceed the limit, Nori fades out the oldest or quietest note so that the new note can play.
 - **Mono**: Only one note plays at a time. Each new note restarts the sound. If you release a key while holding another, Nori returns to the held note.
-- **Legato**: Only one note plays at a time. If you play a new note while holding another, the pitch changes gradually without restarting the sound. Presets for lead lines, bowed instruments and vocal sounds often use this mode.
+- **Legato**: Only one note plays at a time. If you play a new note while holding another, the pitch changes without restarting the sound. In engines that have a GLIDE control, GLIDE sets how gradually the pitch changes. Presets for lead lines, bowed instruments and vocal sounds often use this mode.
 
 Nori saves the selected play mode with the patch. When you select a new preset, Nori applies that preset's play mode.
 
@@ -115,7 +115,7 @@ The top line of the screen displays the following information:
 Each engine displays its own knobs, faders, buttons and graphics below the title line. The layout varies between engines, but the following instructions apply to their controls:
 
 - Adjust **knobs** by dragging up or down. Hold **Ctrl** (Cmd on a Mac) while dragging to make finer adjustments.
-- **Double-click** a knob to restore its default value.
+- **Double-click** a knob to restore its value from the factory preset.
 - **Right-click** a knob to open Rack's standard menu, where you can enter an exact value or reset the knob.
 - You can use **Undo** (Ctrl+Z) to undo any change.
 - The knobs are standard Rack parameters, so you can control them using **MIDI-Map** and similar modules.
@@ -124,7 +124,7 @@ Each engine displays its own knobs, faders, buttons and graphics below the title
 
 Many engines have more controls than the screen can display at once. You can **scroll** through the controls using the scroll bar at the right edge of the screen. The mouse wheel continues to scroll the Rack workspace as usual.
 
-Some engines include additional graphical displays and controls. The Modal engine displays the object being struck and the decay of each partial. The Relay engine includes a step sequencer that you can edit by dragging. The Talk and Choir engines display their phonemes. The engine chapters at the end of this manual describe these screens in detail.
+Some engines include additional graphical displays and controls. The Analog engine displays its signal path in a strip at the top of its screen. Click a part of the strip to scroll to the controls for that part. The Modal engine displays the object being struck and the decay of each partial. The Relay engine includes a step sequencer that you can edit by dragging. The Talk and Choir engines display their phonemes. The engine chapters at the end of this manual describe these screens in detail.
 
 ***
 
@@ -141,7 +141,7 @@ Click **ROUTING** in the title line to display the list of routes instead of the
 Each route occupies one row:
 
 - **The source key** (P1 or P2): Click the key to switch the route's source between P1 and P2.
-- **The target**: Click the target to choose which control the route modulates. The selection window organizes the engine's controls into groups using tabs along the top. Click a control to select it.
+- **The target**: Click the target to choose which control the route modulates. The selection window lists the engine's groups of controls on the left and the controls of the selected group on the right. Click a group to display its controls, then click a control to select it. If a group has more than seven controls, scroll the list with the mouse wheel or the scroll bar. A control that the same input already modulates is dimmed and cannot be selected. Click outside the window to close it without changing the route.
 - **The depth**: This sets the amount of modulation applied to the target, from −100 % to +100 %. Click or drag along the bar to set the depth, or drag the percentage value up or down for fine adjustment. Double-click to set the depth to 0 %. Negative depths reverse the direction of modulation.
 - **The cross**: Click the cross to delete the route.
 
@@ -161,7 +161,7 @@ Each route's row displays its voltage range. Nori limits the modulated value to 
 
 ### Triggers
 
-Some engines have **functions** in addition to parameter controls, such as **CLOCK** and **RESET** on the sequencing engines. These functions appear alongside the controls in the target selection window. A route assigned to a function activates it each time the input voltage rises above 1 V. The input voltage must fall below 0.1 V before the function can be triggered again. Depth does not affect triggers.
+Some engines have **functions** in addition to parameter controls, such as **CLOCK** and **RESET** on the sequencing engines. These functions appear in the **FUNCTIONS** group of the target selection window. A route assigned to a function activates it each time the input voltage rises above 1 V. The input voltage must fall below 0.1 V before the function can be triggered again. Depth does not affect triggers.
 
 ### Routes and presets
 
@@ -211,43 +211,45 @@ When you add a Nori module to a patch, its screen displays an animation for abou
 
 # The engines
 
-Each preset uses one of Nori's 31 engines. This section describes how each engine generates sound, what its screen displays, how its controls work and which presets use it.
+Each preset uses one of Nori's 33 engines. This section describes how each engine generates sound, what its screen displays, how its controls work and which presets use it.
 
 The following table lists each engine, the number of presets that use it and the banks containing those presets. Click an engine's name to open its chapter.
 
 | Engine | What it does | Presets | Banks |
 |---|---|---|---|
+| [Analog](./engines/analog.md) | Provides a complete virtual-analog synthesizer with oscillators, filters, envelopes, LFOs and a pedal board of effects. | 47 | Bass, Mallets and Bells, Plucks, Strings, Pads, Brass, Leads, FX |
 | [FM](./engines/fm.md) | Uses six-operator FM synthesis similar to that of classic 1980s FM keyboards. Sounds include electric pianos, bells, basses, mallets and woodwinds. | 39 | Bass, Keys, Organ, Mallets and Bells, Plucks, Strings, Pads, Brass, Woodwinds, Leads, Vocal Sounds |
-| [Analog](./engines/analog.md) | Provides a complete virtual-analog synthesizer with oscillators, filters, envelopes and LFOs. | 34 | Bass, Plucks, Pads, Brass, Leads, FX |
-| [Howl](./engines/howl.md) | Simulates a driven electric guitar, including a picked string, a pedal, six amps and a speaker cabinet. Feedback allows held notes to sustain or gradually change to a harmonic. | 34 | Bass, Plucks, Strings, Woodwinds, Leads, FX |
+| [Howl](./engines/howl.md) | Simulates a driven electric guitar, including a picked string, a pedal, six amps and a speaker cabinet. Feedback allows held notes to sustain or gradually change to a harmonic. | 33 | Bass, Plucks, Strings, Woodwinds, Leads, FX |
 | [Modal](./engines/modal.md) | Simulates the resonances of struck and bowed objects, including marimbas, vibraphones, bells, bowls, glasses, steel pans and drums. | 33 | Bass, Keys, Mallets and Bells, Plucks, Pads, Leads, FX |
 | [Chip](./engines/chip.md) | Reproduces the waveforms and playing techniques of early video-game sound chips. | 30 | Bass, Keys, Mallets and Bells, Plucks, Pads, Leads, FX |
 | [Gloam](./engines/gloam.md) | Produces dark, slowly changing drones suitable for cinematic background sounds. Each note simulates an ensemble of eight players. | 24 | Bass, Strings, Pads, Brass, Woodwinds, Vocal Sounds, FX |
+| [Phase](./engines/phase.md) | Uses phase distortion instead of a filter. A single SHAPE control changes the waveform from a sine wave to a saw, square or pulse wave. | 20 | Bass, Keys, Mallets and Bells, Strings, Pads, Brass, Leads, FX |
 | [Wub](./engines/wub.md) | Produces wobble bass sounds for dubstep and related styles. | 20 | Bass, Leads, FX |
-| [Phase](./engines/phase.md) | Uses phase distortion instead of a filter. A single SHAPE control changes the waveform from a sine wave to a saw, square or pulse wave. | 19 | Bass, Keys, Mallets and Bells, Strings, Pads, Brass, Leads, FX |
+| [Fold](./engines/fold.md) | Uses west-coast synthesis with a complex oscillator whose output passes through a wavefolder, a low-pass gate and a resonator. | 20 | Bass, Mallets and Bells, Plucks, Pads, Leads, FX |
 | [Relay](./engines/relay.md) | Uses wave sequencing with vector mixing. Each of the four oscillators plays a sequence of waveforms. | 19 | Bass, Keys, Mallets and Bells, Plucks, Strings, Pads, Brass, Woodwinds, Leads, Vocal Sounds, FX |
 | [Undertone](./engines/undertone.md) | Generates the undertone series by dividing the fundamental frequency and processes the resulting tones through fixed formant filters. | 19 | Bass, Organ, Pads, Leads, Vocal Sounds, FX |
 | [Tines](./engines/tines.md) | Simulates tine and reed electric pianos with a pickup, amp, phaser, chorus and tremolo. | 19 | Bass, Keys, Mallets and Bells, Pads |
+| [Chorus Poly](./engines/chorus-poly.md) | Provides a polyphonic analog voice similar to those of classic 1980s polyphonic synthesizers. Sounds include strings, pads, polyphonic brass and pulse basses. | 18 | Bass, Keys, Organ, Mallets and Bells, Strings, Pads, Brass, Woodwinds |
 | [Strings](./engines/strings.md) | Simulates violin, viola, cello and double bass as individual instruments or sections. It supports bowed, plucked and struck playing techniques. | 18 | Bass, Strings, Pads, Leads, FX |
 | [Swarm](./engines/swarm.md) | Uses up to eight oscillators per note to produce buzzing unison sounds or chords. | 18 | Bass, Strings, Pads, Leads, FX |
 | [Wind](./engines/wind.md) | Simulates air-driven instruments, including organ pipes, flutes, recorders, reeds, harmonium and accordion. | 18 | Keys, Organ, Pads, Woodwinds, Leads, FX |
 | [Waveguide](./engines/waveguide.md) | Uses a physical model of a plucked string to produce guitar, harp, banjo, koto, pizzicato and synth pluck sounds. | 17 | Bass, Mallets and Bells, Plucks, Strings |
 | [Wavetable](./engines/wavetable.md) | Uses wavetable synthesis with two oscillators and two filters. | 17 | Bass, Keys, Mallets and Bells, Plucks, Strings, Pads, Brass, Leads, Vocal Sounds, FX |
-| [Fold](./engines/fold.md) | Uses west-coast synthesis with a complex oscillator whose output passes through a wavefolder and a low-pass gate. | 17 | Bass, Mallets and Bells, Plucks, Pads, Leads, FX |
 | [Bark](./engines/bark.md) | Uses a physical model of an electric piano in which a hammer strikes a tine or reed and a pickup detects its vibration. | 17 | Bass, Keys, Mallets and Bells, Pads |
 | [Strum](./engines/strum.md) | Simulates strummed-chord instruments from the early 1980s, such as electronic chord harps, with built-in rhythms and an auto-bass. | 17 | Keys, Mallets and Bells, Plucks, Pads, FX |
-| [Ribbon](./engines/ribbon.md) | Models the ribbon-and-ring electronic instrument from 1928, including its glissando and expression key. | 17 | Strings, Pads, Leads, Vocal Sounds, FX |
+| [Ribbon](./engines/ribbon.md) | Models the ribbon-and-ring electronic instrument from 1928, including its glissando and expression key. | 16 | Strings, Pads, Leads, Vocal Sounds, FX |
 | [Horn](./engines/horn.md) | Uses a physical model of brass instruments, including trumpet, horn, trombone and tuba. | 16 | Bass, Pads, Brass, Leads, FX |
 | [Choir](./engines/choir.md) | Generates sung vowel sounds for choirs, ensembles, solo voices and formant pads. | 16 | Pads, Leads, Vocal Sounds, FX |
-| [Chorus Poly](./engines/chorus-poly.md) | Provides a polyphonic analog voice similar to those of classic 1980s polyphonic synthesizers. Sounds include strings, pads, polyphonic brass and pulse basses. | 15 | Bass, Keys, Organ, Mallets and Bells, Strings, Pads, Brass, Woodwinds |
 | [Talk](./engines/talk.md) | Produces a synthesized voice similar to those of early speech machines. The voice speaks or sings short phrases at the played pitch. | 15 | Pads, Leads, Vocal Sounds, FX |
-| [Basic](./engines/basic.md) | Uses classic subtractive synthesis with two oscillators. | 7 | Bass, Keys, Organ, Pads, Leads |
+| [Ladder](./engines/ladder.md) | Uses three oscillators and a ladder filter, similar to classic monophonic synthesizers. Sounds include basses, leads, brass and strings. | 14 | Bass, Keys, Plucks, Strings, Brass, Leads, FX |
+| [Sitar](./engines/sitar.md) | Simulates a string on a sitar's jawari bridge, including sympathetic strings and note bending by pulling the string (meend). | 14 | Plucks, Pads, Leads |
+| [Chimes](./engines/chimes.md) | Simulates wind chimes made of tubes, bells, shells or bamboo canes. While you hold a key, simulated wind makes the pieces strike each other. | 10 | Mallets and Bells, FX |
+| [Basic](./engines/basic.md) | Uses classic subtractive synthesis with two oscillators. | 8 | Bass, Keys, Organ, Pads, Leads |
+| Tanbo | Simulates a guzheng, a Chinese plucked zither with movable bridges, and can add its own plucks and rolls to the notes you play. | 8 | Plucks |
 | Organ | Simulates a drawbar tonewheel organ with a rotary speaker. | 6 | Organ |
-| [Sitar](./engines/sitar.md) | Simulates a string on a sitar's jawari bridge, including sympathetic strings and note bending by pulling the string (meend). | 5 | Plucks |
 | [Fretboard](./engines/fretboard.md) | Simulates a bass string striking the frets during slap and pop techniques or forceful playing with a pick or fingers. | 4 | Bass, Plucks |
 | [Acid](./engines/acid.md) | Produces 303-style acid bass sounds with distortion. | 3 | Bass |
 | [Acid Machine](./engines/acid-machine.md) | Uses a sequenced 303 to play an acid bass line in the key of the held note. | 3 | Bass |
-| [Ladder](./engines/ladder.md) | Uses three oscillators and a 24 dB ladder filter, similar to classic monophonic synthesizers. | 2 | Bass |
 
 ***
 
@@ -289,7 +291,6 @@ The following list shows the presets in each bank, in the order in which they ap
 - Wobble Bass
 - 808 Boom
 - Classic 808
-- Pure Sub
 - 808 Dirty
 - Toad Bass
 - Membrane Bass
@@ -301,14 +302,13 @@ The following list shows the presets in each bank, in the order in which they ap
 - Arp Bass
 - Octave Hopper
 - Acid Chip Bass
-- Bent Saw Bass
 - Reso Pluck Bass
 - Ring Slap Bass
 - Techno Bounce
 - AI Slop Bass
 - Step Bass
 - Morph Bass
-- Folded Bass
+- Origami Bass
 - Rubber Bass
 - Divided Bass
 - Polymeter Bass
@@ -345,6 +345,10 @@ The following list shows the presets in each bank, in the order in which they ap
 - Chug Bass
 - Octave Under Bass
 - Phasor Warp
+- Growl Ladder
+- Fifth Stack Bass
+- Boing Bass
+- Sync Bite
 
 ### Keys
 
@@ -396,6 +400,10 @@ The following list shows the presets in each bank, in the order in which they ap
 - Sixties Combo Piano
 - Celesta
 - Toy Piano
+- Soft Landing
+- Pulse Clav
+- Dub Chord
+- Warehouse Stab
 
 </td>
 <td valign="top">
@@ -440,13 +448,13 @@ The following list shows the presets in each bank, in the order in which they ap
 - Bell Chip
 - Ring Bells
 - Bent Bell
-- Window Mallet
+- Phase Vibes
 - Tine Rain
 - Kalimba Steps
-- Gate Marimba
+- Rosewood Marimba
 - Folded Bell
 - Bamboo Chime
-- Tongue Drum
+- Steel Tongue
 - Tine Plate
 - Bell Sweep
 - Bar Chimes
@@ -473,6 +481,8 @@ The following list shows the presets in each bank, in the order in which they ap
 - Timpani
 - Bell Plate
 - Hyoshigi
+- Frost Bells
+- Cross Mod Bell
 
 ### Plucks
 
@@ -522,6 +532,9 @@ The following list shows the presets in each bank, in the order in which they ap
 - Muted Echo
 - Tremolo Surf
 - Nylon Guitar
+- Paper Harp
+- Ping Pong Pluck
+- Glass Stairs
 
 </td>
 <td valign="top">
@@ -558,6 +571,8 @@ The following list shows the presets in each bank, in the order in which they ap
 - Slow Bow Bed
 - Feedback Fifths
 - Endless Strings
+- Three Pulse Strings
+- Analog Strings
 
 ### Pads
 
@@ -625,12 +640,23 @@ The following list shows the presets in each bank, in the order in which they ap
 - Bowed Vibraphone
 - Temple Bowls
 - Wind Harp
+- Circuit Rash
+- Paper Cranes
+- Overtone Sweep
+- Loom
+- Dusk Clicker
+- Glass Tide
+- Minor Ninth Pad
+- Vaulted Saws
+- Hollow Pad
+- Gated Saws
+- Spiral Pad
 
 ### Brass
 
 - Brass
 - Poly Brass
-- Chorus Brass
+- Swell Brass
 - Big 12 dB Brass
 - 24 dB Poly Brass
 - Brass Stab
@@ -650,6 +676,8 @@ The following list shows the presets in each bank, in the order in which they ap
 - Fanfare Trio
 - Lip Slur Horn
 - Low Brass Tide
+- Ladder Brass
+- Velvet Horns
 
 ### Woodwinds
 
@@ -676,8 +704,8 @@ The following list shows the presets in each bank, in the order in which they ap
 
 ### Leads
 
-- Retro-Lead
-- Glide Lead
+- Velvet Pulse
+- Sliding Saws
 - Sync Lead
 - Sync Sweep Lead
 - Supersaw Lead
@@ -716,7 +744,6 @@ The following list shows the presets in each bank, in the order in which they ap
 - Ratio Arp
 - Doit Lead
 - Ribbon Lead
-- Swooping Sine
 - Gambe Lead
 - Nasal Ribbon
 - Octave Ribbon
@@ -741,13 +768,16 @@ The following list shows the presets in each bank, in the order in which they ap
 - Twelfth Howl
 - Octave Fuzz
 - Sputter Fuzz
-- Low Rate Lead
+- End of Days
 - Wire Line
 - Combo Growl
 - Brutal
 - Bender
 - Banger
 - Pinch Scream
+- Three Saw Lead
+- Ladder Whistle
+- Emollient
 
 ### Vocal Sounds
 
@@ -841,6 +871,9 @@ The following list shows the presets in each bank, in the order in which they ap
 - Feedback Squeal
 - Drill Press
 - Dying Radio
+- Sample and Hold
+- Ring Steps
+- Illusionary Voices
 
 </td>
 </tr>

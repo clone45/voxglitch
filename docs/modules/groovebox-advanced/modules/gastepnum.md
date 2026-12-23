@@ -10,7 +10,7 @@ None.
 
 | Port | Label | Type | Description |
 |------|-------|------|-------------|
-| 0 | OUT | Control (CV) | Outputs the current sequencer step number as a raw float value. The range is 0.0 to 63.0, corresponding to the 64 possible steps in the GrooveboxAdvanced sequencer. The value is not voltage-scaled -- it is the literal step index. |
+| 0 | OUT | Control (CV) | Outputs the current sequencer step number as a raw float value. The range is 0.0 to 63.0, corresponding to the 64 possible steps in the GrooveboxAdvanced sequencer. The value is the step index without voltage scaling. The output is polyphonic. When the Sequencer Control patch contains a GASeqCtl module, the output has one channel per track: channel 1 contains the step number of track 1, channel 2 contains the step number of track 2, and so on. Otherwise, the output has one channel containing the step number shared by all tracks. |
 
 ## Parameters
 
@@ -22,19 +22,19 @@ None.
 
 The GAStepNum module is entirely passive from a DSP perspective. It has no inputs and no user-configurable parameters. Its value is set externally by the host sequencer via the GAProcessor, which writes the current step number into every GAStepNumDSP instance before processing each sample.
 
-1. **Step Injection**: During each processing cycle, the GAProcessor calls `setCurrentStep(float step)`, which iterates through all registered GAStepNumDSP modules and sets their `currentStep` field to the host's current step value. This value originates from the GrooveboxAdvanced module's internal sequencer position (the `currentStep` variable in the main module).
+1. **Step Injection**: During each processing cycle, the GAProcessor calls `setCurrentStep()`, which iterates through all registered GAStepNumDSP modules and sets their `globalStep` field to the host's current step value. If the tracks have their own step positions, the call also sets the `perTrackSteps` values. The host's step value originates from the GrooveboxAdvanced module's internal sequencer position (the `currentStep` variable in the main module).
 
-2. **Output**: The DSP `process()` method writes `currentStep` directly to the OUT port. No clamping, scaling, or transformation is applied.
+2. **Output**: The DSP `process()` method writes the per-track steps to the OUT port if they are available, and `globalStep` to channel 1 if they are not. No clamping, scaling, or transformation is applied.
 
 ### Step Range and Sequencer Behavior
 
-The GrooveboxAdvanced sequencer supports up to 64 steps (defined by `PATCH_SEQ_STEPS = 64`). The actual number of active steps depends on the user-configured `sequenceLength` parameter (1 to 64). The step number output will always fall within the range 0 to `sequenceLength - 1`, since the sequencer wraps at the configured length.
+The GrooveboxAdvanced sequencer supports up to 64 steps (defined by `PATCH_SEQ_STEPS = 64`). The number of active steps for each track depends on the MAX values of the Counter in the default Sequencer Control patch (1 to 64). The step number output for each track ranges from 0 to MAX - 1. Without a GASeqCtl module, the sequencer plays all 64 steps.
 
-The step value reflects the sequencer's current position regardless of sequencer mode. Whether the sequencer is running in forward, backward, pendulum, or random mode, the OUT port always outputs the actual step index that is currently active. Steps with a "Skip" state are bypassed during sequencing, so the output will jump over skipped positions.
+Inside the Sequencer Control patch, GAStepNum outputs the host's step counter on one channel because the per-track step positions are not yet available. Without a GASeqCtl module, steps with a "Skip" state are bypassed during sequencing, so the output skips those step numbers.
 
 ### Stateless Design
 
-The module has no internal state to reset. The `reset()` method is a no-op. The `syncToDSP` and `syncFromDSP` methods are also no-ops, since there are no parameters to synchronize between the UI and DSP layers. The step value is injected directly by the processor, bypassing the normal parameter sync mechanism.
+The module has no internal state to reset. The `reset()` method is a no-op. The `syncToDSP` method is also a no-op, since there are no parameters to synchronize. The `syncFromDSP` method copies the steps to the module's live display, which you can show and hide with a double-click on the module. The processor sets the step value directly, bypassing the normal parameter sync mechanism.
 
 ### Raw Output
 
@@ -46,4 +46,4 @@ Like GAInteger, GAStepNum outputs raw numeric values rather than voltage-scaled 
 - Use with GAMath to derive modulation from step position. For instance, divide the step number by the sequence length (via a GAInteger) to get a normalized 0-to-1 ramp that progresses across the sequence.
 - Feed the step number into a GAScale module to create a voltage ramp synchronized to the sequencer, useful for filter sweeps or amplitude envelopes that span the full sequence length.
 - Combine with a GALogic or GAProb module for step-conditional triggering, such as applying probability gates only on even-numbered steps (use GAMath to compute step modulo 2, then compare).
-- Use multiple GAStepNum modules in different patches -- each will receive the same host step value, which can be useful for coordinating step-aware behavior across tracks.
+- You can use multiple GAStepNum modules in different patches. Each module receives the same values. Use a GAPoly2Mono module to extract the channel for one track from the polyphonic signal. This can be useful for coordinating behavior across tracks based on their step numbers.

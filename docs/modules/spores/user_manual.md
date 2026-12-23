@@ -1,5 +1,7 @@
 # Spores - Granular Synthesis Module User Manual
 
+![Spores](./screen_capture.png)
+
 ## Overview
 
 Spores is an advanced granular synthesis module for VCV Rack that transforms audio input or loaded samples into clouds of sonic particles called "grains." These grains can be manipulated, scattered, and processed to create everything from subtle textures to complex, evolving soundscapes.
@@ -35,7 +37,7 @@ Welcome to Spores! Getting started with granular synthesis is easier than you mi
 
 Once you're comfortable with the basics:
 - Explore the different visualization modes (right-click menu)
-- Try connecting CV sources to the CV input jacks and adjusting their small attenuverter knobs
+- Try connecting CV sources to the CV input jacks and adjusting the small attenuverter knobs above them
 - Experiment with the SPREAD and PATTERN controls for rhythmic effects
 - Check out the different Grain Schedulers in the right-click menu for various timing patterns
 
@@ -45,16 +47,16 @@ Don't worry about understanding everything at once - granular synthesis is all a
 
 The Spores module features a clean, organized layout with the following sections:
 
-### Top Row Controls
+### Grain Controls
+The GRAINS section at the top of the panel contains twelve controls arranged in one row. Each control has a knob, a small attenuverter knob (-100% to +100%) below it, and a CV input jack below that. RANDOM and PATTERN have smaller knobs because they are associated with the control immediately to their left.
+
 - **MIX**: Blend between dry (original) and wet (processed) signal
 - **DENSITY**: Controls how frequently new grains are created
 - **SIZE**: Sets the duration/length of individual grains
 - **COUNT**: Determines the maximum number of simultaneous grains
 - **PITCH**: Adjusts the playback rate/pitch of grains
-- **RND** (Pitch Variation): Adds random pitch variation to grains
-
-### Middle Row Controls
-- **JITTER**: Controls timing variation in grain creation
+- **RANDOM** (Pitch Variation): Adds random pitch variation to grains
+- **JITTER**: Adds a random offset to the buffer position where each grain starts
 - **WARP**: Time-stretching effect that warps playback position
 - **STEREO**: Adjusts stereo width and positioning of grains
 - **FEEDBACK**: Routes processed output back into the input
@@ -62,16 +64,18 @@ The Spores module features a clean, organized layout with the following sections
 - **PATTERN**: Selects the specific spread distribution algorithm
 
 ### Central Visualizer
-The large central display shows real-time visualization of grain activity and buffer contents with multiple display modes.
+The large screen below the grain controls displays grain activity and buffer contents in real time and has multiple display modes.
 
 ### Input/Output Section
-- **Audio Inputs**: Left and right audio inputs with gain control
-- **Audio Outputs**: Main stereo outputs plus 8 polyphonic outputs for individual grains
-- **Special Inputs**: EMIT and INDEX for external control
+- **INPUT**: LEFT and RIGHT audio inputs with a GAIN control (-20 dB to +20 dB), at the lower left
+- **AUDIO OUTPUT**: The main LEFT and RIGHT outputs, at the lower right
+- **GRAINS OUTPUT**: 8 polyphonic outputs for individual grains, above the main outputs
+- **Special Inputs**: EMIT and INDEX for external control, below the screen
+- **RESET, GRAIN REVERSE and BUFFER REVERSE**: Each has a trigger input and a button, below the screen
 
 ### Status Indicators
-- **Audio Input LED**: Shows incoming audio level and activity
-- **Max Grains LED**: Illuminates when the grain pool is full (maximum grain count reached)
+- **SIGNAL light** (in the INPUT section): Shows incoming audio level and activity
+- **Max Grains LED** (at the upper right of the COUNT knob): Illuminates when the grain pool is full (maximum grain count reached)
 
 ## Parameters and Controls
 
@@ -100,7 +104,7 @@ Sets the duration of individual grains.
 Controls the maximum number of grains that can play simultaneously.
 - **Lower values**: Cleaner, less dense textures
 - **Higher values**: More complex, chaotic textures
-- **Note**: Actual maximum can be limited in the context menu
+- **Note**: The knob's range is scaled to the Max Grain Pool Size in the context menu, which is 64 by default. With this setting, the maximum knob position corresponds to 64 grains. Select 128 to use the full range.
 - **Max Grains LED**: The LED next to this control illuminates when the grain pool is full
 
 #### PITCH (0.01x to 2x)
@@ -108,19 +112,21 @@ Adjusts the playback rate of grains.
 - **0.5x**: One octave down
 - **1.0x**: Original pitch
 - **2.0x**: One octave up
-- **CV Input**: 1V/octave standard
+- **CV Input**: Uses the 1V/octave standard when the attenuverter is at 100%. The resulting rate stays between 0.01x and 2x.
+- **Polyphonic CV**: The Poly Arpeggiator pitch variation mode plays the notes received through a polyphonic cable one after another (see Pitch Variation Mode)
 
-#### RND (Pitch Variation) (0-30%)
+#### RANDOM (Pitch Variation) (0-100%)
 Adds random pitch variation to grains for more organic textures.
 - **0%**: All grains at the same pitch
 - **Higher values**: Increasingly random pitch variations
+- **Note**: The Pitch Variation Mode in the context menu sets the type of pitch variation
 
 ### Advanced Controls
 
-#### JITTER (Variable Range)
-Controls timing variation in grain creation.
-- **Low values**: Precise, rhythmic grain timing
-- **High values**: Chaotic, irregular grain timing
+#### JITTER (0-100%)
+Adds a random offset to the buffer position where each grain starts. It does not affect grain creation timing.
+- **Low values**: Grains start at or near the same position
+- **High values**: Grain start positions vary by up to 10,500 samples in either direction (approximately 0.2 seconds at 48kHz)
 
 #### WARP (0-100%)
 Creates time-stretching effects by warping the playback position.
@@ -171,42 +177,49 @@ Selects the specific algorithm used for grain distribution.
 ### Direction Controls
 
 #### Grain Direction Button/LED
+- **Panel label**: GRAIN REVERSE
 - **Function**: Toggles forward/reverse playback for individual grains
-- **LED**: Illuminated when reverse playback is active
-- **CV Input**: Trigger input for external control
+- **LED**: The button itself is lit when reverse playback is active
+- **CV Input**: Trigger input for external control. Each trigger toggles the direction.
 
 #### Buffer Direction Button/LED
-- **Function**: Toggles forward/reverse buffer fill direction
-- **LED**: Illuminated when reverse buffer fill is active
-- **CV Input**: Trigger input for external control
+- **Panel label**: BUFFER REVERSE
+- **Function**: Toggles forward/reverse buffer fill direction. In Sample Mode, it toggles the direction in which the sample plays.
+- **LED**: The button itself is lit when the direction is reversed
+- **CV Input**: Trigger input for external control. Each trigger toggles the direction.
+
+### RESET Button and Input
+Pressing the button or sending a trigger to the input stops all grains. In Live Input Mode, it also clears the buffer. In Sample Mode, it also moves playback back to the beginning of the sample, or to the end when BUFFER REVERSE is on.
 
 ### Special Inputs
 
 #### EMIT Input
-Controls grain creation timing when connected.
+This input controls grain creation timing when connected. While a cable is connected, the module does not create grains automatically.
 - **Trigger Mode**: Creates a grain on each rising edge
-- **Stream Mode**: Creates continuous grains while signal is high
+- **Stream Mode**: Creates grains continuously while the signal is at 1V or more. Higher voltages increase the grain creation rate, and DENSITY sets the rate at 10V.
 - **Voltage Range**: 0-10V
 
 #### INDEX Input
 Controls buffer position for grain creation.
 - **Continuous Mode**: Directly sets buffer position (0-10V maps to full buffer)
-- **Edge-Triggered Mode**: Updates position only when input changes
+- **Edge-Triggered Mode**: Updates the position only when the input changes. In Sample Mode, each change moves the sample's playback position. In Live Input Mode, this mode uses the INDEX input only while EMIT is connected.
 - **Use**: Precise control over where grains are created
 
 ## Operating Modes
 
 ### Live Input Mode
 - Connect audio to the LEFT and/or RIGHT inputs (supports both mono and stereo)
-- Adjust INPUT GAIN as needed
+- Adjust GAIN as needed
 - The module continuously fills a buffer with incoming audio
 - Grains are created from this live buffer
+- The contents of the buffer are saved with the patch
 
 ### Sample Mode
 - Load a sample via the right-click context menu
 - The loaded sample replaces the live buffer
 - Grains are created from the sample data
-- Sample playback position is controlled by PITCH parameter
+- Sample playback speed is controlled by the PITCH parameter
+- The sample is saved with the patch
 
 ## Visualization Modes
 
@@ -231,7 +244,7 @@ Shows module information and startup graphics with animated "VOXGLITCH SPORES" t
 Particle-like visualization resembling cosmic dust clouds. Grains appear as stars with varying brightness, size, and orbital motion patterns that create a space-like atmosphere.
 
 ### Retro Vector Field
-A retro-style visualization featuring green outlined particles that move through 3D space with perspective projection, creating a classic vector graphics aesthetic.
+This display uses outlined particles moving through 3D space with perspective projection to resemble classic vector graphics.
 
 ### None
 Disables visualization for minimal CPU usage.
@@ -291,8 +304,8 @@ Right-click the module to access advanced settings:
 - **Grain Replacement Mode**: Choose how new grains behave when pool is full
   - Replace oldest grains when pool is full
   - Never replace active grains
-- **Max Grain Pool Size**: Set maximum grain count (16, 32, 48, 64, 96, 128 grains)
-- **Amplitude Compensation**: Dynamic range adjustment (Off/Low/Medium/High)
+- **Max Grain Pool Size**: Sets the maximum grain count (16, 32, 48, 64, 96, 128 grains). The default is 64.
+- **Amplitude Compensation**: Dynamic range adjustment (Off/Low/Medium/High). The default is Off.
 
 #### Grain Scheduler
 - **Default (Fixed Interval)**: Standard regular timing
@@ -311,6 +324,7 @@ Right-click the module to access advanced settings:
 - **Interval Jumps (Octave +/-)**: Octave-based pitch jumps
 - **Interval Jumps (Octaves Down)**: Downward octave jumps
 - **Interval Jumps (Fifths)**: Perfect fifth intervals
+- **Poly Arpeggiator**: Plays the notes received through a polyphonic cable connected to the PITCH CV input from lowest to highest, one note per grain. Set the PITCH attenuverter to 100% for 1V/octave. RANDOM adds notes from higher octaves, and the mode also works with RANDOM at 0%.
 
 #### Grain Envelope Type
 - **Triangle (Default)**: Linear attack and decay
@@ -331,17 +345,19 @@ Right-click the module to access advanced settings:
 - **Alias Generating**: Special panning for aliasing effects
 
 ### Buffer Settings
-- **Buffer BPM**: Set buffer size based on musical timing (20-300 BPM)
-- **Buffer Length**: Choose from 1/16 beat to 64 beats
+- **Buffer BPM**: Set buffer size based on musical timing (20-300 BPM). Type the tempo in the BPM field of this submenu.
+- **Buffer Length** (in the Buffer BPM submenu): Choose from 1/16 beat to 64 beats. The buffer holds at most 480,000 samples (10 seconds at 48kHz), so longer settings are limited to this length.
 - **Visualization**: Select visualization mode
 
 ### Overrides
 
 #### Index Input Mode
+This setting is located under Overrides > Index.
 - **Continuous**: Real-time position control
 - **Edge-Triggered**: Position updates only on voltage changes
 
 #### Emit Input Mode
+This setting is found under Overrides > Emit.
 - **Trigger**: Create grain on rising edge
 - **Stream**: Create grains while signal is high
 
@@ -373,7 +389,7 @@ Right-click the module to access advanced settings:
 - Use STEREO parameter for wide, immersive sounds
 
 #### Glitch Effects
-- Zero or extremely low JITTER settings for precise, mechanical timing
+- Zero or extremely low JITTER settings for precise, regular repetition
 - Rapid PITCH variations
 - Short SIZE with high DENSITY
 
@@ -414,7 +430,7 @@ Available through the context menu under Grain Management > Amplitude Compensati
 
 ## Polyphonic Outputs
 
-Eight polyphonic outputs provide access to individual grains:
+Eight polyphonic outputs provide access to individual grains. Poly 1 to 4 are the left column of the GRAINS OUTPUT section, from top to bottom. Poly 5 to 8 are the right column.
 - **Poly 1**: Grains 1-16
 - **Poly 2**: Grains 17-32
 - **Poly 3**: Grains 33-48
@@ -424,15 +440,15 @@ Eight polyphonic outputs provide access to individual grains:
 - **Poly 7**: Grains 97-112
 - **Poly 8**: Grains 113-128
 
-Each polyphonic output carries up to 16 channels, allowing for detailed grain-level processing in external modules.
+Each polyphonic output carries 16 channels, allowing for detailed grain-level processing in external modules. The number of outputs in use depends on the Max Grain Pool Size. With the default of 64 grains, only Poly 1 to 4 carry sound.
 
 ## Technical Specifications
 
 - **Sample Rate**: Follows VCV Rack engine (typically 44.1-192 kHz)
 - **Bit Depth**: 32-bit floating point internal processing
 - **Latency**: Near-zero (real-time processing)
-- **Maximum Grains**: 128 (user-configurable)
-- **Buffer Size**: Musical timing-based (1/16 beat to 64 beats)
+- **Maximum Grains**: 128 (user-configurable, 64 by default)
+- **Buffer Size**: Musical timing-based (1/16 beat to 64 beats, at most 480,000 samples)
 - **Audio Formats**: WAV files for sample mode
 - **CV Inputs**: Standard 0-10V range, some with 1V/octave support
 
@@ -465,7 +481,7 @@ Each polyphonic output carries up to 16 channels, allowing for detailed grain-le
 ### Unstable Feedback
 - Reduce FEEDBACK parameter
 - Check for feedback loops in patch
-- Lower input gain if using feedback
+- Lower the GAIN knob if using feedback
 
 ## Conclusion
 

@@ -50,6 +50,14 @@ This module is sensitive to the timing between the trigger input and the v/oct p
 
 *If you find that you're hearing the wrong note in a sequence, try enabling the "Delayed Pitch Sampling" option in the context menu.*
 
+#### Audio In and Gain
+
+The AUDIO IN jack sends another sound through the strings. The incoming audio is added to each voice's feedback loop, so the voice resonates at its own pitch. The PITCH, DAMPING and DECAY knobs and the Delay panel affect this sound too. No trigger is needed to hear it. The GAIN knob sets the level of the incoming audio from 0x to 2x. The default is 1x.
+
+AUDIO IN is polyphonic. Each channel goes to the voice with the same number, and a mono cable goes to every voice. The V/OCT input still sets the number of voices.
+
+Until a voice receives its first trigger, its pitch follows the V/OCT input continuously. After that, its pitch changes only when a trigger arrives.
+
 ***
 
 ### Excitation
@@ -87,9 +95,11 @@ To summarize: delay buffer length sets the pitch (shorter = higher), damping con
 
 #### Sources
 
+The SOURCE button selects the excitation source. Each press moves to the next source: NOISE, EQUATION, EQUATION +, then NOISE again. The light beside a source's name shows which one is active.
+
 ##### Noise
 
-A noise source is what has traditionally been used in Karplus-Strong.  Note: When the Excitation is set to Noise, the Equation section has no effect.
+Karplus-Strong synthesis traditionally uses noise as the excitation source. Note: When the Excitation is set to Noise, the controls in the Equation section have no effect, except for INJECTION, which then injects noise.
 
 ##### Equation
 
@@ -117,11 +127,13 @@ Decay determines how long the sound rings out after being triggered, ranging fro
 
 ![Impulse](./impulse_equation_highlighted.jpg)
 
-The Equation panel is where things get interesting. This is where you control the bytebeat-based excitation source. Note that these controls only have an effect when the module is in "Equation" or "Equation +" mode (indicated by the second or third LED being lit in the Excitation section).
+The Equation panel controls the bytebeat-based excitation source. With the exception of Injection, these controls only have an effect when the module is in "Equation" or "Equation +" mode (indicated by the second or third light being lit in the Excitation section).
 
 #### Equation Number Display
 
-The red LED display shows the currently selected equation number (0-40). There are 41 total equations, each with unique timbral and rhythmic characteristics.
+The left side of the screen shows the currently selected equation number (00-40). There are 41 equations in total, each with distinct timbral and rhythmic characteristics.
+
+The right side of the screen displays the beginning of the waveform that the equation produces with the current P1, P2, P3, OFFSET and RATE settings. The waveform display reflects both CV and knob settings, except for RATE, where it reflects only the knob setting. The screen shows the equation in every excitation mode, including Noise. It does not respond to the mouse.
 
 #### Equation
 
@@ -143,7 +155,7 @@ Rate controls the playback speed of the bytebeat equation, ranging from 0.005x t
 
 #### Sync Button and LED
 
-The Sync button toggles rate synchronization mode. When the LED is off, the rate is controlled independently by the RATE knob. When the LED is lit, the rate is synchronized to the pitch for harmonic tracking. This creates musical, harmonic relationships between the pitch and equation rate. For example, at 2x rate with sync enabled, the equation runs at twice the fundamental frequency.
+The SYNC button toggles rate synchronization mode. The button lights up when the mode is on. When the button is not lit, the rate is controlled independently by the RATE knob. When the button is lit, the rate is synchronized to the pitch for harmonic tracking. This maintains a harmonic relationship between the pitch and equation rate. For example, at 2x rate with sync enabled, the equation runs at twice the fundamental frequency.
 
 #### Injection
 
@@ -183,15 +195,18 @@ Feedback sets the feedback amount for the comb delay, ranging from 0% to 100%.
 
 ![Impulse](./impulse_attenuators_highlighted.jpg)
 
-Looking at the bottom section of the module, you'll see rows of small knobs and input jacks. Each main parameter (except Pitch and Source) has a dedicated CV input jack and a small attenuverter knob positioned below the main control row.
+The MODULATION section at the bottom of the module has a row of small knobs with an input jack below each one. Each main parameter (except Pitch, Gain, Source and Sync) has a dedicated CV input jack and a small attenuverter knob here. INJECT corresponds to Injection and MULT corresponds to the delay's Multiplier.
 
 The attenuverters range from -100% to +100%. At the center position (12 o'clock), there's no CV modulation. Turning clockwise applies positive CV modulation. Turning counter-clockwise applies negative CV modulation, which inverts the CV signal. These allow you to fine-tune the amount and direction of CV control for each parameter.
 
-The CV inputs accept standard 0-10V control voltages, which are normalized to each parameter's range and scaled by the corresponding attenuverter value.
+The CV is scaled by the corresponding attenuverter value and added to the knob's setting. With the attenuverter at 100%, the voltage needed to cover a parameter's whole range depends on the parameter:
+
+- **EQUATION, OFFSET, P1, P2, P3, WET/DRY, MULT and FEEDBACK**: 0-10V covers the whole range.
+- **DAMPING, DECAY, RATE, BLEED and INJECT**: 0-1V covers the whole range. For a 0-10V signal, set the attenuverter to about 10%.
 
 ### CV and Polyphony
 
-In polyphonic mode, the CV modulation architecture uses channel 0 for all synthesis parameters (damping, decay, bleed, equation controls, etc.). This means the same modulation is applied to all active voices, keeping the timbral character consistent across the polyphonic output. Only the V/OCT and TRIGGER inputs respond to multiple channels, with each voice tracking its own pitch and trigger state.
+In polyphonic mode, CV modulation uses channel 0 for all synthesis parameters except injection (damping, decay, bleed, equation controls, etc.). Applying the same modulation to all active voices keeps their timbral characteristics consistent. Only the V/OCT, TRIGGER, AUDIO IN and INJECT inputs respond to multiple channels, with each voice receiving its own pitch, trigger state, audio and injection amount.
 
 ***
 
@@ -213,7 +228,7 @@ When enabled (the default), the comb delay buffer is cleared with each new trigg
 
 #### Max Rate
 
-This sets the maximum value for the RATE knob, constraining its range. Options include 8, 7, 6, 5, 4, 3, 2, 1, 0.5, 0.25, and 0.1. The default is 8. Use this to limit the range for more precise control in specific contexts. For example, if you only need rates up to 2x, set this to 2 for better knob resolution.
+This sets the highest rate that the RATE knob and its CV input can reach. Options include 8, 7, 6, 5, 4, 3, 2, 1, 0.5, 0.25, and 0.1. The RATE maximum defaults to 8. The RATE knob retains its range of 0.005x to 8x, but any setting above the selected maximum is limited to that maximum. The setting also scales the RATE CV input. For example, if you only need rates up to 2x, set this to 2 and the CV covers 0.005x to 2x.
 
 ***
 
@@ -221,11 +236,11 @@ This sets the maximum value for the RATE knob, constraining its range. Options i
 
 ## Troubleshooting
 
-**No audio output?** Check that triggers are being sent to the trigger input.  Try Noise mode (click SOURCE until the first LED lights) as the simplest mode for testing.
+**No audio output?** Check that triggers are being sent to the trigger input. Noise mode is the simplest mode for testing (click SOURCE until the NOISE light is lit).
 
-**Wrong pitch or pitch instability?** If you're using a quantizer, enable "Delayed Pitch Sampling" in the context menu. Verify the V/OCT input voltage is in the expected range. Remember that the pitch knob is snap-enabled and may jump to the nearest semitone.
+**Wrong pitch or pitch instability?** If you're using a quantizer, enable "Delayed Pitch Sampling" in the context menu. Verify the V/OCT input voltage is in the expected range. The pitch knob snaps to the nearest octave.
 
-**No sound in Equation modes?** Verify the correct source LED is lit (second or third). Try different equations - some may be very quiet with certain P1/P2/P3 values. Try increasing bleed to hear the raw bytebeat signal. Very slow or fast rates may also produce inaudible results.
+**No sound in Equation modes?** Verify the correct source light is lit (second or third). Try different equations, as some may be very quiet with certain P1/P2/P3 values. Try increasing bleed to hear the raw bytebeat signal. Very slow or fast rates may also produce inaudible results.
 
 **Distortion or clipping?** Reduce the injection parameter if it's set high. Check the bleed level - very high bleed with certain equations can be loud. Reduce comb feedback if it's above 90%. Also check that downstream modules aren't clipping.
 
@@ -239,7 +254,7 @@ This sets the maximum value for the RATE knob, constraining its range. Options i
 - **V/OCT Tracking**: 1V/octave standard, polyphonic
 - **Trigger Input**: Polyphonic, independent triggering per voice
 - **Audio Output**: ±5V standard VCV Rack audio level, polyphonic
-- **CV Inputs**: 0-10V standard range (channel 0 modulates all voices)
+- **CV Inputs**: 0-10V or 0-1V for the full range, depending on the parameter (channel 0 modulates all voices, except for injection)
 - **Equations**: 41 unique bytebeat algorithms
 
 ***

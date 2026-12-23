@@ -39,7 +39,7 @@ Each voice in GrooveboxAdvanced calls `processor.setExternalReset(externalReset)
 ## Tips
 
 - Patch the OUT port into clock modules' or sequencers' reset inputs to synchronize their playback position with the external reset signal coming into the host GrooveboxAdvanced module.
-- Use GAReset alongside the GAClock module to build internally clocked patches that still respond to external reset signals for synchronization with the rest of your VCV Rack patch.
+- Use GAReset with the GABPMClock module to create internally clocked patches that respond to external reset signals for synchronization with the rest of your VCV Rack patch.
 - Since the output is a raw pass-through of the host reset voltage, it works with both trigger-style resets (short pulses) and gate-style resets (sustained high signals), depending on what the receiving module expects.
 - Place a GAReset module in any patch that uses internal sequencing or pattern generation to ensure those modules can be reset to their starting position from outside the GrooveboxAdvanced environment.
 - When building the Sequencer Control global patch, use GAReset to feed the reset signal into sequencer control logic so that the entire sequencer state can be reset externally.

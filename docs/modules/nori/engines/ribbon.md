@@ -23,22 +23,24 @@ Ribbon supports up to 8 simultaneous notes.
 
 ## The screen
 
-The screen is divided into sections, each with a heading bar. From top to bottom, the sections are:
+The screen displays drawings of the instrument, with the controls beside them. Use the scroll bar at the right edge of the screen to view the entire instrument. From top to bottom, the screen contains:
 
-- **TONE**, with a waveform display and the touche column on the right
-- **COLOR**
-- **TOUCHE**
-- **RIBBON**, with a display of the pitch slide on the right
-- **VIBRATO**
-- **DIFFUSERS**
-- **SPRINGS**, **GONG** and **PALM**, side by side
-- **ROOM**
+- **The ring and the keyboard.** A ring on a wire is above a keyboard with a range from C2 to C7. A roll of paper is under the keys. The RIBBON and VIBRATO knobs are below the paper, with a display of the pitch slide between them.
+- **The drawer.** The upper part contains the expression key and the TOUCHE, ATTACK, SNAP, RELEASE and VEL knobs. The lower part contains the TONE and COLOR knobs and a round waveform display.
+- **The diffusers.** The four loudspeakers are side by side. Each one stands on a box that contains its controls. SPREAD is in the box under the main loudspeaker.
+- **The room**, with the ROOM, SIZE and DECAY knobs, the LEVEL knob and an output meter.
 
-Use the scroll bar at the right edge of the screen to access the lower sections.
+All of Ribbon's controls are knobs. There are no choice boxes or keys. The drawings update in response to control settings and played notes. They do not respond to clicking or dragging, and the keyboard on the screen cannot be played with the mouse.
 
-All of Ribbon's controls are knobs. There are no choice boxes or keys. The two displays update in response to control settings and played notes. They do not respond to clicking or dragging.
+### The ring and the paper
 
-Hover over a knob to see its full name and exact value in the title line. Several knobs use the same abbreviated labels on the screen. The title line distinguishes them by displaying their full names. For example, RING in the SPRINGS section is displayed as `SPRING RING`, and DEPTH in the VIBRATO section is displayed as `VIBRATO DEPTH`. The readout uses the following units:
+- **The ring** shows the pitch of the most recently played note. It moves along the wire during a pitch slide and swings from side to side with the vibrato. The displayed vibrato movement is exaggerated relative to the actual pitch range.
+- **The keys** of held notes are shaded.
+- **The paper** records the pitch and loudness of every note. Each note is represented by a line below its position on the keyboard. The horizontal position of the line shows the pitch, and its width shows the loudness. A pitch slide appears as a sloping line, and vibrato appears as a wavy line. The paper moves only while a note sounds, so the last notes you played remain visible.
+
+Notes below C2 or above C7 are drawn at the edge of the keyboard.
+
+Hover over a knob to see its full name and exact value in the title line. Several knobs use abbreviated labels on the screen, and some of them share the same label. The title line distinguishes them by displaying their full names. For example, RING in the box under the springs is displayed as `SPRING RING`, DEPTH in the VIBRATO section is displayed as `VIBRATO DEPTH`, OVER is displayed as `OVERSHOOT` and RESP is displayed as `RESPOND`. The readout uses the following units:
 
 - Milliseconds or seconds for ATTACK, RELEASE, GLIDE, the vibrato DELAY, the gong's RING, the palm's RING and the room's DECAY.
 - Hertz for PULL, the vibrato RATE and the gong's SIZE.
@@ -64,14 +66,9 @@ The TONE knobs control the level of each timbre. The five waveforms are mixed in
 
 ### The waveform display
 
-The display to the right of the knobs shows one cycle of the mixed waveform for the note C3, including the effects of BRIGHT, PULL and WARMTH. Increasing NOISE makes the displayed waveform more irregular. The waveform is scaled to fill the display, so its size does not represent its loudness. The display does not show the effects of FILTER or FOCUS.
+A small drawing above each TONE knob shows the waveform of that timbre. The drawing is pale when the level of the timbre is zero and becomes darker as you raise the level. The drawings of GAMBE and NASAL change with BRIGHT, and the drawing of NOISE changes with FOCUS.
 
-### The touche column
-
-The vertical display at the far right indicates the expression key setting and note loudness:
-
-- **The horizontal mark** indicates the current TOUCHE setting, including any P1/P2 modulation. When an expression CV is routed to TOUCHE, the position of the mark follows the control voltage.
-- **The filled bar** indicates the current loudness of the most recently played note. Its height increases during the attack, follows changes in TOUCHE and decreases during the release. When no note is sounding, the bar is empty. TOUCHE has a squared response, so the bar for a note at full level is displayed below the mark. For example, at a TOUCHE setting of 80 %, the bar of a held note reaches approximately 64 % of the display height.
+The round display to the right of the knobs shows two cycles of the mixed waveform for the note C3, including the effects of BRIGHT, PULL, WARMTH and FILTER. Increasing NOISE makes the displayed waveform more irregular, and increasing FOCUS makes the noise more regular. The waveform moves while a note sounds. DRIFT makes this movement uneven. The waveform is scaled to fill the display, so its size does not represent its loudness.
 
 ## COLOR
 
@@ -86,6 +83,8 @@ The vertical display at the far right indicates the expression key setting and n
 
 ## TOUCHE
 
+![The drawer on Ribbon's screen](../images/ribbon_drawer.jpg)
+
 These controls determine the loudness and amplitude envelope of each note. The envelope has no decay stage. A note remains at full level while it is held and gradually decreases in loudness during the release.
 
 | Control | What it does |
@@ -95,6 +94,17 @@ These controls determine the loudness and amplitude envelope of each note. The e
 | **SNAP** | Adds a percussive peak at the start of each note, simulating a quick tap on the expression key. The title line displays the level of the peak, up to +9 dB. Higher settings reduce the duration of the peak from about 150 milliseconds to about 30 milliseconds. They also shorten the attack. At the maximum setting, the attack lasts one tenth of the ATTACK time. At zero, there is no peak. |
 | **RELEASE** | Sets the time a note takes to fade out after the gate ends, from 10 milliseconds to 3 seconds. |
 | **VEL** | Sets how much velocity affects the loudness of each note. At 100 %, loudness is proportional to velocity. At zero, every note plays at the same level. Velocity is set when the note starts. In Legato mode, a note reached by sliding from a held note retains the velocity of the first note. |
+
+### The expression key drawing
+
+The drawing to the left of the knobs shows the expression key as a lever with a finger above it. The scale at the end of the lever indicates two values:
+
+- **The mark** beside the scale indicates the current TOUCHE setting, including any P1/P2 modulation. When an expression CV is routed to TOUCHE, the position of the mark follows the control voltage.
+- **The end of the lever** indicates the current loudness of the most recently played note. The lever moves down during the attack, follows changes in TOUCHE and moves back up during the release. When a held note is at full level, the end of the lever reaches the mark. If VEL is above zero, notes played with a low velocity do not reach the mark.
+
+### The loudness display
+
+The display to the right of the knobs shows how the loudness of one note changes over time, using the current TOUCHE, ATTACK, SNAP and RELEASE settings. When VEL is above zero, a dotted line shows the level of a note played with the lowest velocity.
 
 ## RIBBON
 
@@ -118,16 +128,16 @@ When GLIDE is at zero, the pitch changes immediately in all of these cases.
 |---|---|
 | **GLIDE** | Sets the slide time, from 5 milliseconds to 2 seconds. The actual duration of the slide depends on SWOOP. At zero, the title line shows OFF and the pitch changes immediately. |
 | **SWOOP** | Sets the shape of the slide. At zero, the pitch changes at a constant rate, simulating the ring moving along the wire at a constant speed. GLIDE sets the time required for a slide of one octave. A slide of a fifth takes a little over half as long, and a slide of two octaves takes twice as long. At the maximum setting, every slide takes approximately the GLIDE time, regardless of the pitch interval. The rate of pitch change gradually decreases as the pitch approaches the new note. At intermediate settings, the pitch initially changes at a constant rate and then gradually slows as it approaches the new note. |
-| **OVERSHOOT** | Causes the pitch to exceed the target pitch before returning to it, simulating the effect of moving the ring quickly by hand. Higher settings increase the amount of overshoot. Longer slides produce more overshoot, up to a maximum of 4 semitones. OVERSHOOT applies to the part of the slide where the rate of pitch change decreases, so it has no effect when SWOOP is at zero. At zero, the pitch reaches the new note without overshooting. |
+| **OVER** (Overshoot) | Causes the pitch to exceed the target pitch before returning to it, simulating the effect of moving the ring quickly by hand. Higher settings increase the amount of overshoot. Longer slides produce more overshoot, up to a maximum of 4 semitones. OVERSHOOT applies to the part of the slide where the rate of pitch change decreases, so it has no effect when SWOOP is at zero. At zero, the pitch reaches the new note without overshooting. |
 | **SCOOP** | Causes each new note to start below its target pitch and slide up to it. The title line shows the starting pitch offset, up to 3 semitones below the note. The scoop uses the GLIDE, SWOOP and OVERSHOOT settings. When GLIDE is off, the scoop takes about 80 milliseconds. Notes that slide from a previous note do not use SCOOP. At zero, notes start at their target pitch. |
 
 ### The slide display
 
 The display to the right of the knobs shows how the pitch changes during an upward slide of one octave, using the current GLIDE, SWOOP and OVERSHOOT settings. The lower dotted line represents the starting note, and the upper dotted line represents the note an octave above. The horizontal axis covers a duration slightly longer than the GLIDE time. When OVERSHOOT is above zero, the plotted pitch rises above the upper dotted line before returning to it.
 
-While the most recently played note is sliding, a small square moves along the display to indicate the progress of the slide.
+While the most recently played note is sliding, a small dot moves along the display to indicate the progress of the slide.
 
-When GLIDE is at zero, the display shows a vertical step and the words GLIDE OFF.
+When GLIDE is at zero, the display shows a vertical step.
 
 ## VIBRATO
 
@@ -139,19 +149,30 @@ The vibrato simulates the sideways movement of the key by the player. Each note 
 | **RATE** | Sets the vibrato rate, from 3 to 9 Hz. |
 | **DELAY** | Sets the time from the start of a note until the vibrato reaches full depth, up to 2 seconds. The vibrato begins to increase in depth after a quarter of this time. At zero, the vibrato is at full depth from the start of the note. In Legato mode, a note that slides from a held note does not restart the delay. |
 | **HUMAN** | Introduces irregularities in the vibrato to simulate the natural variations in a player's hand movements. The rate and depth vary gradually over time, and the pitch rises more quickly than it falls during each cycle. At zero, the vibrato has a regular waveform. |
-| **RESPOND** | Adjusts the vibrato in response to TOUCHE and pitch slides. Higher TOUCHE settings increase the vibrato depth, while lower settings reduce it. At a TOUCHE setting of about 80 %, the vibrato depth matches the DEPTH setting. During a slide, the vibrato depth decreases to almost zero and gradually returns after the pitch reaches the new note. At zero, TOUCHE and pitch slides do not affect the vibrato. |
+| **RESP** (Respond) | Adjusts the vibrato in response to TOUCHE and pitch slides. Higher TOUCHE settings increase the vibrato depth, while lower settings reduce it. At a TOUCHE setting of about 80 %, the vibrato depth matches the DEPTH setting. During a slide, the vibrato depth decreases to almost zero and gradually returns after the pitch reaches the new note. At zero, TOUCHE and pitch slides do not affect the vibrato. |
 
 ## DIFFUSERS
 
-The DIFFUSERS section controls the levels of the four simulated loudspeakers. Each loudspeaker receives the combined signal from all voices. When more than one diffuser is active, Ribbon reduces their levels together to keep the combined level from being substantially higher than that of a single diffuser. If all four levels are at zero, the engine produces no sound.
+![The diffusers on Ribbon's screen](../images/ribbon_diffusers.jpg)
+
+The top knob in each box controls the level of the loudspeaker above it. Each loudspeaker receives the combined signal from all voices. When more than one diffuser is active, Ribbon reduces their levels together to keep the combined level from being substantially higher than that of a single diffuser. If all four levels are at zero, the engine produces no sound.
 
 | Control | What it does |
 |---|---|
 | **MAIN** | Sets the level of the principal loudspeaker, which simulates a large conventional loudspeaker. It removes the lowest and highest frequencies and slightly emphasizes the upper midrange. It is always in the centre of the stereo field. |
-| **SPRING** | Sets the level of a simulated loudspeaker mounted behind springs. Its output combines the loudspeaker sound with a metallic spring reverb. The SPRINGS section controls the reverb's resonance duration and tone. |
-| **GONG** | Sets the level of a simulated loudspeaker whose diaphragm is a gong. Its direct sound is bright and contains no low frequencies. The gong's resonances respond to the notes, producing a metallic tone with a long decay. The GONG section controls its size, resonance duration and the behaviour of its upper resonances. |
-| **PALM** | Sets the level of a simulated resonating body with 24 strings tuned to every semitone from C3 to B4. The body adds its own resonances to the direct sound. The strings resonate when the pitch of a note or one of its harmonics matches their tuning. The PALM section controls their tuning, resonance duration and tone. |
+| **SPRING** | Sets the level of a simulated loudspeaker mounted behind springs. Its output combines the loudspeaker sound with a metallic spring reverb. The RING and TONE knobs in the same box control the reverb's resonance duration and tone. |
+| **GONG** | Sets the level of a simulated loudspeaker whose diaphragm is a gong. Its direct sound is bright and contains no low frequencies. The gong's resonances respond to the notes, producing a metallic tone with a long decay. The SIZE, RING and BLOOM knobs in the same box control its size, resonance duration and the behaviour of its upper resonances. |
+| **PALM** | Sets the level of a simulated resonating body with 24 strings tuned to every semitone from C3 to B4. The body adds its own resonances to the direct sound. The strings resonate when the pitch of a note or one of its harmonics matches their tuning. The TUNE, RING and TONE knobs in the same box control their tuning, resonance duration and tone. |
 | **SPREAD** | Sets the separation of the loudspeakers in the stereo field. Higher settings position the spring loudspeaker further to the left and the gong further to the right, and increase the stereo separation of the palm's strings between the two channels. At zero, all the diffusers are in the centre. |
+
+### The diffuser drawings
+
+The drawings show which loudspeakers are producing sound. When the level of a loudspeaker is zero, its drawing is pale.
+
+- **The main loudspeaker** moves in response to its level.
+- **The springs** shake while they resonate. TONE changes the number of turns in each spring.
+- **The gong** changes size with SIZE. Rings appear on it while it resonates. The arcs on each side of it show the BLOOM setting and become darker as the gong resonates more strongly.
+- **The strings** represent the 24 strings of PALM. Each string moves according to the strength of its own resonance, so you can see which strings respond to the notes. TUNE turns the tuning key at the upper left.
 
 ## SPRINGS
 
@@ -191,9 +212,11 @@ These controls affect the strings of the palm loudspeaker and are effective only
 | **DECAY** | Sets the reverb decay time, from 0.8 to 8 seconds. |
 | **LEVEL** | Sets the output level. A soft limiter in the engine gradually limits signal peaks above about 4.5 V. |
 
+The drawing of the room changes size with SIZE. The arcs in the room become darker as you raise ROOM, and their number increases with DECAY. The OUT meter shows the peak level of the engine's output.
+
 ## Tips
 
-- **Use TOUCHE for expression.** Route an expression pedal, a MIDI controller CV or an envelope to TOUCHE through P1. With 100 % depth, each volt changes TOUCHE by a tenth of its range. Set the TOUCHE knob to zero and use a 0 to 10 V signal to control the loudness from silence to full level, or set the knob to the centre and use a −5 to +5 V signal. The mark in the touche column indicates the resulting value.
+- **Use TOUCHE for expression.** Route an expression pedal, a MIDI controller CV or an envelope to TOUCHE through P1. With 100 % depth, each volt changes TOUCHE by a tenth of its range. Set the TOUCHE knob to zero and use a 0 to 10 V signal to control the loudness from silence to full level, or set the knob to the centre and use a −5 to +5 V signal. The mark beside the expression key on the screen indicates the resulting value.
 - **Articulate with TOUCHE, as the original player did.** TOUCHE affects notes while they are held. In Legato mode, hold a note, lower TOUCHE to silence, move to the next note and raise TOUCHE again. The sound resumes at the new pitch without a new attack. If the slide completes while the note is silent, it will not be audible. Brief reductions in TOUCHE between notes provide separation without interrupting the pitch slide.
 - **Play slides in Legato mode.** Overlap the key presses to slide between notes without a new attack. Release each key before pressing the next to start a new note. With a long RELEASE setting, the pitch still slides from the previous note if that note has not finished fading out. Use Mono mode if you want each slide to begin with a new SNAP accent.
 - **Drag across the keyboard for a glissando.** Hold the mouse button on Nori's keyboard and drag across the keys. The pitch slides between keys in every play mode. With SWOOP at zero, the pitch changes at a constant rate, producing a uniform pitch transition when you drag quickly across several keys.

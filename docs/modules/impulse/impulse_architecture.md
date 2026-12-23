@@ -40,7 +40,7 @@ The module creates only one instance of each excitation source, shared across al
 
 Polyphony is dynamic, determined by the V/Oct input channel count. The output channel count automatically matches the input.
 
-The CV architecture is split: most parameters (damping, decay, bleed, bytebeat controls) use CV channel 0 and apply the same modulation to all voices. Each voice gets its own pitch from its corresponding V/Oct channel and has its own trigger detector. This provides independent triggering per voice while keeping synthesis parameter control unified. The alternative—per-voice CV for every parameter—would require many more inputs and would be harder to patch.
+Most parameters (damping, decay, bleed, bytebeat controls) use CV channel 0 and apply the same modulation to all voices. For the injection amount, each voice reads its own CV channel. Each voice gets its own pitch from its corresponding V/Oct channel and has its own trigger detector. This allows each voice to be triggered independently while sharing control of the synthesis parameters. Using per-voice CV for every parameter would require many more inputs and would be harder to patch.
 
 ## Process Loop
 
@@ -54,7 +54,7 @@ Each audio frame follows this flow:
    - Check trigger input via Schmitt trigger
    - On trigger: call `voice.exciteString()` with selected excitation source
    - Every sample: call `voice.process()` to generate audio
-4. If in continuous bytebeat mode, increment the global time counter
+4. Increment the global time counter
 
 ## Implementation Choices
 
@@ -77,11 +77,12 @@ An optional rate sync feature links the injection rate to the fundamental pitch.
 The module serializes these settings to JSON:
 - Active source mode
 - Rate sync enabled state
-- Current continuous bytebeat sequence position
+- Delayed pitch sampling flag
+- Continuous offset modulation flag
 - Comb delay clear-on-trigger flag
 - Selected max rate option
 
-The continuous time counter is saved to preserve patch textures across reloads, though this means patches may sound slightly different depending on where in the bytebeat sequence they were saved.
+The continuous time counter is not saved. It starts at zero each time the patch is loaded.
 
 ## File Organization
 
@@ -95,8 +96,10 @@ src/Impulse/
 ├── CombDelay.hpp                    # Comb filter
 ├── SafeMath.hpp                     # Safe div/mod utilities
 ├── ImpulseComponents.hpp            # UI components
-├── ImpulseWidget.hpp                # UI layout
-├── ImpulseEquationReadoutWidget.hpp # Equation display
+├── ImpulseWidget.hpp                # Module widget and context menu
+├── ImpulseLayout.hpp                # Positions of the panel's parts
+├── ImpulsePanelArt.hpp              # Panel drawing
+├── ImpulseLcd.hpp                   # Equation display
 └── excitation/
     ├── ExcitationSource.hpp         # Virtual base class
     ├── NoiseExcitation.hpp          # White noise implementation

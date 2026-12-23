@@ -2,7 +2,7 @@
 
 ![The Chorus Poly engine](../images/engine_chorus_poly.jpg)
 
-Chorus Poly is a polyphonic analog-style synthesizer voice modelled on the classic polyphonic synthesizers of the 1980s. Each note has one oscillator with a sawtooth, a pulse wave and a sub-oscillator, a resonant low-pass filter, and one envelope. All notes share one LFO, a high-pass filter and a stereo chorus. Chorus Poly is designed for synth strings, pads, polyphonic brass, chord stabs and pulse basses.
+Chorus Poly is a polyphonic analog-style synthesizer voice modelled on the classic polyphonic synthesizers of the 1980s. Each note has one oscillator with a sawtooth, a pulse wave and a sub-oscillator, a resonant low-pass filter, and two envelopes. Up to four oscillators per note can be stacked in unison or as a chord. All notes share one LFO, a high-pass filter and a stereo chorus. Chorus Poly is designed for synth strings, pads, polyphonic brass, chord stabs and pulse basses.
 
 ## How it makes sound
 
@@ -11,20 +11,25 @@ Chorus Poly uses subtractive synthesis. An oscillator produces waveforms contain
 - **The DCO.** DCO stands for digitally controlled oscillator. The classic polyphonic synthesizers used this design to keep every voice in tune. Chorus Poly's oscillator produces three synchronized waveforms simultaneously. The **sawtooth** can be switched on or off. The **pulse wave** can be switched on or off, and its width can be set manually or modulated. The **sub-oscillator** produces a square wave one octave below the played note and has its own level control. A shared **noise** generator can also be mixed with these waveforms. The pulse wave and sawtooth are phase-aligned so that their combined signal sounds fuller and has a higher level than either waveform alone. The oscillators run continuously without restarting their waveforms when a new note is played. They do not drift or detune relative to each other, so the voices remain exactly in tune.
 - **The VCF** is a 24 dB per octave resonant low-pass filter. This figure indicates the rate at which the filter attenuates frequencies above the cutoff. The cutoff is modulated by the envelope, the LFO, the pitch of the played note and its velocity. At high resonance settings, the filter produces its own tone.
 - **The VCA** is an amplifier controlled by either the envelope or the key's gate (on while the key is held and off when it is released).
-- **One envelope** (ADSR) is provided per note. It controls the filter, the amplifier (when the VCA follows the envelope) and, optionally, the pulse width.
+- **Two envelopes** (ADSR) are provided per note. The first controls the filter, the amplifier (when the VCA follows the envelope) and, optionally, the pulse width. The second, ENV 2, can control the amplifier separately.
 
-Each voice is mono. After the voices are summed, the signal passes through a **high-pass filter** with fixed settings, the **LEVEL** control and a **stereo chorus**. The chorus mixes the signal with slightly delayed copies whose delay times vary continuously, increasing the perceived width of the sound and adding subtle modulation. The chorus produces the stereo signal. With the chorus off, both outputs carry the same mono signal.
+Each voice is mono. After the voices are summed, the signal passes through a **high-pass filter** with fixed settings, the **LEVEL** control and a **stereo chorus**. The chorus mixes the signal with slightly delayed copies whose delay times vary continuously, increasing the perceived width of the sound and adding subtle modulation. The chorus produces the stereo signal. An **echo** and a **reverb** follow the chorus. With the chorus, echo and reverb off, both outputs carry the same mono signal.
 
 Chorus Poly plays up to 6 notes at once.
 
 ## The screen
 
-All engine controls are visible on the screen without scrolling. The controls are arranged in two rows, each divided into four sections with heading bars:
+The screen is divided into sections, each with a heading bar. From top to bottom, the rows are:
 
-- Top row: **LFO**, **DCO**, **HPF** and **PLAY**
-- Bottom row: **VCF**, **VCA**, **ENV** and **CHORUS**
+- **SIGNAL**
+- **LFO** and **DCO**
+- **STACK**, **BEND**, **HPF** and **VCF**
+- **ENV**, **VCA** and **ENV 2**
+- **PLAY**, **CHORUS**, **ECHO** and **ROOM**
 
-Most controls are vertical **faders**. Controls that select fixed settings are small **knobs** with one tick mark for each setting. The current setting is displayed below the knob, for example **8'** under RANGE or **MAN** under the PWM MODE knob. Turn these knobs as you would any other knob. The pointer moves between the fixed positions. The **HPF** fader is an exception, with five fixed positions and no text below it. The **GLIDE** and **VEL** knobs in PLAY are also exceptions, as they are continuous controls.
+Use the scroll bar at the right edge of the screen to access the lower rows.
+
+Most controls are vertical **faders**. Controls that select fixed settings are small **knobs** with one tick mark for each setting. The current setting is displayed below the knob, for example **8'** under RANGE or **MAN** under the PWM MODE knob. Turn these knobs as you would any other knob. The pointer moves between the fixed positions. The **HPF** fader is an exception, with five fixed positions and no text below it. The **GLIDE**, **VEL**, **BEND** and bend **TIME** knobs are also exceptions, as they are continuous controls.
 
 The two waveform switches in the DCO section have no text labels. Instead, each knob has a small illustration of its respective waveform, either a pulse wave or a sawtooth, above it.
 
@@ -40,7 +45,18 @@ Hover over a control to see its name and exact value in the title line. The titl
 
 ### On the routing screen
 
-On the routing screen, the controls are grouped under the tabs LFO, DCO, HPF, VCF, VCA, ENV, CHORUS and PLAY, and are listed by their full names. Cutoff responds to P1/P2 at 1 V per octave. Sub, Noise, Level and Sustain are unipolar (0 V to 10 V). The other continuous controls are bipolar. Chorus Poly has no trigger functions.
+On the routing screen, the controls are grouped under the tabs LFO, DCO, HPF, VCF, VCA, ENV, CHORUS, PLAY, STACK, ENV 2, BEND and SPACE, and are listed by their full names. SPACE contains the echo and the reverb. Cutoff responds to P1/P2 at 1 V per octave. Sub, Noise, Level, Sustain, Detune, Sustain 2, Echo, Echo repeats and Room are unipolar (0 V to 10 V). The other continuous controls are bipolar. Chorus Poly has no trigger functions.
+
+## SIGNAL
+
+SIGNAL displays the audio signal at different stages of synthesis and processing. It contains no controls.
+
+| Display | What it shows |
+|---|---|
+| **DCO** | Displays two cycles of the oscillator's waveform, including changes in pulse width. The other oscillators of the stack are shown as paler lines. The heading shows the selected stack, for example **DCO MINOR 7**. |
+| **VCF** | Displays the combined response of the low-pass and high-pass filters. The heading shows the current cutoff frequency. While a note is sounding, the curve moves with the envelope and the LFO. The dashed curve shows the response when the envelope is at its maximum level. |
+| **ENV** | Displays the envelopes. The heading shows which ones control the sound, for example **ENV + ENV 2**. The solid line represents the loudness, and the dashed line represents the envelope that controls the filter. The dotted vertical line marks the release of the key. The two columns to the right show the current levels. |
+| **CHORUS** | Displays the varying delay times of the chorus for the left (L) and right (R) outputs. The heading shows the selected mode. |
 
 ## LFO
 
@@ -60,13 +76,36 @@ The delay restarts only when a note begins while no other key is held. If you pl
 | **RANGE** (text below shows **16'**, **8'** or **4'**) | Sets the octave of the oscillator. At 8', the oscillator produces the pitch of the played note. At 16', it plays one octave lower, and at 4', one octave higher. The settings in feet refer to organ pipe lengths. Halving the pipe length raises the pitch by one octave. |
 | **LFO** (full name Pitch LFO) | Sets the depth of pitch modulation from the LFO, which produces vibrato. The readout shows the pitch deviation in cents in each direction, up to 240 cents (about two semitones) at the top. The fader allows finer adjustments near the bottom for setting small amounts of vibrato. The centre position corresponds to 60 cents. At zero, there is no vibrato. |
 | **PWM** | Sets the pulse width, from 50 % to 95 %. A 50 % pulse produces a square wave with a hollow tone. Wider settings produce a thinner, more nasal tone. The function of the fader depends on the adjacent MODE knob. In MAN mode, it sets the width directly. In LFO and ENV modes, it sets the maximum width reached during modulation. This control affects only the pulse wave. |
-| **MODE** (full name PWM mode; text below shows **LFO**, **MAN** or **ENV**) | Selects the pulse-width modulation source. **LFO** varies the width between 50 % and the PWM setting according to the LFO waveform. This pulse-width modulation (PWM) produces a varying, chorus-like tone commonly used in string and pad sounds. **MAN** (manual) uses the PWM fader setting as a fixed width. **ENV** increases the width from 50 % towards the PWM setting as the envelope rises and decreases it as the envelope falls. In LFO and ENV modes, a PWM setting at the bottom (50 %) produces no modulation. |
+| **MODE** (full name PWM mode; text below shows **LFO**, **MAN**, **ENV** or **FREE**) | Selects the pulse-width modulation source. **LFO** varies the width between 50 % and the PWM setting according to the LFO waveform. This pulse-width modulation (PWM) produces a varying, chorus-like tone commonly used in string and pad sounds. **MAN** (manual) uses the PWM fader setting as a fixed width. **ENV** increases the width from 50 % towards the PWM setting as the envelope rises and decreases it as the envelope falls. In LFO and ENV modes, a PWM setting at the bottom (50 %) produces no modulation. **FREE** gives each note its own modulation at the rate set by SPEED, so the pulse widths of the notes in a chord change independently. |
+| **SPEED** (full name PWM speed) | Sets the rate of pulse-width modulation in FREE mode, from 0.05 Hz to 10 Hz. It has no effect in the other modes. |
 | **Pulse switch** (drawn as a pulse wave; text below shows **OFF** or **ON**) | Turns the pulse wave on or off. |
 | **Sawtooth switch** (drawn as a sawtooth; text below shows **OFF** or **ON**) | Turns the sawtooth wave on or off. The sawtooth has a bright, buzzy tone and contains every harmonic. |
 | **SUB** | Sets the level of the sub-oscillator, a square wave one octave below the oscillator. At full level, its peak level is the same as that of the sawtooth. It increases the low-frequency content of bass and chord sounds. |
 | **NOISE** | Sets the level of white noise. One noise generator is shared by all voices. Its highest frequencies are attenuated by a fixed filter at 5 kHz. The noise passes through each note's filter and amplifier, so it is affected by the envelope and filter cutoff in the same way as the oscillator waveforms. |
 
 The pulse wave, sawtooth, sub-oscillator and noise are mixed before entering the filter. If both switches are off and SUB and NOISE are at zero, the engine is silent. When a waveform is switched on or off while notes are playing, its level changes gradually over a short period to prevent clicks. When all three waveforms are at full level, the filter's input slightly compresses the peaks of the combined signal, as in the original circuits. One or two waveforms pass through almost unchanged.
+
+## STACK
+
+Each note has four oscillators that use the same waveform settings. STACK determines their pitches. The sub-oscillator and noise are not stacked.
+
+| Control | What it does |
+|---|---|
+| **Stack key** (full name Stack) | Displays the selected stack. Click to open the list: **Unison**, **Octave**, **Fifth**, **Major**, **Minor**, **Sus 4**, **Minor 7**, **Major 7** and **Minor 9**. Apart from Unison, each option plays an interval or a chord from a single key. The small keyboard below shows the notes that sound when you play C. |
+| **DETUNE** | Sets the pitch differences between the stacked oscillators, up to 40 cents. In Unison, DETUNE also enables the three additional oscillators. At zero, Unison uses only one oscillator. With intervals and chords of up to three notes, it adds a second, slightly detuned oscillator to one or more of the notes. |
+
+Stacking does not change the overall level significantly.
+
+## BEND
+
+BEND changes the pitch at the beginning of each note. The pitch starts above or below the note's normal pitch and gradually returns to it.
+
+| Control | What it does |
+|---|---|
+| **BEND** | Sets the initial pitch offset, up to 24 semitones above or below the note's normal pitch. At the centre, it is off. The knob provides finer control near the centre. |
+| **TIME** (full name Bend time) | Sets how long the pitch takes to reach the note's normal pitch, from 5 ms to 5 seconds. |
+
+In Legato play mode, the bend does not restart when you play a note while holding another key.
 
 ## HPF
 
@@ -103,12 +142,12 @@ The VCA (voltage-controlled amplifier) controls the loudness of each note.
 
 | Control | What it does |
 |---|---|
-| **MODE** (full name VCA mode; text below shows **ENV** or **GATE**) | Selects how the loudness is controlled. **ENV** controls the loudness using the envelope. **GATE** controls the loudness according to whether the key is held. The note reaches full level within about 3 ms of the key being pressed, remains at full level while the key is held, and stops about 6 ms after the key is released. In GATE mode, the envelope still controls the filter (and the pulse width in the ENV mode of PWM). For example, this allows an organ or bass sound to have a plucked filter response while maintaining a constant level. In GATE mode, the release time R has no effect on the loudness. Changing MODE while notes are sounding crossfades between the two modes. |
+| **MODE** (full name VCA mode; text below shows **ENV**, **GATE** or **ENV 2**) | Selects how the loudness is controlled. **ENV** controls the loudness using the envelope. **GATE** controls the loudness according to whether the key is held. The note reaches full level within about 3 ms of the key being pressed, remains at full level while the key is held, and stops about 6 ms after the key is released. In GATE mode, the envelope still controls the filter (and the pulse width in the ENV mode of PWM). For example, this allows an organ or bass sound to have a plucked filter response while maintaining a constant level. In GATE mode, the release time R has no effect on the loudness. Changing MODE while notes are sounding crossfades between the two modes. **ENV 2** controls the loudness using the second envelope, so the filter and the loudness can change at different rates. |
 | **LEVEL** | Sets the output level before the chorus. At 100 %, a single sawtooth note through a fully open filter has a peak level of about 4 V. Chords generally require a much lower setting to avoid activating Nori's output limiter. |
 
 ## ENV
 
-Chorus Poly has one envelope per note. It controls the filter (through ENV in the VCF section), the amplifier (when the VCA MODE is ENV) and the pulse width (when the PWM MODE is ENV).
+The first envelope controls the filter (through ENV in the VCF section), the amplifier (when the VCA MODE is ENV) and the pulse width (when the PWM MODE is ENV).
 
 | Control | What it does |
 |---|---|
@@ -119,6 +158,10 @@ Chorus Poly has one envelope per note. It controls the filter (through ENV in th
 
 During decay and release, the envelope level decreases quickly at first and more slowly towards the end, as with analog synthesizer envelopes. The faders provide finer adjustment of short times near the bottom of their range. The centre position of A is about 57 ms, and the centre position of D and R is about 200 ms.
 
+## ENV 2
+
+ENV 2 is a second envelope. Its **A**, **D**, **S** and **R** faders (full names Attack 2, Decay 2, Sustain 2 and Release 2) have the same ranges as those of ENV. It controls the loudness when the VCA MODE is **ENV 2**. In the other modes, it has no effect.
+
 ## CHORUS
 
 | Control | What it does |
@@ -127,12 +170,29 @@ During decay and release, the envelope level decreases quickly at first and more
 
 Modes I, II and I+II mix the direct and delayed signals in equal proportions without noticeably increasing the overall level. Frequencies above about 10 kHz are attenuated in the delayed signal. Changing MODE while playing fades the delayed signal out and back in over a few milliseconds to prevent clicks.
 
+## ECHO
+
+| Control | What it does |
+|---|---|
+| **ECHO** | Sets the level of the echoes. The echoes alternate between the left and right, and each repeat contains less high- and low-frequency content than the one before. At zero, the echo is off. |
+| **TIME** (full name Echo time) | Sets the time between echoes, from 40 ms to 1 second. |
+| **REPEATS** (full name Echo repeats) | Sets how long the echoes continue. |
+
+## ROOM
+
+| Control | What it does |
+|---|---|
+| **ROOM** | Sets the level of the reverb. At zero, the reverb is off. |
+| **SIZE** (full name Room size) | Sets both the size of the simulated space and the reverb decay time, from 0.6 to 7.2 seconds. |
+
 ## Tips
 
 - **Start with the waves, the filter and the chorus.** Select the sawtooth, the pulse or both. Adjust FREQ, RES and ENV, then select a chorus mode. These controls have the greatest effect on the sound.
 - **For a string or pad sound,** turn the sawtooth on and set KYBD near 100 %. Set A and R to a few hundred milliseconds or more, and select chorus I, II or ENSEMBLE. Compare the chorus modes using the same chord, as each mode produces a considerably different sound.
 - **For pulse-width modulation,** turn the pulse wave on, set the PWM MODE to **LFO**, raise PWM, and set RATE to a fairly slow rate. PWM sets the maximum pulse width during modulation. At the bottom of the fader, there is no modulation. Combining the pulse with the sawtooth produces a fuller sound.
 - **For a brass sound,** set FREQ low and raise ENV above the centre. Use a short to moderate A, a moderate D and a sustain level below the maximum. This makes the cutoff increase during the attack and then decrease to the sustain level, so each note is initially brighter. With the pulse wave on, setting the PWM MODE to ENV also changes the pulse width according to the envelope controlling the filter.
+- **For one-finger chords,** select a chord in STACK and play single notes. Use ECHO for a dub-style chord sound.
+- **For a wide lead or brass sound,** select Unison and increase DETUNE slightly.
 - **For a bass,** set RANGE to 16', raise SUB, and try the HPF's Bass boost position. For a plucked bass with a constant level, set the VCA MODE to GATE, set S low and D short, and raise ENV. The filter cutoff decreases after each attack while the output level remains constant for as long as the key is held.
 - **For delayed vibrato,** raise the DCO section's LFO slightly and raise DELAY. The vibrato gradually increases after the note starts. Play legato to maintain the vibrato between notes.
 - **For a filter sweep across a chord,** raise the VCF section's LFO and set a slow RATE. All notes receive the same filter modulation because they share one LFO.

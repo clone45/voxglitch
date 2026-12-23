@@ -24,13 +24,13 @@ PatchSeq also has something special: a randomize button. Click it, and the modul
 
 ## Groovebox Advanced: A Library of Sounds
 
-Groovebox Advanced thinks about things differently. Instead of locking each step to its own sound, you build a collection of sounds—a library—and then decide which sounds play on which steps.
+Groovebox Advanced lets you assign sounds to up to 16 tracks, with one sound per track, rather than assigning a separate sound to each step. You then select which sounds play on each step.
 
-Let's say you create a nice kick drum sound. In PatchSeq, that kick would live on one specific step. In Groovebox Advanced, that kick lives in your library, and you can assign it to as many steps as you want. Put it on steps 1, 5, 9, and 13, and now you have a four-on-the-floor pattern using just one sound that you designed once.
+For example, if you create a kick drum sound in PatchSeq, it is assigned to one specific step. In Groovebox Advanced, the kick drum sound is assigned to its own track and can be used on as many steps as you want. Assigning it to steps 1, 5, 9, and 13 creates a four-on-the-floor pattern without having to recreate the sound for each step.
 
 This gets even more interesting because Groovebox Advanced lets you layer sounds. You can put your kick drum and a bass sound on the same step, and they'll both play together when the sequencer gets there. Build up a snare, a hi-hat, a chord stab—assign them to steps in whatever combination you like, and you're arranging a groove.
 
-Groovebox Advanced also gives you 32 steps instead of 16, so you have more room for longer phrases and patterns.
+Groovebox Advanced also provides 64 steps instead of 16, allowing for longer phrases and patterns.
 
 ## So Which One Should You Choose?
 

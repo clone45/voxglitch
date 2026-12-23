@@ -24,7 +24,7 @@ None.
 
 ### Signal Flow
 
-GAResample is a write-only module with no audio outputs. It receives a stereo audio signal on its L and R inputs and records it into a shared buffer that is also accessible by GAReplay modules in the same patch. The buffer is allocated and managed by the GAProcessor, which passes shared pointers to all GAResample and GAReplay DSP instances.
+GAResample is a write-only module with no audio outputs. It receives a stereo audio signal on its L and R inputs and records it into a shared buffer that is also accessible by GAReplay modules in all patches. GAResample only records in the Effects patch (the Global FX tab) and in the Sequencer Control patch. It does nothing in a track's patch. The buffer is allocated and managed by the GAProcessor, which passes shared pointers to all GAResample and GAReplay DSP instances.
 
 ### Recording Behavior
 

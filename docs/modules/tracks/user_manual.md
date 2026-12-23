@@ -4,7 +4,7 @@
 
 ![Tracks Overview](./images/tracks_overview.jpg)
 
-Tracks is a multi-track audio arranger for VCV Rack. It works like a simplified DAW timeline inside a single module — drag and drop audio files onto tracks, arrange clips on a timeline, and play them back with per-track volume, pan, and mute controls.
+Tracks is a multi-track audio arranger for VCV Rack. It provides a simplified DAW timeline within a single module. You can drag and drop audio files onto tracks, arrange clips on the timeline, and play them back. Each track has its own outputs and can be muted.
 
 Tracks supports up to 6 audio tracks with stereo output per track, plus a stereo master output. It includes time-stretching, warp markers, clip envelopes, reverse playback, undo/redo, and a BPM-synced grid.
 
@@ -15,7 +15,7 @@ Tracks supports up to 6 audio tracks with stereo output per track, plus a stereo
 1. Add Tracks to your VCV Rack patch
 2. Drag an audio file (WAV, AIFF, MP3) from your computer onto the module's display.  Or, right click on a track and select "Add Sample".
 3. Press the **Play** button or hit **Spacebar**
-4. Connect **Left** and **Right** master outputs to your audio interface
+4. Connect the left and right **MIX** outputs to your audio interface
 
 Audio plays back immediately. Drag additional files onto different tracks to build an arrangement.
 
@@ -35,11 +35,12 @@ These are also covered later in this manual.
 
 The main display is a horizontal timeline with up to 6 tracks stacked vertically. Each track is a horizontal lane where audio clips live.
 
-- **Click and drag** on an empty area to pan the timeline left/right
-- **Scroll wheel** to zoom in and out horizontally
-- **Ctrl + click and drag** to pan freely
+- **Ctrl + click and drag** to pan the timeline left or right
+- **Scroll wheel** to zoom in and out horizontally. This works when Rack's own zoom is at about 100% or higher. When Rack is zoomed out further, the scroll wheel scrolls the rack instead.
 
-Below the last track is a **pan strip** — a narrow bar with grip dots. Click and drag the pan strip to scroll the timeline horizontally. This is an alternative to click-dragging on empty canvas space.
+Clicking and dragging on an empty area without Ctrl selects clips (see [Selecting Clips](#selecting-clips)).
+
+Below the last track is a narrow bar with grip dots called the **pan strip**. Click and drag the pan strip to scroll the timeline horizontally. This is an alternative to Ctrl + click and drag.
 
 On the left side of the pan strip is a **rewind button** (|◀). Click it to jump the cursor and scroll position back to the beginning of the timeline.
 
@@ -47,11 +48,11 @@ On the left side of the pan strip is a **rewind button** (|◀). Click it to jum
 
 ### The Playhead
 
-The playhead is a red vertical line that shows the current playback position. During playback, audio is read from whatever clips the playhead crosses.
+The playhead is a thick vertical line that shows the current playback position. During playback, audio is read from the clips at the current playhead position.
 
 ### The Cursor
 
-Click on the timeline ruler (the bar at the top) to position the cursor. The cursor determines where playback starts when you press Play. It appears as a distinct marker on the ruler.  It's also used to determine when to split a clip when using the clip feature available in the clip's context menu.
+Click on the timeline ruler (the bar at the top) to position the cursor. The cursor determines where playback starts when you press Play. It appears as a small triangle on the ruler with a thin vertical line below it. It also determines where a clip is split when using the split option in the clip's context menu.
 
 **Double-click** the ruler to move the playhead to the cursor position. This is useful for repositioning the playhead without stopping and restarting playback.
 
@@ -67,17 +68,17 @@ Right-click on an empty area of a track and select **Add Sample** to open a file
 
 ### Clip Display
 
-Each clip shows its waveform. The clip's horizontal width represents its duration on the timeline. Selected clips are highlighted with a distinct border.
+Each clip shows its waveform, with the name of the audio file in the upper-left corner. The width of the clip represents its duration on the timeline. Selected clips are displayed with a dark background and a light waveform.
 
 ## Selecting Clips
 
 - **Click** a clip to select it (deselects all others)
-- **Shift + click** to add a clip to the selection
+- **Shift + click** to add a clip to the selection, or to remove a selected clip from it
 - **Marquee select**: Click and drag on an empty area to draw a selection rectangle. All clips within the rectangle are selected.
 
 ## Moving Clips
 
-Click and drag a selected clip to move it along the timeline. You can move clips between tracks by dragging vertically. If multiple clips are selected, they all move together, preserving their relative positions.
+Click and drag a selected clip to move it along the timeline. You can move clips between tracks by dragging vertically. If multiple clips are selected, they all move together along the timeline, preserving their relative positions. Only the clip that you drag changes tracks.
 
 ## Clip Operations
 
@@ -86,7 +87,7 @@ Right-click a clip for the context menu, or use keyboard shortcuts:
 ### Copy and Paste
 
 - **Ctrl + C**: Copy selected clips
-- **Ctrl + V**: Paste clips at the cursor position
+- **Ctrl + V**: Paste the copied clips. The pasted clips are placed on the same tracks as the originals, directly after the end of the last copied clip. If you paste again, the new clips are placed after the ones you pasted before.
 
 Copy and Paste are also available from the right-click clip context menu.
 
@@ -94,7 +95,7 @@ Copy and Paste are also available from the right-click clip context menu.
 
 - **Delete** or **Backspace**: Remove selected clips
 
-Also available from the right-click clip context menu.
+**Delete** is also available from the right-click clip context menu. The menu item removes only the clip that you right-clicked.
 
 ### Reverse
 
@@ -102,7 +103,11 @@ Right-click a clip and select **Reverse** to toggle reverse playback. A checkmar
 
 ### Split
 
-Position the cursor within a clip, then press **S** or right-click the clip and select **Split at Cursor**. The clip is divided into two independent clips at the cursor position. The Split option is grayed out if the cursor is not within the clip.
+Position the cursor within a clip. Then select the clip and press **S**, or right-click the clip and select **Split at Cursor**. The clip is divided into two independent clips at the cursor position. The Split option is grayed out if the cursor is not within the clip.
+
+### Trim and Expand
+
+Hover over the left or right edge of a clip and hold **Shift**. The handles at both edges of the clip change into brackets. Shift + click and drag an edge to trim the clip. Drag outward to restore audio that was trimmed. Trimming does not change the speed of the audio. The clip cannot be made longer than the audio in the file.
 
 ### Join
 
@@ -138,7 +143,7 @@ Each clip has an amplitude envelope that controls its volume over time. This is 
 2. Open the **Edit Mode** submenu
 3. Select **Envelope**
 
-The clip enters envelope editing mode, displaying an orange overlay where you can shape the volume curve.
+The clip enters envelope editing mode. Its background becomes darker and its waveform becomes lighter. The volume curve appears over the waveform after you add the first point. The thin horizontal line across the middle of the clip indicates the normal volume. Points above this line increase the volume, up to twice the normal level at the top of the clip.
 
 ### Editing Points
 
@@ -168,7 +173,7 @@ Warp markers let you rearrange the internal timing of a clip without changing it
 2. Open the **Edit Mode** submenu
 3. Select **Warp**
 
-The clip enters warp editing mode with a teal/cyan overlay.
+The clip enters warp editing mode. Its background becomes darker and its waveform becomes lighter.
 
 ### Adding Markers
 
@@ -185,7 +190,7 @@ When you release the mouse, the clip is re-stretched in the background using the
 
 ### Removing Markers
 
-Right-click near a marker to remove it.
+Markers cannot be removed one at a time. To remove all of them, clear the markers as described below.
 
 ### Clearing All Markers
 
@@ -212,7 +217,9 @@ Clips can be time-stretched to change their duration without changing pitch. Thi
 
 Hover over the left or right edge of a clip until the cursor changes to a stretch handle. Click and drag to stretch or compress the clip.
 
-The stretch ratio is displayed while dragging. A ratio of 2.0 means the clip plays at half speed (twice as long). A ratio of 0.5 means double speed (half as long).
+A clip that is stretched to twice its length plays at half speed. A clip that is compressed to half its length plays at double speed. A clip cannot be compressed to less than a quarter of its original length.
+
+If you hold **Shift** while you drag an edge, the clip is trimmed instead of stretched (see [Trim and Expand](#trim-and-expand)).
 
 ### Stretch Algorithms
 
@@ -234,15 +241,15 @@ The selected algorithm applies to all new stretch operations. Existing stretched
 
 ### Master Output
 
-The **Left** and **Right** jacks at the bottom of the module output the summed stereo mix of all tracks.
+The two **MIX** jacks at the bottom right of the module (left and right) output the summed stereo mix of all tracks.
 
 ### Per-Track Outputs
 
-Each of the 6 tracks has its own dedicated stereo output pair (Left/Right) on the right side of the module. Use these to route individual tracks to an external mixer such as MindMeld MixMaster for volume, panning, effects sends, and other mixing tasks.
+Each of the 6 tracks has its own stereo output pair (Left/Right) on the right side of the module. Each pair is aligned with its track on the timeline. Use these outputs to route individual tracks to an external mixer such as MindMeld MixMaster for volume, panning, effects sends, and other mixing tasks.
 
 ### Mute
 
-Right-click an empty area of a track and toggle **Mute** from the context menu to silence that track. Muted tracks appear with a tinted background on the timeline.
+Right-click an empty area of a track and toggle **Mute** from the context menu to silence that track. Muted tracks appear with a darker background on the timeline, and "(muted)" is added to the track label.
 
 Each track displays a label ("Track 1", "Track 2", etc.) in the upper-left corner of its lane.
 
@@ -253,6 +260,15 @@ Each track displays a label ("Track 1", "Track 2", etc.) in the upper-left corne
 
 - **Play button** on the panel or **Spacebar**: Start/stop playback
 - **Reset button** on the panel: Return to the beginning
+
+### Counter
+
+The small screen at the bottom of the module shows the state of the transport:
+
+- A triangle during playback, or a square when playback is stopped
+- The position of the playhead in minutes, seconds, and hundredths of a second
+- The BPM and the time signature
+- **LOOP**, **GRID**, and **SNAP**. These are dark when **Loop Playback**, **Show Grid**, and **Snap to Grid** are enabled in the context menu, respectively, and faint when they are not.
 
 ### Playback Modes
 
@@ -266,7 +282,7 @@ Right-click the module and open the **Playback** submenu to configure how the sp
 | Play / Stop | Spacebar plays from the cursor position, stops in place |
 | Play / Stop (Return) | Spacebar plays from cursor, stops and returns to the cursor |
 
-**Play Button Behavior:**
+**Play Button:**
 
 - **Play from Cursor**: Playback starts at the cursor position
 - **Play from Playhead**: Playback resumes from the current playhead position
@@ -284,21 +300,26 @@ When enabled, playback loops back to the beginning when it reaches the end of th
 ## CV Control
 
 - **Play input**: A gate or trigger signal to start/stop playback
-- **Reset input**: A trigger signal to reset the playhead to the beginning
+- **Reset input**: A trigger signal to reset the playhead and the cursor to the beginning
+
+Right-click the module and open the **PLAY Input** submenu to choose how the Play input works:
+
+- **Gate**: Tracks plays while the input is high. This is the default.
+- **Trigger**: Each trigger starts or stops playback.
 
 ### Location Output
 
-The **Location** output is a polyphonic output with 12 channels carrying various playback signals:
+The **POSITION** output is a polyphonic output with 12 channels carrying various playback signals. All channels are at 0V while playback is stopped.
 
 | Channel | Signal | Description |
 |---------|--------|-------------|
 | 1 | Phasor | 0-10V ramp representing playhead position across the full timeline |
-| 2 | Seconds | Playhead position in seconds |
+| 2 | Seconds | Playhead position in seconds (1V per second) |
 | 3 | 1/8 Clock | Trigger pulse on every 8th note |
 | 4 | 1/16 Clock | Trigger pulse on every 16th note |
 | 5 | 1/32 Clock | Trigger pulse on every 32nd note |
 | 6 | EOS | End-of-sequence trigger (fires when playback reaches the end) |
-| 7-12 | Track Envelopes | Per-track envelope output (0-10V) for tracks 1-6 |
+| 7-12 | Track Envelopes | Per-track envelope output for tracks 1-6. The output is 10V at normal volume, up to 20V at the top of the envelope, and 0V where the track has no clip. |
 
 The clock outputs (channels 3-5) are derived from the BPM setting. The track envelope outputs reflect the current amplitude envelope value at the playhead position for each track, making them useful for sidechain-style ducking or envelope following.
 
@@ -313,13 +334,13 @@ The BPM grid is an arrangement tool — it draws visual gridlines on the timelin
 
 This is different from a traditional DAW where BPM drives the transport. In Tracks, audio clips contain real audio at their original sample rate, and the playhead simply reads through them in real time. The BPM grid is a visual overlay that helps you align clips to a musical tempo.
 
-For example, if your clips were recorded at 120 BPM, set the grid to 120 BPM and the gridlines will align with the beats in your audio. If you then change the grid to 140 BPM, the gridlines move but your audio plays back at the same speed — the clips themselves haven't changed. To actually change the tempo of a clip, use time-stretching (see Chapter 3).
+For example, if your clips were recorded at 120 BPM, set the grid to 120 BPM to align the grid lines with the beats in your audio. Changing the grid to 140 BPM adjusts the grid lines without changing the clips or their playback speed. To change the tempo of a clip, use time-stretching (see Chapter 4).
 
 The **Quantize to Grid** clip operation (right-click a clip) combines both: it snaps the clip's position to the nearest beat and time-stretches the clip so its length matches the grid. This is how you conform clips to a new tempo.
 
 ### Setting the BPM
 
-Right-click the module and enter a BPM value in the **BPM** text field (accepts values from 20 to 999). The grid lines will update to match.
+Right-click the module and enter a BPM value in the **BPM** text field (accepts values from 20 to 999). Press **Enter** to apply it. The grid lines will update to match.
 
 ### What the Grid Shows
 
@@ -334,7 +355,7 @@ As you zoom in, finer subdivisions become visible. As you zoom out, only bar lin
 ### Grid Options
 
 - **Show Grid**: Toggle grid line visibility
-- **Snap to Grid**: When enabled, clips snap to the nearest visible grid line when moved or placed
+- **Snap to Grid**: When enabled, clips snap to the nearest visible grid line when moved or placed. This works only while **Show Grid** is enabled.
 - **Snap to Clips**: When enabled, clips also snap to the start and end edges of other clips on any track.  If snap to clip is disabled, it's possible to overlap clips.  
 
 ### Time Signature
@@ -346,7 +367,7 @@ Right-click and open the **Time Signature** submenu to choose from 2/4, 3/4, 4/4
 
 ## Lock Editor
 
-Right-click and enable **Lock Editor** to prevent accidental edits. When locked, clips cannot be moved, added, deleted, or modified. Playback still works normally. This is useful during performance.
+Right-click and enable **Lock Editor** to prevent accidental edits. When locked, clips cannot be moved, added, deleted, or modified. The timeline cannot be panned or zoomed, and thin diagonal lines cover it. Playback continues to work normally. This is useful during performance.
 
 ## Declick
 
@@ -355,6 +376,14 @@ Right-click and open the **Declick** submenu to configure automatic fade-in/fade
 - **Enabled**: Toggle declicking on or off
 - **Fade Length**: Choose from Minimal (~0.7ms), Short (~1.5ms), Medium (~3ms), or Long (~6ms)
 - **Curve**: Choose Linear, Equal Power, or S-Curve fade shapes
+
+## Interpolation
+
+Right-click and open the **Interpolation** submenu to choose how Tracks calculates the audio when the sample rate of a file differs from the sample rate of VCV Rack.
+
+- **None (nearest)**: No interpolation
+- **Linear**: The default
+- **Hermite (best quality)**: Highest-quality interpolation
 
 ## Global vs. Per-Module Settings
 
@@ -370,26 +399,28 @@ These are stored inside the VCV Rack patch file and are independent for each Tra
 - Time Signature
 - Show Grid / Snap to Grid
 - Loop Playback
+- PLAY Input mode (Gate or Trigger)
 - Lock Editor
-- All clip data, track names, volume, pan, and mute states
+- All clip data and mute states
 
 ### Global Settings (shared across all instances)
 
 These are stored in the Voxglitch configuration file and apply to every Tracks module:
 
 - Spacebar Mode (Pause/Resume, Play/Stop, Play/Stop Return)
-- Play Button Behavior (Play from Cursor vs. Play from Playhead)
+- Play Button (Play from Cursor vs. Play from Playhead)
 - Return to Cursor on Stop
 - Chase Playhead
 - Snap to Clips
 - Time Stretch Algorithm
 - Declick settings (Enabled, Fade Length, Curve)
+- Interpolation
 
 The configuration file is located at:
 
-- **Windows**: `%LOCALAPPDATA%/Rack2/Voxglitch/settings.json`
-- **macOS**: `~/Library/Application Support/Rack2/Voxglitch/settings.json`
-- **Linux**: `~/.local/share/Rack2/Voxglitch/settings.json`
+- **Windows**: `%LOCALAPPDATA%/Rack2/Voxglitch.json`
+- **macOS**: `~/Library/Application Support/Rack2/Voxglitch.json`
+- **Linux**: `~/.local/share/Rack2/Voxglitch.json`
 
 You generally don't need to edit this file directly — all global settings are accessible through the right-click context menu.
 
@@ -405,6 +436,7 @@ Tracks supports VCV Rack's dark panel theme. The panel automatically switches wh
 | Ctrl + Z | Undo |
 | Ctrl + Shift + Z | Redo |
 | Ctrl + C | Copy selected clips |
-| Ctrl + V | Paste at cursor |
+| Ctrl + V | Paste after the copied clips |
 | S | Split selected clips at cursor |
 | Delete / Backspace | Delete selected clips (or delete envelope point while dragging) |
+| Shift + drag a clip edge | Trim or expand the clip |

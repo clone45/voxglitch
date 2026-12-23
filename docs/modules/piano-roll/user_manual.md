@@ -24,6 +24,16 @@ Piano Roll is an eight-track note sequencer with a full piano-roll editor. Draw 
    - New notes now land on track 2 and take its colour. Track 1 stays visible, dimmed.
    - Patch **V/O 2** and **GT 2** into a second voice.
 
+### Playback
+
+The three buttons at the left of the control bar control playback. They do not replace the clock: a pulse on **CLK** still moves the playhead, and the buttons decide whether it is listened to.
+
+- **Reset** (the bar and arrow) - Moves the playhead back to the start of the pattern. It does not start or stop anything, so it works both while playing and while stopped.
+- **Stop** (the square) - Stops playback and silences every track. The playhead stays where it is.
+- **Play** (the triangle) - Starts playback, or pauses it if it is already playing. It picks up from the playhead on the next clock pulse, and is lit green while playing.
+
+A new Piano Roll starts in play, so it runs as soon as you patch a clock. Whether it is playing is saved with the patch. All three buttons can be MIDI-mapped.
+
 ### Inputs
 
 - **CLK** - Clock input. One pulse = one sixteenth-note step. There is no clock division, so feed it sixteenths (a x16 clock ratio at four beats to the bar).
@@ -38,14 +48,16 @@ Piano Roll is an eight-track note sequencer with a full piano-roll editor. Draw 
 - **GT 1-8** - Gate output for each track, 10V while a note sounds. Polyphonic.
 - **VEL 1-8** - Velocity output for each track, 0-10V, matching Rack's MIDI-CV convention. Polyphonic, channel-for-channel with the pitch and gate. The level holds after the gate falls, so an envelope in its release stage still reads the velocity of the note that is releasing.
 
-Each track's channel count is derived from your pattern: it equals the largest number of notes sounding at once anywhere on that track. Downstream modules therefore see an honest channel count rather than a fixed sixteen. Back-to-back notes get a brief gate dip between them so an envelope re-triggers instead of hearing one long note.
+Each track's channel count is derived from your pattern: it equals the largest number of notes sounding at once anywhere on that track. While you are monitoring, the active track also gets a channel for each channel of **REC GT**. Downstream modules therefore see an honest channel count rather than a fixed sixteen. Back-to-back notes get a brief gate dip between them so an envelope re-triggers instead of hearing one long note.
 
 ### The Control Bar
 
+- **Reset / Stop / Play** - See Playback, above.
 - **Snap** - The editing grid: `1/16`, `1/8`, `1/4`, `1/2` or `Bar`. Governs painting, moving, resizing and pasting.
 - **Scale** - Locks editing to a key. Pick a root and a scale and any note you paint or drag lands on the nearest pitch in that scale - the gesture always succeeds, it just cannot produce a wrong note. Out-of-scale rows darken in the grid while the lock is on. Notes already in the pattern are never moved by it, and recording, pasting and MIDI import are deliberately exempt: the lock governs what the mouse creates. The quantize menu remains the tool for conforming existing material. `OFF` by default.
 - **Track 1-8** - The active track. Whatever you draw or record lands here, and only the active track can be edited. The other seven stay on screen dimmed so you can line parts up, unless **Focus active track** on the panel's right-click menu hides them. Switching tracks clears the current selection.
 - **LOCK** - Freezes editing so a finished pattern cannot be disturbed. The grid takes on a red tint. You can still navigate, audition and select; you cannot paint, move, resize, delete, paste, import or record.
+- **MON** - Plays the recording inputs through the active track, so you can hear yourself. See Monitoring.
 - **REC** - Arms recording.
 
 ### Editing Notes
@@ -104,7 +116,15 @@ Everything is quantized to the sixteenth-note grid. A note's start snaps to the 
 
 If a velocity source is patched into **REC VEL**, each note's velocity is captured at the moment its gate opens - velocity is a property of the attack, so a moving CV cannot rewrite a note that is already sounding. All the recording inputs are polyphonic, so a chord from a polyphonic keyboard or MIDI-CV interface records as a chord. A mono pitch source paired with a polyphonic gate source works too. If a source never drops its gate between notes - an arpeggiator at full gate length, or a slid line - a change of pitch splits the recording into separate notes rather than one long smear.
 
-Recording needs a running clock: nothing is captured until the module has seen enough clock pulses to know how long a step is, and stopping mid-note discards that note rather than guessing its length.
+Recording needs a running clock: nothing is captured until the module has seen enough clock pulses to know how long a step is, and stopping mid-note discards that note rather than guessing its length. Nothing is recorded while playback is stopped.
+
+### Monitoring
+
+With **MON** lit, whatever you play into the recording inputs is heard through the active track's outputs. It works whether or not **REC** is armed, and while playback is stopped, so you can rehearse a part before recording it. Pitch passes through exactly as it arrives; only what is recorded is rounded to semitones.
+
+What you play is layered over the notes already on the track, the same way recording adds to them. Live notes take channels of their own, so the track's polyphony grows by the number of channels your keyboard sends, up to 16 in total. With a monophonic voice patched to the track you hear channel 1 only, which is whichever note started first.
+
+Monitoring is on in a new Piano Roll and off in patches saved before it existed. If your keyboard is also patched straight to the same voice, switch MON off or you will hear each note twice.
 
 ### Right-Click on the Grid
 
@@ -119,7 +139,7 @@ Both Quantize and Shift act on the selection if you have one, and on the whole a
 
 ### Right-Click on the Panel
 
-- **Lock Editor** and **Record armed** - The same switches as the LOCK and REC buttons.
+- **Lock Editor**, **Monitor recording inputs** and **Record armed** - The same switches as the LOCK, MON and REC buttons.
 - **Focus active track** - Hides the other tracks' ghost notes so only the active track is drawn. Nothing about the notes changes; switch it off and the ghosts return. Handy when eight busy tracks make the grid hard to read.
 - **Snap** and **Loop length** - The same settings as the control bar and the loop marker.
 

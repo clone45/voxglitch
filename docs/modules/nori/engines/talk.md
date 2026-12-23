@@ -29,60 +29,64 @@ In Poly mode, Talk plays up to 6 notes simultaneously. Each note can use up to 4
 
 ## The screen
 
-The screen is divided into sections, each with a heading bar. From top to bottom, the sections are PHRASE (the heading displays the selected phrase, for example PHRASE A), SPEAK, VOICE, TRACT and PITCH (side by side), VIBRATO and CHOIR (side by side), ROBOT and SPACE (side by side), CHIP, and OUTPUT. Use the scroll bar at the right edge of the screen to access the lower sections.
+The screen has five views. Use the scroll bar at the right edge of the screen to move between them.
+
+1. **The robot**: the phrase editor and SPEAK
+2. **The voice**: VOICE and TRACT
+3. **The choir**: PITCH, VIBRATO and CHOIR
+4. **The chip**: ROBOT and CHIP
+5. **The room**: SPACE and OUTPUT
 
 In addition to knobs, the screen contains the following controls:
 
-- **The phrase editor.** The PHRASE section contains the SAY row of phoneme slots, the PITCH and LENGTH lanes, and the list of four phrases. See [PHRASE](#phrase).
-- **Boxes that open a list.** Clicking the mode box, source box, bands box, octave box or voice count box opens a list of options. A check mark indicates the current option. Click an option to select it.
-- **Model keys.** Click FORMANT, VOCODER or LATTICE to select the synthesis model. The selected key is filled in (lit).
-- **Switch keys and boxes.** Clicking CHAIN or GRID toggles the corresponding control on or off. Each key is lit when on. Clicking the RAW/SMOOTH box in the CHIP section switches between its two settings.
+- **The phrase editor.** The SAY row of phoneme slots is displayed as a paper tape entering the robot. The PITCH lane is above it, and the LENGTH lane is below it. See [PHRASE](#phrase).
+- **Keys.** The phrase, synthesis model and number of voices each have a separate key for every available setting. Click a key to select a setting. The selected key is dark.
+- **Lists.** Clicking MODE, the source, the bands or the octave opens a list of options. A check mark indicates the current option.
+- **Switches.** Clicking CHAIN or GRID turns the setting on or off. The key is dark when the setting is on. Clicking the RAW/SMOOTH key switches between its two settings.
 
-The screen also displays the current state of the engine:
+Each view contains an illustration that displays the current settings and is animated while Talk speaks. In the first view:
 
-- While a note is playing a phrase, the slot containing the current phoneme is lit in the SAY row.
-- The vocal tract display in the SPEAK section shows the formants of the current speech sound.
+- The slot containing the current phoneme is dark, and the robot's eyes point towards it.
+- The robot's mouth consists of a row of lights that change according to the sound. Rings around the robot's aerial indicate that speech is active.
+- A pointer above the tape indicates the starting position of the next note. In SYLLABLE mode with CHAIN off, it indicates the vowel of the next syllable. In SCRUB mode, it indicates the position set by POSITION. In LOOP mode, a line connects the last slot to the first.
 
 All changes made on the screen can be undone with Ctrl+Z. Each drag operation in the phrase editor and each edit made using the slot menu counts as one undo step.
 
-On the routing screen, the engine's controls are grouped under the SPEAK, VOICE, TRACT, PITCH, VIBRATO, CHOIR, ROBOT, CHIP, SPACE and OUTPUT tabs. The phrase selection control (**Phrase**, under SPEAK) can be assigned to P1 or P2 to switch between phrases A to D. The RESET and NEXT functions are under FUNCTIONS (see [Functions: RESET and NEXT](#functions-reset-and-next)). The phrases themselves cannot be modulated.
+On the routing screen, the engine's controls are grouped under the SPEAK, VOICE, TRACT, PITCH, VIBRATO, CHOIR, ROBOT, CHIP, SPACE and OUTPUT tabs. The phrase selection control (**Phrase**, under SPEAK) can be assigned to P1 or P2 to select phrases A to D. The RESET and NEXT functions are available under FUNCTIONS (see [Functions: RESET and NEXT](#functions-reset-and-next)). The phrases themselves cannot be modulated.
 
 ## PHRASE
 
-The PHRASE section is used to edit what Talk says. Talk stores four phrases, A, B, C and D. Each phrase contains up to 16 **slots**, each holding one phoneme, a pitch offset and a length. The phrases are saved with the patch and in Rack module presets.
+The first view is used to edit phrases. Talk stores four phrases, A, B, C and D. Each phrase contains up to 16 **slots**, each containing one phoneme, a pitch offset and a length. The phrases are saved with the patch and in Rack module presets.
 
-From top to bottom, the section contains:
+From top to bottom, the editor contains the following elements:
 
-- **SAY**: a row of 16 slot boxes. Each filled slot displays its phoneme code, for example AE or SH.
-- **Syllable brackets**: brackets below the SAY row indicate each syllable, with a heavier mark under its vowel.
-- **PITCH**: a lane with one bar per slot showing its pitch offset.
-- **LENGTH**: a lane with one bar per slot showing its length.
-- **The phrase list**: four lines, A to D, each displaying the phonemes of one phrase.
-
-The heading, the SAY row and the lanes always display the selected phrase.
+- **PITCH**: A lane with one bar per slot indicating its pitch offset.
+- **SAY**: The tape containing 16 slots. Each filled slot displays its phoneme code, such as AE or SH.
+- **Syllable brackets**: Brackets below the tape indicate each syllable, with a thicker mark under its vowel.
+- **LENGTH**: A lane with one bar per slot indicating its length.
 
 ### Selecting a phrase
 
-The phrase list displays all four phrases as lines of phoneme codes. The selected phrase's letter appears in a lit key, and its codes appear in dark text. The other phrases appear in pale text. Empty phrases display the word EMPTY. Long phrases are truncated at the right edge of the screen.
+Click one of the four PHRASE keys, **A** to **D**, to select a phrase. The selected phrase determines which phrase plays when a note is received (the **Phrase** control) and which phrase is displayed in the editor.
 
-Click anywhere on a line to select that phrase. The selected phrase determines which phrase is played when a note is received (the **Phrase** control) and which phrase appears in the editor above.
+Hover over a key to display its phrase on the tape without selecting it.
 
 ### The SAY row
 
-Filled slots begin at the left of the row. The first empty slot displays a **+**, and the remaining empty slots appear as pale boxes. An empty phrase displays the text CLICK TO ADD A PHONEME.
+Filled slots are arranged from left to right. The first empty slot displays a **+**, and the remaining empty slots are pale. An empty phrase displays the text CLICK TO ADD A PHONEME.
 
 - **Click a filled slot** to open its slot menu (see below).
 - **Click the + slot**, or any empty slot, to open the slot menu for the next free slot. Selecting a phoneme adds it to the end of the phrase.
-- **Drag up or down on a filled slot** to select phonemes one at a time in the order in which they appear in the slot menu. This allows you to audition adjacent vowels or consonants while a note is playing.
+- **Drag up or down on a filled slot** to select phonemes in the order in which they appear in the slot menu. This allows you to audition adjacent vowels or consonants while a note is playing.
 
-When the mouse is over a slot, the slot displays a double outline and the title line shows the following information:
+When the mouse is over a slot, the slot has a thicker outline and the title line displays the following information:
 
-- Over a phoneme, it shows the slot number, phoneme code, example word and slot duration at the current SPEED and LENGTH settings, for example `SLOT 3: AE (CAT) 150 MS`.
-- Over a break, it shows `SLOT 5: - A SYLLABLE BREAK`.
-- Over a rest, it shows the rest's duration, for example `SLOT 7: _ A REST, 150 MS`.
-- Over an empty slot, it shows `CLICK TO ADD SLOT` followed by the number of the next free slot.
+- Over a phoneme, it displays the slot number, phoneme code, example word and slot duration at the current SPEED and LENGTH settings, for example `SLOT 3: AE (CAT) 150 MS`.
+- Over a break, it displays `SLOT 5: - A SYLLABLE BREAK`.
+- Over a rest, it displays the rest's duration, for example `SLOT 7: _ A REST, 150 MS`.
+- Over an empty slot, it displays `CLICK TO ADD SLOT` followed by the number of the next free slot.
 
-When no note is sounding, the vocal tract display in the SPEAK section shows the formants of the phoneme under the mouse.
+When no note is playing, the robot looks at the slot under the mouse, and its mouth takes the shape associated with that phoneme.
 
 ### The slot menu
 
@@ -91,30 +95,30 @@ Click a slot to open its slot menu. The menu title identifies the phrase and slo
 | Item | What it does |
 |---|---|
 | **Vowels**, **Diphthongs**, **Glides and liquids**, **Nasals**, **Stops**, **Affricates**, **Fricatives**, **Break**, **Rest** | Each submenu lists the phonemes in one group. Each entry displays the code and an example word, with the corresponding sound indicated in capitals, for example `AA    fAther`. A check mark indicates the slot's current phoneme. Select a phoneme to assign it to the slot. |
-| **Words** | Opens a list of predefined words in six categories: **Numbers**, **Robot**, **Words**, **Colours**, **Sung** and **Beats**. The phoneme spelling of each word appears to its right. Selecting a word inserts its phonemes before the selected slot and moves the following slots to the right. If you insert a word before existing slots, a break (-) is added after the word. Any slots moved beyond slot 16 are discarded. Beats contains short, mostly consonant sounds for percussive effects. |
-| **Type words, then Enter (fills the phrase):** | A text field. Type English words and press Enter. Talk converts the text into phonemes and replaces the entire phrase with the result, up to 16 phonemes. See [Typing words](#typing-words). |
+| **Words** | Opens a list of predefined words divided into six categories: **Numbers**, **Robot**, **Words**, **Colours**, **Sung** and **Beats**. The phoneme spelling of each word appears to its right. Selecting a word inserts its phonemes before the selected slot and moves the following slots to the right. If you insert a word before existing slots, Talk adds a break (-) after the word. Any slots moved beyond slot 16 are discarded. The Beats category contains short sounds consisting mostly of consonants for percussive effects. |
+| **Type words, then Enter (fills the phrase):** | Type English words into this text field and press Enter. Talk converts the text into phonemes and replaces the entire phrase with the result, up to 16 phonemes. See [Typing words](#typing-words). |
 | **Insert a slot before** | Inserts a copy of the selected slot's phoneme before that slot and moves the following slots to the right. This item appears only for filled slots. |
 | **Delete this slot** | Removes the selected slot and moves the following slots to the left. This item appears only for filled slots. |
 | **Copy phrase** | Copies the entire phrase, including its PITCH and LENGTH values. |
-| **Paste phrase** | Replaces the current phrase with the copied phrase. This item appears after you have copied a phrase. You can paste the phrase into another of the four phrases or into Talk in another Nori module. |
+| **Paste phrase** | Replaces the current phrase with the copied phrase. This item appears after you have copied a phrase. You can paste the copied phrase into another of the four phrases or into Talk in another Nori module. |
 | **Clear phrase** | Removes all slots from the phrase. |
 
 New slots, inserted words and typed words have an initial pitch offset of 0 and a length of x1.
 
 ### Typing words
 
-The text field in the slot menu converts English text into phonemes using **letter-to-sound rules** published in 1976. These rules predict the pronunciation of each letter based on the surrounding letters. The conversion works as follows:
+The text field in the slot menu converts English text into phonemes using **letter-to-sound rules** published in 1976. These rules determine the likely pronunciation of each letter based on the surrounding letters. The conversion follows these rules:
 
 - Uppercase and lowercase letters are treated the same.
-- Any character other than a letter or an apostrophe separates words. A break (-) is inserted between words.
+- Any character other than a letter or an apostrophe separates words. Talk inserts a break (-) between words.
 - Each digit is converted to its corresponding word. For example, "7" is spoken as "seven".
-- The phrase holds a maximum of 16 phonemes. Phonemes beyond the sixteenth are discarded.
+- The phrase holds a maximum of 16 phonemes. Talk discards any phonemes beyond the sixteenth.
 
-As with speech software from that period, these rules sometimes produce incorrect pronunciations. For example, the conversion of "robot" uses the vowel of "father" in its first syllable. After typing, listen to the phrase and correct individual slots using the slot menu or by dragging them. Short phrases work best because 16 phonemes typically accommodate only two or three short words.
+As with speech software from that period, these rules sometimes produce incorrect pronunciations. For example, when Talk converts "robot", it uses the vowel sound of "father" in the first syllable. After typing, listen to the phrase and correct individual phonemes using the slot menu or by dragging their slots. Use short phrases, since 16 phonemes typically accommodate only two or three short words.
 
 ### The phonemes
 
-Talk uses phoneme codes from ARPAbet, a standard phonetic alphabet developed for speech research in the 1970s. Talk adds AX (a short, unstressed vowel) and two additional marks. The example words in the following table match those in the slot menu, with the corresponding sound indicated in capitals. The duration column shows the length of each phoneme at SPEED x1 and LENGTH x1.
+Talk uses phoneme codes from ARPAbet, a standard phonetic alphabet developed for speech research in the 1970s. Talk adds AX (a short, unstressed vowel) and two additional marks. The example words in the following table are the same as those in the slot menu, with the corresponding sound indicated in capitals. The duration column lists the duration of each phoneme at SPEED x1 and LENGTH x1.
 
 | Group | Code | Example | Duration |
 |---|---|---|---|
@@ -163,24 +167,24 @@ Talk uses phoneme codes from ARPAbet, a standard phonetic alphabet developed for
 
 The following phonemes and marks have specific playback characteristics:
 
-- **Diphthongs** are vowels that change from one vowel sound to another over the duration of the phoneme. For example, the "ay" in "day" changes towards an "ee" sound. When a diphthong is held by a gate (see [SPEAK](#speak)), the first vowel sound is sustained while the gate is high. The transition to the second sound occurs when the gate falls.
-- **Stops** (B, D, G, P, T, K) begin with a brief silent interval corresponding to the closure of the mouth, followed by a burst of noise when it opens. P, T and K produce a short breathy hiss after the burst. B, D and G produce a low hum during the closure, followed by voicing.
+- **Diphthongs** are vowel sounds that change from one vowel sound to another over the duration of the phoneme. For example, the "ay" in "day" changes towards an "ee" sound. When a gate holds a diphthong (see [SPEAK](#speak)), Talk sustains the first vowel sound while the gate is high. The transition to the second vowel sound occurs when the gate goes low.
+- **Stops** (B, D, G, P, T, K) begin with a brief silent interval corresponding to the closure of the mouth, followed by a burst of noise when the mouth opens. P, T and K produce a short breathy hiss after the burst. B, D and G produce a low hum during the closure, followed by voicing.
 - **Affricates** (CH, JH) begin with a closure similar to that of a stop, followed by a hiss.
-- **HH** consists of breath noise shaped according to the following sound. Before a vowel, HH produces the corresponding "h" sound.
+- **HH** consists of breath noise that varies according to the following sound. Before a vowel, HH produces the corresponding "h" sound.
 - **The break (-)** marks a syllable boundary (see below). It also produces a short pause in PHRASE, LOOP and SCRUB modes.
 - **The rest (_)** produces silence.
 
 ### Syllables
 
-Talk automatically divides each phrase into syllables. The brackets below the SAY row indicate the syllable boundaries, with a heavier mark under each syllable's vowel. These divisions determine both the brackets displayed during editing and which syllable is sung in response to each gate in SYLLABLE mode.
+Talk automatically divides each phrase into syllables. The brackets below the SAY row indicate the syllable boundaries, with a thicker mark under each syllable's vowel. The syllable divisions determine where the brackets appear during editing and which syllable Talk sings in response to each gate in SYLLABLE mode.
 
 Talk divides phrases according to the following rules:
 
 - Each vowel or diphthong forms the centre of one syllable.
-- A single consonant between two vowels belongs to the beginning of the second syllable. For example, "hello" (HH AX L OW) is divided into HH AX and L OW.
-- If two or more consonants occur between two vowels, the first consonant ends the first syllable and the remaining consonants begin the second.
-- A break (-) placed between two vowels overrides these rules. The syllable ends at the break, and the break itself is not spoken in SYLLABLE mode.
-- A phrase without vowels is treated as one syllable.
+- A single consonant between two vowels is assigned to the beginning of the second syllable. For example, "hello" (HH AX L OW) is divided into HH AX and L OW.
+- If two or more consonants occur between two vowels, the first consonant is assigned to the end of the first syllable and the remaining consonants to the beginning of the second.
+- A break (-) placed between two vowels overrides these rules. The syllable ends at the break, and Talk does not play the break itself in SYLLABLE mode.
+- Talk treats a phrase without vowels as one syllable.
 
 If the automatic syllable division does not suit the melody, insert a break at the desired syllable boundary.
 
@@ -188,101 +192,107 @@ If the automatic syllable division does not suit the melody, insert a break at t
 
 | Lane | What each slot sets |
 |---|---|
-| **PITCH** | A pitch offset from −12 to +12 semitones relative to the played note. Bars extend above or below a dotted centre line representing zero. INFLECT in the PITCH section scales these offsets. |
+| **PITCH** | A pitch offset from −12 to +12 semitones relative to the played note. Bars extend above or below a pale centre line representing zero. INFLECT scales these offsets. |
 | **LENGTH** | The slot's duration as a multiple of the phoneme's normal duration. Available values are **x0.5**, **x0.75**, **x1**, **x1.25**, **x1.5**, **x2**, **x3** or **x4**. Taller bars indicate longer durations. |
 
-- **Draw values** by clicking or dragging in a lane. The vertical position of the mouse determines the value. Dragging across the lane sets values for several slots in one movement.
-- Values can only be drawn for filled slots. Empty slots display a pale line.
-- The pitch changes smoothly between consecutive slot offsets. The transition time is determined by ARTIC in the TRACT section, with a minimum of 15 ms.
+- **Draw values** by clicking or dragging in a lane. The vertical position of the mouse determines the value. Drag across the lane to set values for several slots in one movement.
+- You can only draw values for filled slots. Empty slots display a pale line.
+- The pitch changes smoothly between consecutive slot offsets. ARTIC determines the transition time, which has a minimum of 15 ms.
 - LENGTH has no effect in SCRUB mode, where POSITION determines the position within the phrase.
 
-When the mouse is over a lane, the lane's frame darkens, the slot's bar is outlined and the title line displays the value, for example `SLOT 3 PITCH: +2 ST` or `SLOT 3 LENGTH: X1.5`. Over an empty slot, it displays `SLOT 9 IS EMPTY`.
+When the mouse is over a lane, the lane's frame darkens, an outline appears around the slot's bar and the title line displays the value, for example `SLOT 3 PITCH: +2 ST` or `SLOT 3 LENGTH: X1.5`. Over an empty slot, the title line displays `SLOT 9 IS EMPTY`.
 
 ## SPEAK
 
-The SPEAK section controls how notes and gates play the phrase. It contains the mode box and the CHAIN key on the left, three knobs, and the vocal tract display on the right.
+These controls are in the first view, below the robot. They control phrase playback in response to notes and gates.
 
 | Control | What it does |
 |---|---|
-| **Mode box** (shows **PHRASE**, **SYLLABLE**, **LOOP** or **SCRUB**) | Click to open the list of modes. See the table below. |
-| **CHAIN** | Click to switch on or off. When lit, the engine continues through the phrases that follow the selected phrase. See below. |
+| **MODE** (**PHRASE**, **SYLLABLE**, **LOOP** or **SCRUB**) | Click to open the list of modes. See the table below. |
+| **CHAIN** | Click to switch on or off. When lit, the engine continues playing the phrases that follow the selected phrase. See below. |
 | **SPEED** | Sets the speaking rate, from x0.25 to x4. All phoneme durations are divided by this value. The durations shown in the title line reflect the SPEED setting. SPEED has no effect in SCRUB mode. |
-| **GAP** | In LOOP mode, sets the silence between repeats, from 0 to 1 second. GAP has no effect in the other modes. |
+| **GAP** | In LOOP mode, sets the duration of silence between repeats, from 0 to 1 second. GAP has no effect in the other modes. |
 | **POSITION** | In SCRUB mode, sets the position within the phrase, from the first phoneme (0 %) to the last (100 %). POSITION has no effect in the other modes. |
 
 | Mode | What a note or gate does |
 |---|---|
-| **PHRASE** | Each note plays the phrase from the beginning. A short note or trigger plays the entire phrase. If the gate is still high when the voice reaches the last sound in the phrase that can be sustained (a vowel, diphthong, glide, nasal or fricative), the sound is sustained until the gate goes low. The remaining phonemes are then played. |
-| **SYLLABLE** | Each note plays the next syllable of the phrase. The consonants before the vowel are played when the note starts. The vowel is sustained while the gate is high, and the consonants after the vowel are played when the gate goes low. After the last syllable, the next note plays the first syllable again. This allows you to play a melody using one syllable of the phrase per note. |
-| **LOOP** | The phrase repeats while the gate is high, with the silence between repeats set by GAP. When the gate goes low, the voice completes the current phoneme and stops. |
-| **SCRUB** | POSITION sets the position within the phrase, and the gate turns the voice on and off. The voice sustains the sound at the current position and interpolates between neighbouring phonemes. Turn POSITION slowly to increase the duration of a word. You can also route an LFO or envelope to POSITION to move through the phrase. ARTIC smooths changes in position. |
+| **PHRASE** | Each note plays the phrase from the beginning. A short note or trigger plays the entire phrase. If the gate is still high when the voice reaches the last sound in the phrase that can be sustained (a vowel, diphthong, glide, nasal or fricative), the voice sustains that sound until the gate goes low. The voice then plays the remaining phonemes. |
+| **SYLLABLE** | Each note plays the next syllable of the phrase. The voice plays the consonants before the vowel when the note starts. It sustains the vowel while the gate is high and plays the consonants after the vowel when the gate goes low. After the last syllable, the next note plays the first syllable again. You can use this mode to play a melody with one syllable of the phrase per note. |
+| **LOOP** | The phrase repeats while the gate is high. GAP sets the duration of silence between repeats. When the gate goes low, the voice finishes playing the current phoneme and stops. |
+| **SCRUB** | POSITION sets the position within the phrase, and the gate turns the voice on and off. The voice sustains the sound at the current position and interpolates between neighbouring phonemes. Turn POSITION slowly to increase the duration of a word. You can also route an LFO or envelope to POSITION to change the playback position within the phrase. ARTIC smooths changes in position. |
 
 In PHRASE, LOOP and SCRUB modes, the pitch decreases slightly from the beginning of the phrase to the end, as in natural speech. INFLECT controls the amount of pitch reduction (see [PITCH](#pitch)).
 
-**Chords and Legato in SYLLABLE mode.** The engine maintains a single phrase position shared by all notes. Notes that start within 10 ms of each other are treated as one event and play the same syllable. This allows all notes in a chord to play the same syllable at different pitches. In Legato mode, playing a note while another is held changes the pitch without advancing to the next syllable. This allows a single syllable to be sustained across several notes.
+**Chords and Legato in SYLLABLE mode.** All notes share the same phrase position. The engine treats notes that start within 10 ms of each other as a single event and plays the same syllable for each note. This allows all notes in a chord to play the same syllable at different pitches. In Legato mode, playing a note while another is held changes the pitch without advancing to the next syllable. You can therefore sustain a single syllable across several notes.
 
 **After the gate falls.** In PHRASE and SYLLABLE modes, the voice plays the remaining phonemes after the gate goes low. When the speech ends, the voice fades out over the time set by RELEASE (see [OUTPUT](#output)). In SCRUB mode, the voice begins fading out as soon as the gate goes low.
 
-**CHAIN.** When CHAIN is on, the engine plays the other phrases in addition to the selected phrase. Empty phrases are skipped.
+**CHAIN.** When CHAIN is on, the engine plays the other phrases in addition to the selected phrase. It skips empty phrases.
 
-- In PHRASE mode, each note plays the next phrase. The first note after a reset or a preset change plays the selected phrase. After D, the sequence returns to A.
+- In PHRASE mode, each note plays the next phrase. The first note after a reset or a preset change plays the selected phrase. After phrase D, playback returns to phrase A.
 - In SYLLABLE mode, playback continues through the syllables of all phrases from A to D, starting with the first syllable of the selected phrase. This allows a song to contain up to 64 slots.
-- In LOOP and SCRUB modes, phrases A to D are combined into a single phrase. In SCRUB mode, POSITION controls the position across all four phrases.
-
-### The vocal tract display
-
-The display on the right of the SPEAK section shows the frequency response of the vocal tract from 50 Hz to 5 kHz for the sound produced by the most recent note. The peaks of the curve indicate the formants. Short marks below the display indicate the frequencies of the first three formants. The phoneme's code appears in the top right corner. The curve updates as the voice transitions between phonemes.
-
-The display reflects the SHIFT setting. It does not show the effects of RESO, BEND, QUANT or the choir's SPREAD. During silences, rests and breaks, the display shows a flat line. When no note is playing, the display shows the phoneme of the SAY slot under the mouse.
+- In LOOP and SCRUB modes, the engine combines phrases A to D into a single phrase. In SCRUB mode, POSITION controls the position across all four phrases.
 
 ## VOICE
 
-The VOICE section selects the voice model and source and controls the source waveform and tone.
+![The voice view of the Talk engine](../images/talk_voice.jpg)
+
+The second view contains VOICE and TRACT. The illustrations show the following stages of voice production, from left to right:
+
+- **The source**: This shows the waveform determined by the selected source, OPEN, TILT and BREATH.
+- **The vocal tract**: This shows the frequency response of the current phoneme. The response is displayed as a curve for FORMANT, as bars for VOCODER and in steps for LATTICE. SHIFT changes the frequencies of the peaks, and RESO makes them narrower. Short marks below the illustration indicate the frequencies of the first three formants.
+- **The small robot**: The speech balloon displays the phoneme code, with an example word below it. The balloon is pale when no phoneme is being spoken.
+
+The controls below VOICE select the voice model and source and adjust the source waveform and tone.
 
 | Control | What it does |
 |---|---|
-| **FORMANT / VOCODER / LATTICE** | Click a key to select the model. See [How it makes sound](#how-it-makes-sound) and the table below. |
-| **Source box** (shows **BUZZ**, **SMOOTH**, **SAW**, **PULSE**, **CHIRP** or **NOISE**) | Click to open the list of sources. The source generates the basic voice signal. See the table below. |
-| **Bands box** (shows **8 BANDS**, **12 BANDS**, **16 BANDS** or **24 BANDS**) | Click to open the list and select the number of band-pass filters used by the VOCODER model. The bands are spaced evenly in pitch from 120 Hz to 7.5 kHz (lower when RATE is low). Fewer bands result in wider bands. The box appears pale unless VOCODER is selected, because it has no effect on the other models. |
-| **TILT** | Reduces the high frequencies of the source signal, from 0 to 24 dB less at 3 kHz. |
-| **OPEN** | Sets the proportion of each cycle during which the vocal folds are open, from 20 % to 90 %. It changes the waveform of the BUZZ, SMOOTH and PULSE sources (for PULSE, it sets the pulse width). It has no effect on the tone of SAW and CHIRP. It also sets the part of each cycle during which the breath noise is loudest. |
+| **FORMANT / VOCODER / LATTICE** | Click a key to select the voice model. See [How it makes sound](#how-it-makes-sound) and the table below. |
+| **Source** (**BUZZ**, **SMOOTH**, **SAW**, **PULSE**, **CHIRP** or **NOISE**) | Click to open the list of sources. The source generates the basic voice signal. See the table below. |
+| **Bands** (**8 BANDS**, **12 BANDS**, **16 BANDS** or **24 BANDS**) | Click to open the list and select the number of band-pass filters used by the VOCODER model. The bands are spaced evenly in pitch from 120 Hz to 7.5 kHz (lower when RATE is low). The bands are wider when fewer bands are selected. The key is pale unless VOCODER is selected, because this setting has no effect on the other models. |
+| **TILT** | Reduces the high frequencies of the source signal, with an attenuation of 0 to 24 dB at 3 kHz. |
+| **OPEN** | Sets the proportion of each cycle during which the vocal folds are open, from 20 % to 90 %. It changes the waveform of the BUZZ, SMOOTH and PULSE sources. For PULSE, it sets the pulse width. It has no effect on the tone of SAW and CHIRP. It also determines the part of each cycle during which the breath noise is loudest. |
 | **BREATH** | Adds breath noise to the voice. The noise is louder during the open part of each cycle and is filtered according to the formants. In FORMANT and LATTICE, the noise is audible during voiced sounds. In VOCODER, BREATH instead increases the level of consonant noise. |
 
 | Model | What it sounds like |
 |---|---|
-| **FORMANT** | Five resonant filters process the source signal to produce vowels, and a separate set of filters processes consonant noise. Nasal sounds (M, N, NG) also use a filter that removes a band of frequencies to simulate the acoustic effect of the nose. This model produces the clearest speech and most closely resembles software speech synthesis from the 1980s. |
-| **VOCODER** | The source signal passes through the band-pass filters configured in the bands box. The level of each band is determined by the frequency response of the current phoneme. Noise is added to the bands for hissing sounds. This produces a robotic voice typical of a vocoder. RESO narrows the bands. |
-| **LATTICE** | The formants are converted into ten LPC filter values, which are updated in eight small steps across each frame (see FRAME in [CHIP](#chip)). This is similar to the method used by speech chips in talking toys. Consonant noise is processed by the same separate filters used in FORMANT to maintain consonant clarity. QUANT and BEND modify the LPC values directly. |
+| **FORMANT** | Five resonant filters process the source signal to produce vowels. A separate set of filters processes consonant noise. Nasal sounds (M, N, NG) also use a filter that removes a band of frequencies to simulate the acoustic effect of the nose. This model produces the clearest speech and most closely resembles software speech synthesis from the 1980s. |
+| **VOCODER** | The source signal passes through the band-pass filters selected with the Bands key. The level of each band is determined by the frequency response of the current phoneme. Noise is added to the bands for hissing sounds. The resulting voice has the robotic sound typical of a vocoder. RESO reduces the width of the bands. |
+| **LATTICE** | The formants are converted into ten LPC filter values, which are updated in eight small steps during each frame (see FRAME in [CHIP](#chip)). This method is similar to that used by speech chips in talking toys. The same separate filters used in FORMANT process the consonant noise to maintain consonant clarity. QUANT and BEND modify the LPC values directly. |
 
 | Source | What it is |
 |---|---|
-| **BUZZ** | A ramp waveform that rises while the vocal folds are open and drops to zero when they close. It produces a bright tone. |
-| **SMOOTH** | A smooth, rounded pulse based on the airflow through real vocal folds. It produces a softer tone than BUZZ. |
+| **BUZZ** | This source produces a ramp waveform that rises while the vocal folds are open and drops to zero when they close. It produces a bright tone. |
+| **SMOOTH** | This source produces a smooth, rounded pulse based on the airflow through real vocal folds. It produces a softer tone than BUZZ. |
 | **SAW** | This source produces a sawtooth wave. |
 | **PULSE** | This source produces a pulse wave with a width set by OPEN. |
 | **CHIRP** | Each cycle contains a short tone that decreases rapidly in frequency from 2.5 kHz to 250 Hz and fades out within 4 ms. Some early speech chips used a similar signal instead of a vocal fold pulse. |
-| **NOISE** | Breath noise replaces the periodic source signal to produce whispered speech without pitch. |
+| **NOISE** | This source replaces the periodic source signal with breath noise to produce whispered speech without pitch. |
 
 ## TRACT
 
-The TRACT section controls the simulated shape of the vocal tract (the throat and mouth) and the transitions between phonemes.
+The controls below TRACT determine the simulated shape of the vocal tract (the throat and mouth) and how the voice transitions between phonemes.
 
 | Control | What it does |
 |---|---|
-| **SHIFT** | Shifts all formant frequencies by the same ratio, from x0.5 to x2. Lower settings simulate a larger throat and produce a giant-like voice. Higher settings simulate a smaller throat and produce a small, robotic voice. The pitch does not change. |
-| **RESO** | Sets the formant resonance, from x0.25 to x4. Higher settings produce narrower formants with more pronounced resonance. The signal level is partially compensated to limit changes in loudness. In VOCODER, RESO also narrows the bands. |
-| **ARTIC** | Sets the transition time between phonemes, from 2 ms to 80 ms. Short settings produce abrupt, robotic transitions. Long settings produce smoother, slurred speech. The transition time never exceeds half of a phoneme's duration. ARTIC also smooths transitions between PITCH lane values and changes to POSITION in SCRUB mode. |
-| **CONSONANT** | Sets the level of consonant noise relative to the vowels, from −24 dB to +12 dB. Higher settings make S, T and K more distinct. Lower settings produce a softer, more muffled voice. |
+| **SHIFT** | Shifts all formant frequencies by the same ratio, from x0.5 to x2. Lower settings simulate a larger throat and produce a voice resembling that of a much larger person. Higher settings simulate a smaller throat and produce a voice that sounds smaller and more robotic. The pitch does not change. |
+| **RESO** | Sets the formant resonance, from x0.25 to x4. Higher settings produce narrower formants with stronger resonance. The signal level is partially compensated to reduce changes in loudness. In VOCODER, RESO also narrows the bands. |
+| **ARTIC** | Sets the transition time between phonemes, from 2 ms to 80 ms. Shorter transition times produce abrupt, robotic transitions. Longer transition times produce smoother, slurred speech. The transition time never exceeds half of a phoneme's duration. ARTIC also smooths transitions between PITCH lane values and changes to POSITION in SCRUB mode. |
+| **CONSONANT** | Sets the level of consonant noise relative to the vowels, from −24 dB to +12 dB. Higher settings make consonants such as S, T and K more distinct. Lower settings produce a softer, more muffled voice. |
 
 ## PITCH
 
+![The choir view of the Talk engine](../images/talk_choir.jpg)
+
+The third view contains PITCH, VIBRATO and CHOIR. The graph on the left shows how the pitch of a note changes over two seconds. GLIDE affects the initial pitch transition, while INFLECT and JITTER introduce pitch variation. A small marker indicates the start of vibrato. When GRID is enabled, the pitch changes in discrete steps.
+
 | Control | What it does |
 |---|---|
-| **Octave box** (shows **OCT −2**, **OCT −1**, **OCT +0**, **OCT +1** or **OCT +2**) | Click to open the list and transpose the voice by whole octaves relative to the played note. |
-| **GRID** | Click to switch on or off. When lit, the length of each pitch cycle is rounded to a whole number of samples at the internal RATE. This introduces slight tuning inaccuracies similar to those of older speech chips. The effect is more pronounced on higher notes and at lower RATE settings. |
-| **GLIDE** | Sets the time for the pitch to transition from the previous note to the new note, up to 1 second. Zero disables glide. |
-| **INFLECT** | Sets the amount of pitch variation applied by the PITCH lane, from 0 % to 200 %. At 100 %, the pitch offsets are applied as drawn. At 200 %, they are doubled. INFLECT also scales the pitch reduction across a phrase in PHRASE, LOOP and SCRUB modes, which is 1.5 semitones at 100 %. At 0 %, the voice speaks in a monotone. |
-| **JITTER** | Adds a small random variation to the pitch and level of each cycle, up to 5 %. Low settings produce a less mechanical sound. High settings produce a rough, unsteady voice. |
+| **Octave** (**OCT −2**, **OCT −1**, **OCT +0**, **OCT +1** or **OCT +2**) | Click to open the list and transpose the voice by whole octaves relative to the played note. |
+| **GRID** | Click to switch GRID on or off. When lit, the length of each pitch cycle is rounded to a whole number of samples at the internal RATE. This introduces slight tuning inaccuracies similar to those of older speech chips. The effect is more pronounced at higher pitches and lower RATE settings. |
+| **GLIDE** | Sets the time it takes for the pitch to transition from the previous note to the new note, up to 1 second. Zero disables glide. |
+| **INFLECT** | Sets the amount of pitch variation applied by the PITCH lane, from 0 % to 200 %. At 100 %, the pitch offsets are applied as drawn. At 200 %, they are doubled. INFLECT also scales the pitch reduction across a phrase in PHRASE, LOOP and SCRUB modes. At 100 %, this reduction is 1.5 semitones. At 0 %, the voice speaks in a monotone. |
+| **JITTER** | Adds a small random variation to the pitch and level of each cycle, up to 5 %. Low settings make the voice sound less mechanical. High settings make the voice sound rough and unsteady. |
 
 ## VIBRATO
 
@@ -294,52 +304,66 @@ The TRACT section controls the simulated shape of the vocal tract (the throat an
 
 ## CHOIR
 
+The display shows one robot for each voice. The spacing between the robots indicates the SPREAD setting, and the angle of their heads indicates the DETUNE setting. Their mouths move during speech.
+
 | Control | What it does |
 |---|---|
-| **Voice count box** (shows **1 VOICE**, **2 VOICES**, **3 VOICES** or **4 VOICES**) | Click to open the list and select the number of voices used for each note. All voices assigned to a note play the same phonemes at the same time. The output level is adjusted for the number of voices. |
-| **DETUNE** | Sets the pitch difference between the voices, up to 40 cents. (A cent is one hundredth of a semitone.) The voices are spaced evenly in pitch, with the highest and lowest voices DETUNE cents above and below the played note. |
-| **SPREAD** | Controls the differences in formant frequencies and stereo positions between the voices. As SPREAD increases, the formant frequencies are shifted by up to 12 % in alternate directions, and the voices are distributed across the stereo field from left to right. |
+| **VOICES** (**1**, **2**, **3** or **4**) | Selects the number of voices used for each note. All voices assigned to a note play the same phonemes at the same time. The output level is adjusted for the number of voices. |
+| **DETUNE** | Controls the pitch of each voice relative to the played note, up to 40 cents. (A cent is one hundredth of a semitone.) The voices are evenly spaced in pitch. The highest voice is DETUNE cents above the played note, and the lowest voice is DETUNE cents below it. |
+| **SPREAD** | Controls the differences in formant frequencies and stereo positions between the voices. As SPREAD increases, the formant frequencies of successive voices are shifted in alternating directions by up to 12 %, and the voices are distributed across the stereo field from left to right. |
 
 With 1 voice, DETUNE and SPREAD have no effect.
 
 ## ROBOT
 
+![The chip view of the Talk engine](../images/talk_chip.jpg)
+
+The fourth view contains ROBOT and CHIP. The display shows a small robot speaking into a tin can connected to a chip by a string. The can appears pale when METAL is set to zero, and its length changes with TUNE. RING controls the movement of the string, and RING HZ controls the number of waves in the string. When RING is set to zero, the string appears straight.
+
 The ROBOT effects process the combined signal from all notes at the internal rate.
 
 | Control | What it does |
 |---|---|
-| **RING** | Sets the depth of ring modulation, which multiplies the voice signal by a sine wave. This produces a metallic, robotic voice similar to those used in older science-fiction films. Zero disables the effect. |
-| **RING HZ** | Sets the frequency of the ring modulator's sine wave, from 10 Hz to 2 kHz. Low settings produce rapid amplitude modulation or a warbling sound. Higher settings produce metallic, inharmonic tones. |
-| **METAL** | Sets the level of a tuned comb filter with strong feedback, producing a hollow, metallic resonance. Zero disables the effect. |
+| **METAL** | Sets the level of a tuned comb filter with strong feedback. The filter produces a hollow, metallic resonance. Zero disables the effect. |
 | **TUNE** | Sets the pitch of the comb filter, from 60 Hz to 1 kHz. |
+| **RING** | Sets the depth of ring modulation. The effect multiplies the voice signal by a sine wave to produce a metallic, robotic voice similar to those used in older science-fiction films. Zero disables the effect. |
+| **RING HZ** | Sets the frequency of the ring modulator's sine wave, from 10 Hz to 2 kHz. Low settings produce rapid amplitude modulation or a warbling sound. Higher settings produce metallic, inharmonic tones. |
+
+## CHIP
+
+These controls are in the fourth view. The illustration on the right shows the chip's output. Lower RATE settings produce wider steps, while BITS determines the number of available amplitude levels. RAW displays a stepped waveform, while SMOOTH displays a curved waveform. The marks along the bottom represent FRAME. The illustration also shows the effects of BEND on the chip's pins and QUANT on its parameter table.
+
+The controls below CHIP determine the internal sample rate, bit depth and parameter update rate of the voice. These settings reproduce characteristics of early speech hardware.
+
+| Control | What it does |
+|---|---|
+| **RAW / SMOOTH** | Click to switch between the two settings. Both convert the voice from its internal sample rate to Rack's sample rate. **RAW** holds each internal sample until the next sample is available, using the same method as simple converters in talking toys. This produces harsh, high-frequency artifacts, particularly at low RATE settings. **SMOOTH** interpolates between samples and removes most frequency content above the frequency limit of the internal sample rate. |
+| **RATE** | Sets the internal sample rate of the voice, from 4 kHz to 24 kHz. Lower sample rates reduce high-frequency content, producing a sound characteristic of inexpensive speech hardware. Formant and consonant frequencies above the rate's frequency limit are omitted, reducing the high-frequency content of hissing consonants. |
+| **BITS** | Reduces the bit depth of the voice. The knob has eight positions: **Off**, **12**, **10**, **8**, **6**, **5**, **4** and **3 bits**. Lower bit depths produce more distortion and noise. |
+| **FRAME** | Sets how often the speech parameters are updated, from every 2 ms to every 50 ms. Short frame durations produce smooth transitions between sounds. Longer frame durations produce audible changes in formant frequencies at each update, as in early speech chips. |
+| **QUANT** | Rounds speech parameters to discrete values. Zero disables the effect. In FORMANT, the formant frequencies are rounded to intervals of up to a quarter of an octave. In VOCODER, the band levels are rounded to steps of up to 6 dB. In LATTICE, the LPC values are rounded to a smaller number of possible values, as in the stored tables of speech chips. |
+| **BEND** | Distorts the vocal tract filter to reproduce the effects of circuit bending a speech toy. The centre position is off, and the range is −100 % to +100 %. In FORMANT, positive settings increase the separation between the second and third formants, while negative settings decrease it. In VOCODER, the band levels are shifted up or down by up to four bands. In LATTICE, the LPC values are adjusted in alternating directions, which can make the voice quieter or harsher. |
+| **TONE** | Sets the cutoff frequency of a low-pass filter on the output, from 1 kHz to 20 kHz. |
 
 ## SPACE
+
+![The room view of the Talk engine](../images/talk_room.jpg)
+
+The fifth view contains the SPACE and OUTPUT sections. The room behind the robot appears deeper as SIZE increases. The display shows more echoes as MIX increases.
 
 | Control | What it does |
 |---|---|
 | **SIZE** | Sets the size of the simulated room. |
 | **MIX** | Sets the level of the room reverb. Zero disables the reverb. Increasing MIX reduces the direct signal level by up to half. |
 
-## CHIP
-
-The CHIP section controls the internal sample rate, bit depth and update rate of the voice. These settings reproduce characteristics of early speech hardware.
-
-| Control | What it does |
-|---|---|
-| **RAW / SMOOTH** | Click to switch between the two settings. Both convert the voice from the internal sample rate to Rack's sample rate. **RAW** holds each internal sample until the next one, using the same method as simple converters in talking toys. This produces harsh, high-frequency artifacts, particularly at low RATE settings. **SMOOTH** interpolates between samples and removes most frequencies above the internal sample rate's frequency limit. |
-| **RATE** | Sets the internal sample rate of the voice, from 4 kHz to 24 kHz. Lower rates produce a duller sound characteristic of inexpensive speech hardware. Formant and consonant frequencies above the rate's frequency limit are omitted, reducing the high-frequency content of hissing consonants. |
-| **BITS** | Reduces the bit depth of the voice. The knob has eight positions: **Off**, **12**, **10**, **8**, **6**, **5**, **4** and **3 bits**. Lower bit depths produce more distortion and noise. |
-| **FRAME** | Sets how often the speech parameters are updated, from every 2 ms to every 50 ms. Short frames produce smooth transitions between sounds. Long frames cause audible changes in formant frequencies at each update, as in early speech chips. |
-| **QUANT** | Rounds speech parameters to discrete values. Zero disables the effect. In FORMANT, the formant frequencies are rounded to intervals of up to a quarter of an octave. In VOCODER, the band levels are rounded to steps of up to 6 dB. In LATTICE, the LPC values are rounded to a smaller number of possible values, as in the stored tables of speech chips. |
-| **BEND** | Distorts the vocal tract filter to reproduce the effects of circuit bending a speech toy. The centre position is off, and the range is −100 % to +100 %. In FORMANT, positive settings increase the separation between the second and third formants, and negative settings decrease it. In VOCODER, the band levels are shifted up or down by up to four bands. In LATTICE, the LPC values are adjusted in alternating directions, which can make the voice quieter or harsher. |
-| **TONE** | Sets the cutoff frequency of a low-pass filter on the output, from 1 kHz to 20 kHz. |
-
 ## OUTPUT
 
+The illustrations in the fifth view show a note fading out after it ends (RELEASE), the levels of notes played at low and high velocities (VEL), and a loudspeaker with more rings at higher output levels (LEVEL).
+
 | Control | What it does |
 |---|---|
-| **RELEASE** | Sets how long a note takes to fade out after its speech has ended, from 5 ms to 3 seconds. If the phrase or syllable ends with a sound that can be sustained, such as a vowel or M, that sound continues during the fade. |
-| **VEL** | Controls how much the level of a note is reduced at lower velocities. At zero, all notes play at the same level. |
+| **RELEASE** | Sets the time it takes for a note to fade out after its speech has ended, from 5 ms to 3 seconds. If the phrase or syllable ends with a sound that can be sustained, such as a vowel or M, that sound continues during the fade. |
+| **VEL** | Controls how much the note level is reduced at lower velocities. At zero, all notes play at the same level. |
 | **LEVEL** | Sets the output level, from 0 % to 140 %. |
 
 ## Functions: RESET and NEXT

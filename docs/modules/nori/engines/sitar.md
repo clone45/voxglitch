@@ -20,7 +20,7 @@ Sitar differs from the Waveguide engine in its bridge model.
 - **The body.** A sitar's body (a gourd resonator and a wooden sound board) radiates little low-frequency sound and has broad resonances in the middle frequencies. You can adjust the mix between the direct signal from the bridge and the signal from the acoustic body model.
 - **Meend.** **Meend** is a playing technique in which the sitar player pulls the string sideways along the fret to raise its pitch, allowing several notes to be played in a continuous pitch change with a single pluck. Sitar changes the pitch of a vibrating string without plucking it again when you play tied notes in Legato mode, when the pitch changes while a key is held, or when you use BEND. The sympathetic strings respond as the changing pitch matches their tuning.
 
-After the strings and body, the signal passes through a low-pass filter (TONE), a reverb (ROOM) and the output level control.
+After the strings and body, the signal passes through a low-pass filter (TONE), a [pedal board](#pedal-board) with up to four effects, a reverb (ROOM) and the output level control. Three of the pedals provide accompaniment using a tanpura drone, the rhythm strings of the sitar, and a tabla.
 
 A Sitar note has no amplitude envelope or filter envelope. After the pluck, changes in the sound result only from the string, its bridge and the sympathetic strings. When you release a key, the string's damping increases and the note decays (see RELEASE in [STRING](#string)).
 
@@ -32,14 +32,26 @@ Sitar plays up to 6 notes at once.
 
 ## The screen
 
-The screen contains two rows of controls in six sections:
+The screen consists of three views, arranged from top to bottom. Each view contains a drawing and the controls that affect it:
 
-- **PLUCK**, **BRIDGE** and **STRING** in the top row
-- **MEEND**, **SYMPATHETIC STRINGS** and **OUT** in the bottom row
+1. **The sitar.** The view contains the PLUCK, BRIDGE, STRING and MEEND controls.
+2. **The sympathetic strings.** The view contains the SYMPATHETIC STRINGS and OUT controls.
+3. **The pedal board.** The view contains the pedals and their modulation sources.
 
-All controls are visible without scrolling.
+Use the scroll bar at the right edge of the screen to move between the views.
 
-Most of the controls are knobs. The SYMPATHETIC STRINGS section also contains two choice boxes for selecting the key and scale, and a graphical display of the 13 sympathetic strings that indicates which strings are vibrating. See [SYMPATHETIC STRINGS](#sympathetic-strings).
+### The sitar
+
+The first view shows a sitar. While you play, the drawing shows the following:
+
+- **The strings.** One string moves for each sounding note. Its movement decreases as the note decays.
+- **The finger.** The finger is positioned at the fret of the most recently played note. When the pitch of a sounding note is raised, the string is pulled sideways.
+- **The frets.** Dark frets indicate the notes of the selected key and scale.
+- **The plectrum.** POINT determines its position, and HARD determines its shape.
+- **The pegs** along the neck represent the tuning pegs of the sympathetic strings. A peg becomes dark when its string vibrates.
+- **The bridge.** The box below the neck shows an enlarged view of the string on the bridge. JAWARI changes the curve of the bridge.
+- **The note name.** The text at the top left shows the Indian name and the letter name of the note, for example SA C4.
+- **The beats.** While the TABLA pedal plays, a row of bars above the neck shows the beats of its cycle. The dark bar is the current beat.
 
 Hover over any control to display its exact value in the title line. For four knobs, the title line displays a longer name than the label on the screen:
 
@@ -121,6 +133,8 @@ A pulled note retains the bridge and stiffness settings from its original pluck 
 
 ## SYMPATHETIC STRINGS
 
+![The sympathetic strings](../images/sitar_strings.jpg)
+
 The 13 sympathetic strings are tuned according to a key (Sa) and a scale (a thaat). They are never plucked directly. The bridge transfers vibrations from the played strings to the sympathetic strings. Each sympathetic string vibrates when a harmonic of a played note matches one of its own harmonics. Notes within the selected key and scale produce a strong response. Other notes produce a weak response.
 
 The sympathetic strings use the same DECAY, BRIGHT and STIFF settings as the played strings, along with a flatter version of the JAWARI bridge. They have a decay time of about 1.2 times the DECAY setting. RELEASE does not affect them, so they continue to vibrate after you release the keys. They are distributed across the stereo field from left to right, with neighbouring strings assigned to widely separated stereo positions. The played strings are centred. Both the played and sympathetic strings use the same body, TONE and reverb processing.
@@ -128,15 +142,15 @@ The sympathetic strings use the same DECAY, BRIGHT and STIFF settings as the pla
 | Control | What it does |
 |---|---|
 | **RING** | Sets how much vibration is transferred from the bridge to the sympathetic strings. At zero, the strings are silent. The knob provides finer adjustments at low settings. |
-| **Key box** (shows **C**, **C#**, **D**, **D#**, **E**, **F**, **F#**, **G**, **G#**, **A**, **A#** or **B**, with the label KEY beside it) | Sets Sa, the reference note used to tune the sympathetic strings. See the table below. |
+| **KEY** | A small piano keyboard. Click a key to set Sa, the reference note used to tune the sympathetic strings. The large dot marks Sa, and the small dots mark the other notes of the scale. See the table below. |
 | **Scale box** (shows **BILAWAL**, **KALYAN**, **KHAMAJ**, **KAFI**, **ASAVARI**, **BHAIRAVI**, **BHAIRAV**, **POORVI**, **MARWA**, **TODI** or **CHROMATIC**) | Sets the scale used to tune the sympathetic strings. You can select one of the ten thaats or a chromatic scale containing every semitone. See the table below. |
 | **The picture** | Shows the 13 sympathetic strings. See [The picture](#the-picture) below. |
 
-### The key and scale boxes
+### The key and scale
 
-Click a box to open its list of options, then click an option to select it. The box under the mouse pointer has a thick outline, and the title line displays its full value, for example `KEY C` or `SCALE BILAWAL (MAJOR)`. The scale list displays each thaat and its Western equivalent, where one exists.
+Click a piano key to select the key. Click the scale box to open its list of options, then click an option to select it. The title line displays the full value, for example `KEY C` or `SCALE BILAWAL (MAJOR)`. The scale list displays each thaat and its Western equivalent, where one exists.
 
-**Sa** is the tonic, which is the first note of the scale and the note to which the music returns. Set the key box to the tonic of your music. For keys C to F, Sa is in the same octave as middle C. For keys F# to B, Sa is in the octave below. This keeps Sa within the typical pitch range of a real sitar.
+**Sa** is the tonic, which is the first note of the scale and the note to which the music returns. Set KEY to the tonic of your music. For keys C to F, Sa is in the same octave as middle C. For keys F# to B, Sa is in the octave below. This keeps Sa within the typical pitch range of a real sitar.
 
 | Key | Sa |
 |---|---|
@@ -177,7 +191,9 @@ When you change the key or scale, the pitches of the sympathetic strings change 
 
 ### The picture
 
-The picture to the right of the boxes represents each of the 13 sympathetic strings as a line. The lowest-pitched string is at the top and is the longest, reflecting the arrangement of sympathetic string pegs along the neck of a sitar. Each line ends at a small mark on the right representing the bridge. A silent string appears as a pale straight line. A vibrating string is animated, with the amplitude of the movement indicating the strength of its vibration. You can play a note and observe which strings respond. Notes within the selected key and scale cause several strings to vibrate. Notes outside the scale cause few or no strings to vibrate.
+The second view shows the 13 sympathetic strings as lines. The lowest-pitched string is at the top and is the longest, reflecting the arrangement of sympathetic string pegs along the neck of a sitar. The name of each string's note is next to its peg. A vibrating string moves, with the amplitude of the movement indicating the strength of its vibration. You can play a note and observe which strings respond.
+
+The right side of the view shows the components that affect the sound after the strings. It displays the body of the sitar, the curve of the TONE filter, and an arch that represents the room. The body becomes darker as BODY is raised. When BODY is set to zero, the body is replaced by a pickup.
 
 ## OUT
 
@@ -188,11 +204,68 @@ The picture to the right of the boxes represents each of the 13 sympathetic stri
 | **ROOM** | Sets the amount of reverb. At zero, the reverb is disabled. The reverb tail lasts about 2 seconds at any setting. Increasing ROOM also slightly reduces the level of the direct signal. At 100 %, the direct signal is at half its original level. |
 | **LEVEL** | Sets the output level. At 50 %, a single hard pluck at full velocity produces a peak of about 4 V. Above about 4.5 V, a soft limiter gradually reduces the signal peaks. |
 
+## PEDAL BOARD
+
+![The pedal board](../images/sitar_pedal_board.jpg)
+
+The pedal board is located at the bottom of the screen. The sound of the sitar passes through up to four pedals, from left to right, before the reverb and LEVEL. The modulation sources below the pedals can be connected to the pedals' knobs with cables.
+
+| Control | What it does |
+|---|---|
+| **Name key** | Displays the name of the pedal in the slot. Click to open the list of pedals and choose another pedal or **Empty**. If the chosen pedal is already in another slot, the two pedals change places. |
+| **Footswitch** | The round button at the top right of a pedal turns it on or off. The lamp next to it is lit when the pedal is on. When a pedal is off, it passes the sound through unchanged. |
+
+There is one pedal of each type. Each pedal keeps its settings when you move it, turn it off or remove it from the board. An empty slot passes the sound through unchanged.
+
+### The players
+
+These three pedals generate their own sounds and add them to the sitar signal. Only the pedals to the right of each accompaniment pedal process its sound.
+
+| Pedal | Controls | What it does |
+|---|---|---|
+| **DRONE** | **RATE**, **TUNE**, **LEVEL** | A tanpura that plays while a key is held and for a few seconds after you release it. It is tuned to KEY. RATE sets the speed of the plucks, from about 38 to 150 per minute. TUNE selects the note of its first string: Pa (the fifth), Ma (the fourth) or Ni (the seventh). |
+| **CHIKARI** | **RATE**, **STYLE**, **LEVEL** | The high rhythm strings of the sitar, which are strummed between the notes you play. RATE sets the speed, from 2 to 16 strokes per second. The strength of the strokes depends on the velocity of the last note. STYLE selects one of six stroke patterns. Four of these patterns also pluck the held note again once per cycle, so you can play a **jhala** (a fast rhythmic passage) by holding a single key. |
+| **TABLA** | **BPM**, **TALA**, **LEVEL** | A pair of drums tuned to KEY. BPM sets the tempo, from 50 to 250 beats per minute. TALA selects the rhythmic cycle: Teental (16 beats), Keherwa (8), Dadra (6), Rupak (7), Jhaptal (10) or Ektal (12). The tabla starts on the first beat of the cycle when you play a key, and stops at the start of a cycle after you release all keys. While the tabla plays, the CHIKARI strokes are synchronized with its beats. |
+
+### The effects
+
+| Pedal | Controls | What it does |
+|---|---|---|
+| **FUZZ** | **FUZZ**, **TONE**, **LEVEL** | Adds heavy distortion. FUZZ increases the signal level by 6 to 46 dB before two stages of clipping. TONE sets the cutoff frequency of a low-pass filter after the distortion, from 700 Hz to 8.4 kHz. |
+| **WAH** | **PEDAL**, **PEAK**, **MIX** | A band-pass filter with a resonant peak. PEDAL sets its frequency, from 350 Hz to 2.3 kHz. PEAK sets the sharpness of the peak. Connect a modulation source to PEDAL to vary the filter frequency automatically. |
+| **PHASER** | **RATE**, **DEPTH**, **FDBK** | Produces a sweeping effect. RATE sets the speed, from 0.05 to 8 Hz. FDBK makes the sweep more pronounced. |
+| **TREMOLO** | **RATE**, **DEPTH**, **WIDE** | Varies the level at a rate of 0.5 to 20 Hz. WIDE adjusts the effect from simultaneous level modulation in both channels to panning between the left and right channels. |
+| **ROTARY** | **SPEED**, **WIDE**, **MIX** | Simulates a loudspeaker cabinet with a rotating horn. SPEED sets the rotation speed, from 0.4 to 8 turns per second. Speed changes take effect gradually. WIDE sets the distance between the two microphones. |
+| **SUSTAIN** | **SUST**, **BITE**, **LEVEL** | A compressor that raises the level of a note as it decays. BITE sets how much of the initial pluck is preserved. |
+| **ECHO** | **TIME**, **RPT**, **MIX** | Simulates a tape echo. TIME sets the time between echoes, from 40 ms to 1.2 seconds. RPT sets how many times the echo repeats. |
+| **REVERSE** | **TIME**, **FDBK**, **MIX** | Plays short sections of the sound backwards. TIME sets the length of each section, from 0.1 to 0.8 seconds. |
+| **SPRING** | **TAIL**, **TONE**, **MIX** | A spring reverb. TAIL sets how long the reverb lasts. |
+| **PITCH** | **PITCH**, **FDBK**, **MIX** | Adds a copy of the sound shifted up or down by up to 12 semitones. FDBK feeds the copy back, so each repeat is shifted again. |
+| **RING MOD** | **FREQ**, **EDGE**, **MIX** | Multiplies the sound by an oscillator signal to produce metallic tones. FREQ sets the frequency of the oscillator, from 20 Hz to 5 kHz. EDGE changes its waveform from sine to square. |
+
+### The modulation sources
+
+Six modulation sources are located below the pedals. They affect only the pedals.
+
+| Source | Controls | What it does |
+|---|---|---|
+| **LFO A** and **LFO B** | **RATE** and a waveform box | Produce repeating modulation at frequencies from 0.05 Hz to 30 Hz. Click the box to select the next waveform: triangle, sine, saw, square, or sample and hold. |
+| **ENV A** and **ENV B** | **A** and **D** | Produce envelopes that start with every new note. A sets how long the envelope takes to rise, and D sets how long it takes to fall. |
+| **SEQ A** and **SEQ B** | **RATE** and eight steps | Produce sequences of eight values. Drag a bar up or down to set the value of a step. RATE sets the number of steps per second, up to 20. At zero, the sequence advances by one step with each new note. |
+
+Each source has a jack at its top edge and can be connected to one knob.
+
+- **Drag from the jack** to a pedal's knob to connect it. A cable shows the connection.
+- **Click the jack** to choose a knob from a list. Choose **Nothing** to disconnect the source.
+- **Adjust the amount** with the bar at the bottom of the source. Drag it to the right of the centre for positive modulation or to the left for negative modulation.
+
+A small dot beside the knob shows its current modulated value. A cable connected to a pedal that is not on the board has no effect.
+
 ## Modulating with P1 and P2
 
-Every on-screen control can be assigned as a modulation target for P1 and P2, including the key and scale boxes. Sitar has no functions, so there are no trigger targets.
+Every on-screen control can be assigned as a modulation target for P1 and P2, including the key, the scale and the pedal board. Sitar has no functions, so there are no trigger targets.
 
-In the target selection window, the controls are grouped under the PLUCK, BRIDGE, STRING, MEEND, TARAF and OUT tabs. The TARAF tab contains the controls from the SYMPATHETIC STRINGS section (RING, KEY and SCALE).
+In the target selection window, the controls are grouped under the PLUCK, BRIDGE, STRING, MEEND, TARAF and OUT tabs, followed by tabs for the pedal board. The TARAF tab contains the controls from the SYMPATHETIC STRINGS section (RING, KEY and SCALE).
 
 - **BEND** uses a scale of 1 V per octave. Because BEND has a range of one octave, 1 V covers its entire range, and each semitone corresponds to 1/12 V. The modulated value is limited to the knob's range, so negative voltages have no effect when the knob is at zero.
 - **VEL**, **GLIDE**, **RING**, **ROOM** and **LEVEL** are unipolar (0 V to 10 V). All other controls are bipolar.
@@ -205,10 +278,11 @@ In the target selection window, the controls are grouped under the PLUCK, BRIDGE
 - **Tanpura-style drones.** Reduce HARD, set POINT closer to 50 % and use a long DECAY. Hold notes on Sa and Pa to hear how their overtones develop.
 - **A plainer plucked string.** Set JAWARI to zero to remove the buzz. With BODY also set to zero, the sound is that of a steel string without the effect of the instrument's body.
 - **Electric sitar.** Reduce BODY towards zero for a sound with less body resonance and more bass. Use TONE to adjust the brightness.
-- **Match the sympathetic strings to your music.** Set the key box to the tonic of your music and select the thaat that contains its notes. If the music uses notes that do not fit within any thaat, select CHROMATIC. Use the picture to check which notes cause the sympathetic strings to vibrate.
+- **Match the sympathetic strings to your music.** Set KEY to the tonic of your music and select the thaat that contains its notes. If the music uses notes that do not fit within any thaat, select CHROMATIC. Use the picture to check which notes cause the sympathetic strings to vibrate.
 - **Let the sympathetic strings ring on.** RELEASE does not affect the sympathetic strings, so a short RELEASE stops the played note while the sympathetic strings continue to vibrate. Increase RING to make the sympathetic strings more audible after each note.
 - **Playing meend.** Select Legato mode from the right-click menu and play overlapping notes to change pitch without plucking the string again. Increase GLIDE for slower pitch changes. Play a new note without overlapping the previous one to pluck the string again.
 - **Bending with a P input.** Assign BEND to P1 with a depth of 100 % and connect a pitch envelope or a sequencer's pitch output. Each 1/12 V raises the pitch by one semitone. Because BEND only raises the pitch, play the note at the desired starting pitch and bend upwards from it.
+- **Play with accompaniment.** Add DRONE, CHIKARI and TABLA to the pedal board, set KEY to the tonic of your music, and hold or play a few notes. The presets Evening Raga, Sitar Jhala and Sitar And Tabla use these pedals.
 - **Chords.** Sitar can play chords of up to 6 notes. There is a short delay between each pluck to reproduce the timing of a player plucking across the strings. If chords are too loud, reduce LEVEL.
 - **Suggested P1/P2 targets** include BEND for controlling meend with a controller or envelope, JAWARI for adjusting the bridge while notes continue to vibrate, POINT and HARD for varying the tone between notes, and RING for adjusting the level of the sympathetic strings.
 

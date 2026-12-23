@@ -1,6 +1,6 @@
 # GATrigSample
 
-A triggered sample player that plays a loaded audio file from a configurable start position each time it receives a trigger. Supports V/OCT pitch control for chromatic playback and CV-controllable start position for sample slicing. Loads WAV, MP3, OGG, and FLAC files with automatic sample rate conversion, making it well suited for drum hits, one-shot sound effects, vocal chops, and pitched sample playback.
+This module plays a loaded audio file from a configurable start position to a configurable end position each time it receives a trigger. It supports V/OCT pitch control for chromatic playback and CV-controllable start and end positions for sample slicing. It loads WAV, MP3, OGG, and FLAC files with automatic sample rate conversion. It is suitable for drum hits, one-shot sound effects, vocal chops, and pitched sample playback.
 
 ## Inputs
 
@@ -9,13 +9,14 @@ A triggered sample player that plays a loaded audio file from a configurable sta
 | 0 | TRIG | Trigger | Trigger input for starting sample playback. A rising edge (crossing above 1.0V) restarts playback from the current start position, cutting off any in-progress playback. |
 | 1 | V/OCT | Control (CV) | Pitch control following the 1V/octave standard. Added to the PITCH knob value before conversion to a playback speed multiplier via 2^V. 0V plays at original pitch, +1V doubles speed (one octave up), -1V halves speed (one octave down). |
 | 2 | STRT | Control (CV) | Start position CV input. 0-10V maps to 0.0-1.0 (beginning to end of sample), added to the START knob value. The combined value is clamped to 0.0-1.0. |
+| 3 | END | Control (CV) | End position CV input. A 10V change moves the end position by the full length of the sample. The value is added to the END knob value, and the sum is clamped to 0.0-1.0. Use negative voltages to move the end position to an earlier point. |
 
 ## Outputs
 
 | Port | Label | Type | Description |
 |------|-------|------|-------------|
-| 3 | L | Audio | Left channel audio output, scaled and clamped to +/-5V. |
-| 4 | R | Audio | Right channel audio output, scaled and clamped to +/-5V. For mono samples, this outputs the same signal as the L output. |
+| 4 | L | Audio | Left channel audio output, scaled and clamped to +/-5V. |
+| 5 | R | Audio | Right channel audio output, scaled and clamped to +/-5V. For mono samples, this outputs the same signal as the L output. |
 
 ## Parameters
 
@@ -23,6 +24,7 @@ A triggered sample player that plays a loaded audio file from a configurable sta
 |-----------|------|-------|---------|-------------|
 | PITCH | Knob | -2.0 to +2.0 | 0.0 | Pitch offset in V/OCT units. At 0.0, the sample plays at its original pitch (adjusted for sample rate differences). +1.0 doubles the speed (one octave up), -1.0 halves it (one octave down). Added to the V/OCT input before computing the playback speed multiplier. |
 | START | Knob | 0.0 to 1.0 | 0.0 | Base start position as a fraction of the sample length. 0.0 is the beginning, 1.0 is the end. Added to the STRT CV input (divided by 10) to determine where playback begins on each trigger. |
+| END | Knob | 0.0 to 1.0 | 1.0 | Base end position as a fraction of the sample length. 1.0 is the end of the sample. This value is added to the END CV input (divided by 10) to determine where playback stops. |
 | Sample | Text (read-only) | -- | -- | Displays the filename of the currently loaded sample. |
 | Load Sample | Button | -- | -- | Opens a file browser to select an audio file (WAV, MP3, OGG, FLAC). The sample is loaded into memory and available for playback immediately. |
 
@@ -34,7 +36,7 @@ When a trigger is received, the module calculates a start position from the STAR
 
 ### Trigger Detection
 
-The module detects rising edges on the TRIG input by monitoring when the voltage crosses above 1.0V. Each rising edge restarts playback from the calculated start position, even if the previous playback has not yet finished. Playback continues until the end of the sample is reached, at which point the module goes silent and outputs 0V on both channels.
+The module detects rising edges on the TRIG input by monitoring when the voltage crosses above 1.0V. Each rising edge restarts playback from the calculated start position, even if the previous playback has not yet finished. Playback continues until the end position is reached, at which point the module stops playback and outputs 0V on both channels.
 
 ### Start Position
 
@@ -46,6 +48,17 @@ startSample = startFraction * sampleLength
 ```
 
 The STRT CV input uses a 0-10V range, where 10V corresponds to the end of the sample. This is added to the START knob value (already in the 0.0-1.0 range), and the sum is clamped. This means the knob sets a base position and the CV can shift it forward, or both can be used together to span the full sample.
+
+### End Position
+
+The end position is calculated continuously, not just when a trigger is received:
+
+```
+endFraction = clamp(END_knob + (END_CV / 10.0), 0.0, 1.0)
+endSample = endFraction * sampleLength
+```
+
+Playback stops when it reaches the end position. The last 64 samples of the file before the end position are faded out to avoid a click. If the end position is before the start position, no audio is played.
 
 ### Pitch and Playback Speed
 
@@ -73,7 +86,7 @@ The module reads samples using linear interpolation to produce smooth output at 
 
 ### One-Shot Behavior
 
-This is a one-shot player: playback starts on trigger and runs to the end of the sample, then stops. There is no looping. Retriggering before the sample finishes will immediately restart playback from the new start position, cutting off any remaining audio from the previous trigger.
+The module is a one-shot sample player. Playback starts when a trigger is received and stops when it reaches the end position. There is no looping. Retriggering before the sample finishes immediately restarts playback from the new start position, cutting off any remaining audio from the previous trigger.
 
 ## Tips
 

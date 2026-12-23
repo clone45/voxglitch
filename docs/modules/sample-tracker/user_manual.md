@@ -13,11 +13,11 @@ I comes with a large number of effects that may also be sequenced.
 ![Quick Start](./images/quickstart.jpg)
 
 1. Add Sample Tracker to your patch
-2. In the module's context window, right-click and choose Load sample.  Samples that are between 30 seconds and a few minutes work best.
-3. Click anywhere in the grid, then press Ins four times to make four rows.  You can also right click on the grid and select Insert Row
-4. Click the first row’s POS cell, then click a spot on the waveform to set that row’s start position. Repeat for the other rows
-5. Patch a clock into CLK
-6. Patch L and R to your audio interface
+2. Click the LOAD SAMPLE button in the empty waveform and choose a file.  You can also drop a file onto the module, or right-click the module and choose Load sample....  Samples that are between 30 seconds and a few minutes work best.
+3. Click anywhere in the grid, then press Ins four times to make four rows.  You can also right-click the grid and select Insert row
+4. Click the first row’s POS cell, then click a point on the waveform to set that row’s start position. Repeat for the other rows.  As a shortcut for steps 3 and 4, hold Shift and click the waveform. Each click adds a row that starts at that point
+5. Patch a clock into CLOCK
+6. Patch LEFT and RIGHT to your audio interface
 
 The script plays from row 1 on the first clock edge and repeats when it runs off the last row. Each row lasts four clock steps until you change its LEN.
 
@@ -31,28 +31,29 @@ Here are a few more quick tips, just in case you want to jump in without reading
 
 # Inputs and Outputs
 
+The inputs are to the left of the screen, and the outputs are to the right of it.
 
 ## Inputs
 
-- CLK (gate/trigger): Clock input is required for stepping through the tracker's sequencer.  
-- RST (gate/trigger): Rearms the script to row 1, fades the audio, turns all four FX slots off
+- CLOCK (gate/trigger): Clock input is required for stepping through the tracker's sequencer.  
+- RESET (gate/trigger): Resets the script to row 1, fades the audio, and turns all four FX slots off
 - V/OCT (1V/oct): (optional) Controls pitch.  In practice, a row's RATE is probably the more typical way of controlling a sample's pitch.  The v/oct input, which is added to the RATE, might be useful for transpositions.
-- POS (0–10V): (optional) The POS input is helpful if you want add slow variation of the module's sound, which otherwise might start to sound repetative.  Typically the playback position is controlled via each row's POS value.
+- POSITION (0–10V): (optional) The POSITION input can be used to introduce slow variation to the module's sound, which might otherwise become repetitive.  Typically the playback position is controlled via each row's POS value.
 
 ## Outputs
 
-- L: Left audio. In Multichannel mode this becomes a polyphonic cable carrying every channel of the file.
-- R: Right audio (channel 2). Mono files play on both L and R.
+- LEFT: Left audio. In Multichannel mode, this output carries every channel of the file over a polyphonic cable.
+- RIGHT: Right audio (channel 2). Mono files play on both LEFT and RIGHT.
 - ROW: 10V trigger when a PLAY, REV or SIL row starts.
 - END: 10V trigger when an END row runs, and when the script wraps off the bottom back to row 1.
 
 ## The RESET button
 
-Manual reset.
+The manual reset button is directly below the RESET input.
 
 ## Loading a sample
 
-Drop WAV, AIFF (.aiff/.aif) or MP3 onto the module, or right-click the module and choose Load sample.... Reopening a patch reloads the saved file path. Unload sample clears audio.
+When no sample is loaded, the waveform area shows a LOAD SAMPLE button. Click it to choose a file. You can also drop WAV, AIFF (.aiff/.aif) or MP3 files onto the module, or right-click the module and choose Load sample.... Both methods can also replace a sample that is already loaded. When a patch is reopened, the sample is loaded from the saved file path. Unload sample removes the loaded audio.
 
 ## Waveform and navigation
 
@@ -60,8 +61,8 @@ The waveform runs top-to-bottom to keep the panel compact. Overlays:
 
 - Time ruler at left
 - Markers for PLAY/REV rows that hold positions (triangle, horizontal line, and row number)
-- Loop band (amber) for the currently looping row
-- Playhead (red) while the script plays
+- Loop band (lightly shaded) for the currently looping row
+- Playhead (thick dark line) while the script plays
 
 Navigation:
 - Wheel: zoom in/out around the pointer
@@ -71,10 +72,11 @@ Navigation:
 ## Setting positions
 
 - Click anywhere on the waveform to set the selected row’s POS (PLAY/REV only).
+- Shift+click the waveform to add a PLAY row that starts at that point. The new row is inserted after the selected row and is automatically selected. This allows you to add multiple rows in the order you Shift+click the waveform. This also works when the table is empty.
 - Drag a marker to move that row’s position. Dragging a marker also selects its row.
 - Hold a dragged marker at the top/bottom edge to auto-scroll.
 
-Positions are absolute file frames. Loading a different sample keeps your row numbers and times; markers will land wherever those times are in the new file. Positions past the end of a shorter file simply play from its last frame.
+Positions are stored as absolute file frames. Loading a different sample preserves the row numbers and positions. Markers indicate the same frame positions in the new file. If the new file has a different sample rate, the times shown in POS change. A position past the end of a shorter file is set to its last frame. A REV row plays backward from that frame, and a PLAY row wraps around to the start of the file.
 
 
 ## Row types
@@ -83,7 +85,7 @@ Positions are absolute file frames. Loading a different sample keeps your row nu
 - REV: Same as PLAY, but reverse sample playback.
 - SIL: Silence for LEN steps; the playhead is held.
 - JUMP: Jump to another row. Costs no clock time and does not fire ROW.
-- END: Stop playback and ignore CLK until a reset.
+- END: Stop playback and ignore CLOCK until a reset.
 
 ## Columns
 
@@ -101,7 +103,7 @@ Blanks: POS and JIT are blank on SIL and END rows; JIT is also blank on JUMP row
 
 Dim values mean “do nothing here” (keep). For example, a dim POS is “continue,” a dim RATE is “keep the current rate,” a dim PROB of 100 means “always,” and a dim “.” in an FX cell means “keep.” A JUMP with -> ? points to a deleted row.
 
-While playing, the active row is tinted, and a small meter under “#” shows remaining steps.
+During playback, the active row is shaded, and a small meter under “#” shows the remaining steps.
 
 ## Editing a cell
 
@@ -134,7 +136,10 @@ Using (+/-) on a cell affects all selected rows.  So, for example, if you have f
 
 ## Rows and blocks
 
-- Ins: Insert one row after the selection
+- Ins: Insert one row after the selection. If the table is empty, click it first to give it keyboard focus
+- Right-click a row and choose Insert row: Insert one row after that row. Right-click the space under the last row, or an empty table, to insert a row at the end
+- Double-click the space under the last row: Add a row at the end
+- Shift+click the waveform: Insert a row that starts at that point, after the selection
 - Ctrl+D: Duplicate the selected rows
 - Ctrl+Del: Delete the selected rows
 - Ctrl+Up/Down: Move the selected rows up/down
@@ -196,18 +201,20 @@ LOOP repeats a slice of the audio until LEN runs out.  The value of loop control
 
 ![Editing an effect slot's parameters](./images/effects-params.jpg)
 
-The Sample Tracker has a large variety of effects that can be automated using the tracker sequencer.  There are four sample "slots", meaning that you can have 4 samples running in series at a time.  Each row of the tracker sequencer has four effect cells labeled FX1 through FX4.  These cells are used to enable or disable an effect for that row in the sequence.
+The Sample Tracker provides a variety of effects that can be automated using the tracker sequencer.  There are four effect "slots", allowing 4 effects to run in series at the same time.  Each row of the tracker sequencer has four effect cells labeled FX1 through FX4.  These cells are used to enable or disable an effect for that row in the sequence.
 
 Row FX cell options are:
 - . (dim): This means, don't turn on or off an effect.  Just keep it as-is.
 - ON: Enable the effect
 - OFF: Disable the effect.
 
-The effects strip directly under the main sequencer shows one slot at a time.  The four numbered chips at its left choose the slot; the strip follows the sequencer cursor too, so putting the cursor in the FX2 column shows slot 2.  A lit chip number means that slot's effect is currently on.  To the right of the chips are the slot's effect name, with a lamp that lights while the effect is running, and the two parameter bars with their values for the row the cursor is on.
+The effects strip directly under the main sequencer shows one slot at a time.  The four numbered chips on the left select the slot. The displayed slot also follows the sequencer cursor. For example, placing the cursor in the FX2 column displays slot 2.  The chip for the displayed slot is filled in.  A small square in the upper right corner of a chip indicates that the slot's effect is currently enabled.  Below the chips is the slot's effect name and a round indicator that turns dark when the effect is enabled.  The right side of the strip displays the two parameter bars and their values for the row containing the cursor.
 
 ## Choosing an effect
 
 Click a chip to choose the slot, then right-click (or left-click) anywhere else in the strip to open its context menu. Under Effect, select the effect to assign to the slot, or choose None.
+
+You can also right-click any FX1 to FX4 cell in the table. Its menu has the same Effect submenu. The selected effect is assigned to the slot and applies to that FX column in every row.
 
 ## The two value bars
 
@@ -217,7 +224,7 @@ Each FX cell also carries two narrow bars (Bar 1 and Bar 2), each mapped to one 
 
 # Keyboard Reference
 
-The grid takes the keyboard once you click a cell. The cursor cell’s ring turns green when it has focus.
+The grid receives keyboard focus when you click a cell. The cursor cell has a dark fill while the grid has keyboard focus and displays only an outline otherwise.
 
 ## Moving
 
@@ -272,8 +279,12 @@ The grid takes the keyboard once you click a cell. The cursor cell’s ring turn
 |--------|--------|
 | Wheel over the selected cell | Step that cell’s value |
 | Shift + wheel over a selected FX cell | Step that slot’s first value bar by 5 |
-| Wheel anywhere else in the grid | Scroll the list |
+| Drag the scroll bar at the right of the grid | Scroll the list |
+| Click above or below the scroll bar's thumb | Scroll the list by a page |
+| Double-click under the last row | Add a row at the end |
 | Wheel over the waveform | Zoom |
+| Click the waveform | Set the selected row's POS |
+| Shift + click the waveform | Add a row that starts at that point, after the selection |
 
 
 

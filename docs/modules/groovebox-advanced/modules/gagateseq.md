@@ -55,7 +55,7 @@ The CHAIN OUT trigger pulse lasts exactly 1ms regardless of sample rate (`sample
 
 ## Tips
 
-- For basic rhythmic patterns, connect a GAClock to CLK and toggle steps ON to create kick, snare, or hi-hat patterns. Set LEN to 16 for standard 4/4 patterns or to odd values like 7 or 11 for polymetric rhythms.
+- For basic rhythmic patterns, connect a GABPMClock or GATrackClk to CLK and toggle steps ON to create kick, snare, or hi-hat patterns. Set LEN to 16 for standard 4/4 patterns or to odd values like 7 or 11 for polymetric rhythms.
 - Chain two or more GAGateSeq modules together to build patterns longer than 32 steps: connect the first module's C.OUT to the second module's C.IN, and feed the same clock to both CLK inputs. The first module plays its steps, then hands off to the second.
 - Use the LEN CV input with an LFO or random source to create evolving patterns that change length over time. A slow triangle LFO on LEN produces patterns that gradually lengthen and shorten.
 - Combine GAGateSeq with a GAProb module on the output to add probability-based gate dropping to an otherwise fixed pattern.

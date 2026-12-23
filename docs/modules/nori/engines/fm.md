@@ -106,7 +106,7 @@ TIME also scales the three filter envelope times. The values displayed in the ti
 
 - **Use BRIGHT first.** BRIGHT is the quickest way to adjust the brightness of a preset because it adjusts all modulation amounts together.
 - **Use TIME to adjust sound duration.** Increase TIME to lengthen the decay of a plucked sound or the attack of a pad. Decrease TIME for shorter, more percussive sounds.
-- **Use caution when selecting other algorithms.** Changing ALGO changes the connections between operators without changing their individual settings. This often produces harsh sounds. Double-click ALGO to return to algorithm 1, or select the preset again to restore its original algorithm.
+- **Use caution when selecting other algorithms.** Changing ALGO changes the connections between operators without changing their individual settings. This often produces harsh sounds. Double-click ALGO to return to the preset's original algorithm.
 - **Check whether a preset responds to velocity.** If none of the preset's operators have velocity sensitivity, neither the VEL input nor VELOCITY will affect the sound.
 - **Use the filter for analog-style sounds.** Reduce CUTOFF from Open and set ENV to the right of centre to vary the cutoff frequency during each note.
 - **Suggested P1/P2 targets** include BRIGHT for changes in timbre, TIME for note duration, LFO PITCH for vibrato, VELOCITY for dynamics in velocity-sensitive presets, and PUNCH for a downward pitch transition at the start of each note.

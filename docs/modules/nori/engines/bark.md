@@ -87,9 +87,9 @@ The curve shows the pickup's response across the bar's range of movement. It is 
 
 - **The dotted vertical line** marks the centre of the pickup, where the curve reaches its maximum.
 - **The solid vertical line** marks the bar's resting position. OFFSET moves it to the right of the centre. With REED, the line is slightly further to the right than with TINE at the same OFFSET setting.
-- **The lit band** around the solid line indicates the range of the bar's movement on either side of its resting position.
+- **The shaded band** around the solid line indicates the range of the bar's movement on either side of its resting position.
 
-If the lit band covers a nearly linear portion of the curve, the note is clean. If the band extends across the peak or a curved portion of the response, the pickup produces distortion.
+If the shaded band covers a nearly linear portion of the curve, the note is clean. If the band extends across the peak or a curved portion of the response, the pickup produces distortion.
 
 The horizontal scale is measured in pickup gaps, so DISTANCE does not change the shape of the curve. It changes the width of the band instead. A closer pickup causes the same vibration amplitude to cover a larger portion of the curve.
 

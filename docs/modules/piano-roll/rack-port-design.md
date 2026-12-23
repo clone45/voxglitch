@@ -42,6 +42,14 @@ are stated plainly; the places where the first reading was **wrong** are marked
 
 The control bar collapses from six controls to three: **Snap · Track · REC**.
 
+> **Update, 2026-12-20:** the transport strip is back (RESET, STOP, PLAY), at Bret's
+> request, because stopping the pattern meant stopping the clock. The buttons gate the
+> external clock; there is still no internal clock.
+>
+> MON was added the same day: the recording inputs pass through to the active track,
+> layered with the sequence. Chosen over a separate set of PREVIEW inputs, which would
+> need the keyboard patched twice and raise the same question about existing notes.
+
 ---
 
 ## 3. What survives, and gets more important

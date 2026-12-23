@@ -26,18 +26,17 @@ Wind plays up to 8 notes at once. Each note includes all the ranks set using the
 
 ## The screen
 
-The screen is divided into sections, each with a heading bar. From top to bottom, the sections are:
+The screen consists of five views, arranged from top to bottom. Each view contains a drawing and the controls that affect it:
 
-- **INSTRUMENT**
-- **WIND**
-- **EXCITER** and **PIPE**, side by side
-- **RANKS**
-- **TREMULANT** and **CHEST**, side by side
-- **PLAY** and **ROOM**, side by side
+1. **The instrument.** The view contains the instrument keys, a drawing of the selected instrument, and the WIND and PLAY controls.
+2. **Inside the instrument.** The view contains a cross-section of the selected instrument and the EXCITER and PIPE controls.
+3. **The ranks.** The view contains the RANKS sliders, with a pipe above each slider.
+4. **The wind chest.** The view contains the TREMULANT and CHEST controls.
+5. **The room.** The view contains the ROOM controls, LEVEL and the output meter.
 
-Use the scroll bar at the right edge of the screen to access the lower sections.
+Use the scroll bar at the right edge of the screen to move between the views.
 
-The INSTRUMENT section contains fourteen **instrument keys** and a **wind gauge**. Click a key to select an instrument. The selected key has a thick outline. The RANKS section contains six vertical **sliders** (faders). All other controls are knobs.
+The drawings show the current settings and respond to the notes you play. Except for the instrument keys, the controls are knobs and sliders.
 
 The LIP, BITE, BORE and BRIGHT knobs adjust their parameters **relative to the instrument's own voicing**. At the centre position, each knob uses the original setting for the selected instrument. Turning the knob left or right adjusts the parameter relative to that setting. Selecting a different instrument does not change the knob positions. The adjustments are applied relative to the newly selected instrument's own voicing.
 
@@ -56,11 +55,11 @@ On the routing screen, the engine's controls are grouped under the tabs INSTRUME
 
 ## INSTRUMENT
 
-This section is used to select the instrument and monitor the wind pressure.
+The first view is used to select the instrument and to monitor the notes and the wind pressure.
 
 ### The instrument keys
 
-The keys are arranged in four rows. The labels on the left identify the instrument family of each row: **FLUE** for the first two rows, **REED** for the third row and **FREE REED** for the fourth row. Click a key to select an instrument. Changing the instrument does not change the positions of any knobs or sliders.
+The fourteen keys are arranged in two rows. The top row contains the flue pipes. The bottom row contains the beating reeds, followed by the free reeds. Click a key to select an instrument. The selected key is dark. Changing the instrument does not change the positions of any knobs or sliders.
 
 | Key | Family | What it is |
 |---|---|---|
@@ -72,7 +71,7 @@ The keys are arranged in four rows. The labels on the left identify the instrume
 | **PAN PIPES** | Flue, stopped | Stopped cane pipes with a breathy tone. |
 | **OCARINA** | Flue, vessel | A vessel flute with an almost pure tone. |
 | **ORGAN REED** | Beating reed, conical | An organ reed stop with a bright tone. |
-| **VOX HUMANA** | Beating reed, cylindrical | An organ reed stop designed to imitate the human voice, with a strong, narrow resonance. |
+| **VOX** | Beating reed, cylindrical | The vox humana, an organ reed stop designed to imitate the human voice, with a strong, narrow resonance. |
 | **OBOE** | Beating reed, conical | An oboe. |
 | **CLARINET** | Beating reed, cylindrical | A clarinet with a hollow tone containing mainly odd-numbered harmonics. |
 | **HARMONIUM** | Free reed | A reed organ. |
@@ -81,17 +80,28 @@ The keys are arranged in four rows. The labels on the left identify the instrume
 
 The Instrument control can be modulated from P1 or P2. Modulation selects among the fourteen instruments in the order of the keys.
 
+### The drawing
+
+The drawing below the keys shows the selected instrument. The organ stops (PRINCIPAL, BOURDON, STRING, ORGAN REED and VOX) are shown as a row of organ pipes. The other instruments are each shown individually.
+
+While you play, the drawing shows the notes that are sounding. For example, the sounding pipes of the organ and the pan pipes become dark, and the fingers shown on the ocarina move to uncover its holes. On the harmonica, an arrow pointing into a hole indicates a blown note, and an arrow pointing out of a hole indicates a drawn note.
+
+When CHIFF is above zero, a small cloud of air appears in the drawing at the start of each note. Higher CHIFF settings produce larger clouds.
+
+The text in the upper right corner of the drawing shows the instrument family: **FLUE**, **REED** or **FREE REED**. It is replaced by a message when the wind pressure has one of these effects:
+
+| Message | Meaning |
+|---|---|
+| **TOO LITTLE WIND** | The pressure is too low for the instrument to produce a normal tone. |
+| **OVERBLOWN** | A flue pipe is sounding in its next register. |
+| **REED HELD SHUT** | The pressure is holding a beating reed shut. |
+| **UPPER REGISTER** | A beating reed is sounding in its upper register due to the OVERBLOW setting. |
+
 ### The wind gauge
 
-The vertical column on the right of the section displays the wind pressure using the same scale as the PRESSURE knob. Two dotted lines divide the column into three zones, with labels on the right:
+The gauge to the left of the PRESSURE knob is a curved glass tube containing liquid. The height of the liquid in the right side of the tube shows the wind pressure, using the same scale as the PRESSURE knob. The triangular pointer beside the tube indicates the PRESSURE setting, including any P1/P2 modulation. Two bars mark the ends of the scale. At the bottom, the pale bar marks the range in which the instrument does not sound (below 25 %). At the top, the dark bar marks the range of high pressure (above 85 %).
 
-- **OFF** is the bottom zone (below 25 %). The instrument does not produce a tone at this pressure.
-- **SPEAKS** is the middle zone (25 % to 85 %). This is the normal playing range.
-- The top zone (above 85 %) has a label that depends on the instrument family. Flue pipes use **OVER**, as they begin to overblow near the top of the range. Beating reeds use **HARD** to indicate high blowing pressure. Free reeds use **LOUD**.
-
-A horizontal mark across the column extends to the left and indicates the PRESSURE setting, including any P1/P2 modulation.
-
-While a note sounds, the column fills from the bottom to indicate the actual pressure of the most recently played note. The fill level increases at the start of the note according to SPEECH and decreases after the note is released according to RELEASE. The gauge also shows the effects of velocity (through VEL), the tremulant and the sag. For beating reeds and free reeds, it also shows the additional pressure applied by CHIFF at the start of a note and by OVERBLOW. The column is empty when no notes are sounding.
+While a note sounds, the liquid shows the actual pressure of the most recently played note. It rises at the start of the note according to SPEECH and falls after the note is released according to RELEASE. The gauge also shows the effects of velocity (through VEL), the tremulant and the sag.
 
 ## WIND
 
@@ -103,6 +113,19 @@ While a note sounds, the column fills from the bottom to indicate the actual pre
 | **BREATH** | Sets the amount of wind noise. The noise level varies with the pressure of each note. BREATH also increases fluctuations in the jet or reed, producing a breathier tone. At zero, there is no added wind noise. |
 | **VEL** | Sets how much note velocity affects the pressure of each note. At the maximum setting, notes played at the lowest velocity have about 65 % of the pressure of notes played at the highest velocity. Because pressure affects both tone and level, velocity changes both. With PUSH above zero, notes played at lower velocities also have a slightly lower pitch. At zero, every note sounds at the same pressure, as on an organ. |
 | **PUSH** | Sets the amount of pitch variation caused by changes in pressure, up to 40 cents in either direction. The title line shows the maximum pitch bend, for example `+/-8 cents`. Pressure above the instrument's reference pressure raises the pitch, and pressure below it lowers the pitch. This applies to pressure changes at the start and end of each note, as well as changes caused by velocity, the tremulant, sag and any modulation of PRESSURE. Because the pitch variation is relative to the instrument's reference pressure, a PRESSURE setting other than 60 % also makes held notes slightly sharp or flat. At zero, the pitch remains constant, as on an organ. Higher settings reproduce the pitch variations produced by flute or reed instrument players. |
+
+## PLAY
+
+| Control | What it does |
+|---|---|
+| **BEND** | Adjusts the pitch of all notes by up to two semitones in either direction. The centre position is zero. |
+| **GLIDE** | Sets the duration of the gradual pitch transition between notes, from 2 milliseconds to 1 second. At zero, the title line shows `Off` and pitch changes occur immediately. GLIDE also works in Poly mode, where the pitch of each new note changes gradually from the pitch of the most recently played note. |
+
+## Inside the instrument
+
+![Inside the instrument](../images/wind_inside.jpg)
+
+The second view shows a cross-section of the selected instrument. The flue pipe drawings show the air jet, the lip and the pipe. The beating reed drawings show the reed and its tube. The free reed drawings show the metal tongue above its slot. While a note sounds, the jet or reed moves, and the drawing shows the standing wave inside the pipe. The LIP, BITE, BORE, BRIGHT and BODY knobs change the corresponding parts of the drawing.
 
 ## EXCITER
 
@@ -127,6 +150,8 @@ The PIPE controls adjust the properties of the pipe or reed chamber and the tone
 
 ## RANKS
 
+![The ranks](../images/wind_ranks.jpg)
+
 On an organ, a **rank** is a set of pipes with one pipe for each key. A **stop** is a control that activates a rank. Organ builders name ranks according to the length of their lowest pipe in feet. An **8'** (eight-foot) rank sounds at the pitch of the key. Halving the pipe length raises the pitch by one octave. A 4' rank therefore sounds one octave higher, and a 16' rank sounds one octave lower.
 
 In Wind, each slider sets the level of one rank. All ranks use the selected instrument, including beating reeds, free reeds and flue pipes. The ranks of each note share the same wind pressure, so they start and stop together and respond to the tremulant in the same way.
@@ -145,11 +170,21 @@ The sliders have a nonlinear response. At the halfway position, the level is abo
 
 The second 8' rank added by DETUNE always uses the level set by the 8' slider. If the 8' slider is at zero, DETUNE only introduces tuning differences between the other ranks.
 
+### The pipes
+
+A pipe is drawn above each slider. Its length corresponds to the pitch of the rank for the most recently played note, and it becomes darker as the slider is raised. The longest pipes are drawn bent so that they fit on the screen. The two pipes above DETUNE represent the two 8' ranks.
+
 ### Using the sliders
 
 - **Click** anywhere on a slider's track to move the handle to that position.
 - **Drag** the handle up or down to adjust the level. If you start dragging directly on the handle, it follows the pointer from its current position without an initial change in level.
 - Double-clicking does not reset a slider, so two quick clicks can be used to adjust its position. To reset a slider, right-click it and use Rack's menu.
+
+## The wind chest
+
+![The wind chest](../images/wind_chest.jpg)
+
+The fourth view shows the wind chest as a bellows with weights on top. A pen attached to the bellows records the chest pressure on a strip of paper. The recording shows the regular wave of the tremulant and the reduction in pressure caused by SAG. The post to the right of the bellows also shows the sag. The row of pipes on the right becomes more uneven as SCATTER is raised.
 
 ## TREMULANT
 
@@ -170,14 +205,11 @@ The tremulant affects the chest pressure shared by all notes. Its delay is measu
 | **SAG** | Sets how much the chest pressure decreases as the number of sounding pipes increases. Wind counts all sounding pipes across all notes and ranks, including the second rank added by DETUNE. A single pipe causes no pressure reduction. As more pipes sound, the pressure decreases by up to half at the maximum setting. The pressure change takes about 60 milliseconds, so the pressure stabilizes shortly after a large chord is played. Lower pressure reduces the sound level and changes the tone. With PUSH above zero, it also lowers the pitch. At zero, the pressure remains constant regardless of how many pipes are sounding. |
 | **SCATTER** | Sets the amount of fixed variation between keys, simulating differences between the individual pipes of a real instrument. Each key has small variations in tuning (up to 6 cents), level (up to about 17 %) and response time (up to 30 %). These variations are fixed for each key and remain the same each time that key is played. At zero, there is no variation between keys. |
 
-## PLAY
-
-| Control | What it does |
-|---|---|
-| **BEND** | Adjusts the pitch of all notes by up to two semitones in either direction. The centre position is zero. |
-| **GLIDE** | Sets the duration of the gradual pitch transition between notes, from 2 milliseconds to 1 second. At zero, the title line shows `Off` and pitch changes occur immediately. GLIDE also works in Poly mode, where the pitch of each new note changes gradually from the pitch of the most recently played note. |
-
 ## ROOM
+
+![The room](../images/wind_room.jpg)
+
+The fifth view shows a building with pointed arches. The building becomes larger as SIZE is raised, and longer as DECAY is raised. The **OUT** meter shows the output level.
 
 | Control | What it does |
 |---|---|
@@ -193,8 +225,8 @@ The tremulant affects the chest pressure shared by all notes. Its delay is measu
 - **For a celeste or musette,** raise DETUNE slightly with the 8' slider up. Low DETUNE settings produce slow beating, while higher settings produce faster beating.
 - **For a solo flute or reed line,** select Legato mode and raise VEL, PUSH and BREATH. Use a tremulant with a moderate DEPTH and a DELAY of a few hundred milliseconds so that the vibrato begins after the note starts. In Legato mode, playing a new note while another is held changes the pitch without triggering a new attack or chiff. Raise GLIDE for a gradual pitch transition between notes.
 - **Use OVERBLOW to change register.** On the clarinet and the vox humana, setting OVERBLOW to 71 % or above raises the pitch by a twelfth. On the oboe and the organ reed, it raises the pitch by an octave. Route a CV to OVERBLOW to switch between registers while playing.
-- **Use PRESSURE near the limits of the speaking range.** Set PRESSURE just above the OFF zone for soft, unstable notes, or near the top zone for overblown flue pipes and hard-blown reeds. On flue pipes, increasing LIP has a similar effect to reducing PRESSURE. Decreasing LIP brings the pipe closer to changing to its next register.
-- **Adjust the instrument before using BRIGHT.** BORE and KITE change the tone of the instrument directly. Use BRIGHT and BODY for final tonal adjustments.
+- **Use PRESSURE near the limits of the speaking range.** Set PRESSURE just above 25 % for soft, unstable notes, or above 85 % for overblown flue pipes and hard-blown reeds. On flue pipes, increasing LIP has a similar effect to reducing PRESSURE. Decreasing LIP makes the pipe more likely to sound in its next register.
+- **Adjust the instrument before using BRIGHT.** BORE and BITE change the tone of the instrument directly. Use BRIGHT and BODY for final tonal adjustments.
 - **Use SAG and the tremulant to vary the sound of chords.** SAG causes a slight reduction in the level of large chords, and the tremulant modulates all held notes together, as on a real wind chest. Each new note restarts the tremulant's delay and fade-in.
 - **Suggested P1/P2 targets** include PRESSURE for expression, BEND for pitch bends, OVERBLOW for register changes, the tremulant DEPTH, BREATH, and the rank sliders for changing the registration while playing. You can also route a control voltage to the Instrument control to step through the instruments.
 

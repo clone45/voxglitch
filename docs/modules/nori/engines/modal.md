@@ -22,41 +22,64 @@ Modal plays up to 8 notes at once.
 
 ## The screen
 
-At the top of the screen are the following elements:
+The screen has three views. Use the scroll bar at the right edge of the screen to switch between them.
 
-- **The object keys**: Ten buttons select the object. See [OBJECT](#object) below.
-- **The picture**: Shows the object, the mallet's striking position and the bow when it is in use.
-- **The modes**: Each line represents a mode. Its horizontal position indicates its frequency (the scale is in hertz), and its height indicates its amplitude. The pale lines show the modes produced at middle C with the current settings. The dark lines show the modes of the last note played and decrease in height as each mode decays. Observe how these lines change when adjusting HARD, POSITION and DAMP.
+### The object
 
-The controls are arranged in sections below the display. Scroll down to access all of them.
+The first view contains the following elements:
+
+- **The shelf**: Ten small drawings allow you to select the object. See [OBJECT](#object) below.
+- **The picture**: The picture shows the selected object with its mallet and, when in use, its bow. The object moves while the newest note is sounding and appears larger for low notes than for high notes. The picture also reflects the SHAPE, BODY and DAMP settings. Click or drag on the picture to set the striking position (POS).
+- **The modes**: Each pin represents a mode. Its horizontal position indicates its frequency, and its height indicates its amplitude. The pale pins show the modes produced by a full-strength strike for the newest note. The dark pins show the modes that are still sounding. Each pin decreases in height as its mode decays. When BEAT is used, each mode is represented by two pins. The dashed line shows the decay time across the frequency range. DECAY controls the height of the line, and DAMP controls its slope.
+
+The knobs below are SHAPE, BODY, BEAT, RELEASE, POS, HARD, DECAY, DAMP and TONE.
+
+### The mallet and the bow
+
+![The second view of the Modal engine](../images/modal_hands.jpg)
+
+The second view contains the groups MALLET (STRIKE, NOISE, VEL and ROLL) and BOW (BOW, RISE, FOCUS and AIR). Each group has pictures above its knobs:
+
+- **The mallet rack**: The rack displays five mallets in order from softest to hardest. Click a mallet to set HARD to 0, 25, 50, 75 or 100 %. The mallet closest to the current setting is highlighted.
+- **The strike**: The graph shows the force of the strike over time. A harder mallet produces a narrower curve. The pale curve behind it represents the softest strike at the current VEL setting. NOISE adds irregularities to the curve.
+- **The roll**: The picture shows two mallets striking alternately when ROLL is in use.
+- **The bow**: The picture shows the bow, a line that rises over the time set by RISE, and the modes excited by the bow. These modes depend on the FOCUS and AIR settings.
+
+### Pitch, motion and output
+
+![The third view of the Modal engine](../images/modal_room.jpg)
+
+The third view contains the groups PITCH, MOTION, ROOM and OUT. The pictures show the pitch of two consecutive notes according to the BEND and GLIDE settings, the rotating discs of a vibraphone representing tremolo, the room with the modes distributed from left to right, and an output level meter.
 
 ## OBJECT
 
-The object keys select the type of resonating object.
+Select the type of resonating object using the drawings on the shelf. The name of the selected object is displayed in dark text.
 
 | Object | What it is | SHAPE controls |
 |---|---|---|
 | **BAR** | A bar free at both ends, as used in marimbas, xylophones, vibraphones and glockenspiels | The depth of the cut on the underside of the bar, ranging from an uncut bar (glockenspiel) through xylophone tuning to marimba tuning |
-| **TINE** | A bar held at one end, as used in kalimbas, music boxes and toy pianos | (little effect) |
-| **TUBE** | An orchestral chime | (little effect) |
-| **BELL** | A tuned church bell with a minor third | (little effect) |
-| **BOWL** | A singing bowl | (little effect) |
-| **GLASS** | A wine glass | (little effect) |
-| **PAN** | A steel pan note | (little effect) |
-| **PLATE** | A metal plate | The proportions of the plate. Near the middle of the range, the lower modes are arranged to produce a bell sound suitable for chords. Other settings produce a gong sound. |
+| **TINE** | A bar held at one end, as used in kalimbas, music boxes and toy pianos | Has little effect |
+| **TUBE** | An orchestral chime | Has little effect |
+| **BELL** | A tuned church bell with a minor third | Has little effect |
+| **BOWL** | A singing bowl | Has little effect |
+| **GLASS** | A wine glass | Has little effect |
+| **PAN** | A steel pan note | Has little effect |
+| **PLATE** | A metal plate | The proportions of the plate. Near the middle of the range, the lower resonant modes produce a bell sound suitable for playing chords. Other settings produce a gong sound. |
 | **DRUM** | A drum skin | Ranges from an ideal drum skin (a tom) to a kettledrum (timpani) |
 | **STRING** | Pairs of stiff strings, as used in hammered dulcimers and harps | The stiffness of the strings |
 
 ## MALLET
 
+HARD and POS are located in the first view, beside the object. The remaining controls are in the second view.
+
 | Control | What it does |
 |---|---|
 | **STRIKE** | Controls the force of the mallet strike. At zero, the mallet is disabled and only the bow produces sound. |
-| **HARD** | Controls the hardness of the mallet, from soft yarn (less high-frequency content) to brass (all modes are excited). On a real instrument, a harder mallet makes contact with the bar for a shorter time, producing more high-frequency content. Modal simulates this behavior. |
+| **HARD** | Controls the hardness of the mallet, from soft yarn (less high-frequency content) to brass (all modes are excited). On a real instrument, a harder mallet makes contact with the bar for a shorter time, producing more high-frequency content. Modal simulates this behavior. You can also set the hardness by clicking a mallet in the rack. |
 | **NOISE** | Simulates the noise produced by the felt and wood during a strike, including variations between strikes and the impact sound of the object's body. Wooden instruments require some noise to avoid sounding metallic. |
-| **POS** | Controls the striking position, from the center of the object, where some modes are not excited, to the edge, where all modes are excited. |
+| **POS** | Controls the striking position, from the center of the object, where some modes are not excited, to the edge, where all modes are excited. You can also set the position by clicking or dragging on the picture of the object. |
 | **VEL** | Controls how much key velocity affects the strike. Lower velocities produce a quieter sound with less high-frequency content. |
-| **ROLL** | Repeatedly strikes the same resonating object while the key is held, at a rate of 2 to 24 strikes per second, simulating a mallet roll. Zero disables the roll. |
+| **ROLL** | Simulates a mallet roll by repeatedly striking the same resonating object at a rate of 2 to 24 strikes per second while the key is held. A setting of zero disables the roll. |
 
 ## BOW
 
@@ -69,17 +92,19 @@ The bow continuously excites the object for as long as you hold the key. When yo
 | **FOCUS** | Determines which modes the bow excites, ranging from only the lowest mode (like rubbing the rim of a glass with a wet finger) to all modes (a bowed gong). |
 | **AIR** | Controls the irregularity of the bowing. The amplitudes of individual partials vary independently, causing sustained notes to change over time. Above the midpoint, their pitches also fluctuate, and each partial becomes a wider band of noise-like frequencies. |
 
-## RESONATOR
+## The resonator
+
+These controls are in the first view.
 
 | Control | What it does |
 |---|---|
 | **SHAPE** | Controls the frequencies of the object's modes. See the OBJECT table above. |
-| **DECAY** | Controls the decay time of middle C. As on a real instrument, lower notes have longer decay times and higher notes have shorter decay times. |
-| **DAMP** | Simulates the damping properties of different materials. Settings toward the left simulate glass and bronze, where higher modes have long decay times. Settings toward the right simulate wood, where higher modes decay almost immediately. |
-| **TONE** | Adjusts the relative levels of the modes, with less high-frequency content toward the left and more toward the right. |
-| **BEAT** | Splits each mode into a pair of slightly different frequencies, producing beating that moves between the left and right channels. This simulates the beating heard in bells, singing bowls and gamelan instruments. The value specifies the beat rate of the lowest pair. |
-| **BODY** | Simulates the structure supporting or enclosing the object, such as a marimba's resonator tube, a kalimba's box, a dulcimer's sound board or a bell's frame. It adds a short impact sound to each strike. |
-| **RELEASE** | Controls the damping applied when you release a key. At the maximum setting, damping is disabled and notes decay naturally, as on a marimba. Lower settings cause notes to stop when the key is released, as on a vibraphone. |
+| **DECAY** | Controls the decay time of middle C. As on a real instrument, lower notes decay more slowly and higher notes decay more quickly. |
+| **DAMP** | Simulates the damping properties of different materials. Settings toward the left simulate glass and bronze, whose higher modes have long decay times. Settings toward the right simulate wood, whose higher modes decay almost immediately. |
+| **TONE** | Adjusts the relative levels of the modes. Settings toward the left reduce high-frequency content, while settings toward the right increase it. |
+| **BEAT** | Splits each mode into two slightly different frequencies. This produces beating that alternates between the left and right channels, similar to the beating heard in bells, singing bowls and gamelan instruments. The value specifies the beat rate of the lowest-frequency pair. |
+| **BODY** | Simulates the structure that supports or encloses the object. Examples include a marimba's resonator tube, a kalimba's box, a dulcimer's sound board and a bell's frame. It adds a short impact sound to each strike. |
+| **RELEASE** | Controls the amount of damping applied when you release a key. At the maximum setting, damping is disabled and notes decay naturally, as on a marimba. At lower settings, notes stop when you release the key, as on a vibraphone. |
 
 ## PITCH
 
@@ -97,11 +122,13 @@ The bow continuously excites the object for as long as you hold the key. When yo
 | **TREM** | Simulates a vibraphone's motor by periodically varying the amplitude, with a slight phase difference between the left and right channels. |
 | **VIB** | Controls the depth of vibrato, up to a semitone. |
 
-## OUT
+## ROOM and OUT
+
+The LEVEL control is in the OUT group. The other three controls are in the ROOM group.
 
 | Control | What it does |
 |---|---|
-| **WIDTH** | Controls how widely the modes are distributed across the left and right channels. |
+| **WIDTH** | Controls the stereo spread of the modes across the left and right channels. |
 | **SIZE** | Controls the simulated room size, from a studio to a hall. |
 | **ROOM** | Controls the amount of room reverberation. At zero, the output is dry. |
 | **LEVEL** | Controls the output level. |

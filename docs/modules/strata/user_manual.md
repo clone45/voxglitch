@@ -8,7 +8,7 @@ Strata is a synthesizer voice. You design one sound inside the module, and Strat
 
 The sound is not a recording. Strata stores a description of which frequencies are present, how loud each one is, and how it all changes over a few seconds. It rebuilds the sound from that description every time you play a note. The description is saved inside your patch, so a saved patch needs no additional files.
 
-You build the sound from a stack of layers. There are 11 layer types that add sound and 16 that change the sound already there. The display in the middle of the panel shows the result while you work.
+A sound consists of multiple layers. There are 11 layer types that add sound and 16 that modify the existing sound. The display on the panel shows the result while you work.
 
 Strata has eight internal voices, so a note you release keeps fading while you play the next one. It also has a keyboard along the bottom of the panel so you can hear your edits without patching anything.
 
@@ -20,13 +20,13 @@ A new Strata is empty and makes no sound until you add a layer or load a preset.
 
 **To build a sound:**
 
-1. Click **+ Add** at the top of the LAYERS column and choose **Waveform**. Click a key on the keyboard. You will hear a sawtooth tone.
-2. Click the **Waveform** row to select it. Its controls appear in the PROPERTIES column on the right.
+1. Click **+ ADD** at the top of the LAYERS column and choose **Waveform**. Click a key on the keyboard. You will hear a sawtooth tone.
+2. A window containing the new layer's controls opens beside the list. If you close it, click the **Waveform** row to open it again.
 3. Set **Shape** to `1` for a triangle wave or `3` for a square wave.
-4. Click **+ Add** and choose **Tilt / Peak EQ**. Lower its **Tilt** control to reduce the high frequencies.
-5. Click **+ Add** and choose **Transient**. Leave its **Time** control at `0`. The note now begins with a short click.
+4. Click **+ ADD** and choose **Tilt / Peak EQ**. Lower its **Tilt** control to reduce the high frequencies.
+5. Click **+ ADD** and choose **Transient**. Leave its **Time** control at `0`. The note now begins with a short click.
 
-**To play Strata from your rack:** patch a pitch source into **V/OCT**, a gate into **GATE**, and connect **OUT L** and **OUT R** to your audio output. A gate is a voltage that rises to start a note and falls to stop it. MIDI-CV modules and most sequencers provide both signals.
+**To play Strata from your rack:** patch a pitch source into **V/OCT**, a gate signal into **GATE**, and connect **LEFT** and **RIGHT** to your audio output. A gate is a voltage that rises to start a note and falls to stop it. MIDI-CV modules and most sequencers provide both signals.
 
 ***
 
@@ -48,15 +48,15 @@ Short attack sounds, such as the click of a pick or the knock of a mallet, are s
 
 ### The display
 
-The display in the centre of the panel shows the sound you have built.
+The right side of the screen displays the sound you have created. The line above the display shows the length and base pitch.
 
 - Time runs left to right across the length of the sound.
-- Frequency runs bottom to top, from `30 Hz` to `16 kHz`, with gridlines at `100 Hz`, `1 kHz`, and `10 kHz`.
-- Brightness shows level.
-- Colour shows character. Cyan is a steady tone and orange is noise.
-- Two dashed vertical lines mark the loop region.
-- The orange arrow on the left edge marks the design pitch.
-- White marks along the bottom edge show transients.
+- Frequency increases from bottom to top, from `30 Hz` to `16 kHz`, with dotted lines at `100 Hz`, `1 kHz`, and `10 kHz`.
+- Strength indicates the level of each frequency. Frequencies with higher levels are displayed more prominently.
+- Texture indicates the tonal characteristics of the sound. A steady tone appears as a uniform area, while noise appears as scattered individual dots.
+- Two dashed vertical lines, joined by a line at the top, mark the loop region.
+- The arrow on the left edge and the dashed line beside it mark the design pitch.
+- Short marks below the bottom edge show transients.
 
 The display redraws each time you change a control. On a long sound with many layers it can trail your control by a moment. The audio continues without interruption while it redraws.
 
@@ -75,8 +75,10 @@ These controls are along the top of the panel.
 
 - **V/OCT**: pitch, 1 volt per octave. `0 V` plays middle C. Reads one channel. Patching a polyphonic cable here plays only its first channel.
 - **GATE**: starts a note when the voltage rises above `1 V` and releases it when the voltage falls below `0.1 V`. Reads one channel, the same as **V/OCT**.
-- **OUT L** and **OUT R**: audio output. Strata produces a mono signal and sends the same signal to both jacks.
-- **VOL**: output level, `0` to `100%`.
+- **LEFT** and **RIGHT**: audio output. Strata produces a mono signal and sends the same signal to both jacks.
+- **VOLUME**: output level, `0` to `100%`.
+
+The four knobs and the button between the inputs and **VOLUME** set the length, the base pitch, and the loop. See "The document settings" below.
 
 ***
 
@@ -98,7 +100,7 @@ Playing the design pitch reproduces the sound as you designed it. Other pitches 
 
 ## Building a sound
 
-The left column lists the layers in your sound. The centre shows the display. The right column shows the controls for the selected layer.
+The left column of the screen lists the layers in your sound. The display is to the right of the list. When you select a layer, its controls open in a window over the display.
 
 Each layer is either a source or a transform. A source adds sound: a set of partials, a band of noise, a vowel shape. A partial is a single frequency component of a sound. A transform changes the sound that reaches it: an EQ, a blur, a delay.
 
@@ -106,45 +108,57 @@ The list runs top to bottom in the order Strata builds the sound. The first sour
 
 ### The layer list
 
-- Click **+ Add** and choose a layer type. Sources are listed first, then transforms. The new layer is added at the end of the list and selected.
-- Click a row to select it and show its controls.
-- Click the dot at the left of a row to bypass that layer. A bypassed layer stays in the list and makes no sound. Its name dims.
-- Move the mouse over a row to show two buttons at its right: duplicate and delete.
+- Click **+ ADD** and choose a layer type. Sources are listed first, then transforms. The new layer is added at the end of the list and selected. When the list is empty, it shows the text NO LAYERS YET and an arrow that points to **+ ADD**.
+- Click a row to select it and open the window with its controls.
+- Click the square at the left of a row to bypass that layer. A bypassed layer stays in the list and makes no sound. Its square is empty and its name is dimmed.
+- Move the mouse over a row to show two icons on the right: two overlapping squares to duplicate the layer, and a cross to delete it. The copy is placed below the original and selected.
+- A transform has a down arrow at the right of its row. A source displays an abbreviated Blend setting in the same position only when the setting is not `add`: `MULT`, `MAX`, `SUB`, `MIN`, `SCRN`, `GATE`, or `DIFF`.
 - Drag a row up or down to change its position in the list. A line shows where the row will land.
 - Scroll with the wheel or drag the scrollbar at the right edge when the list is longer than the column.
 
 You can select one layer at a time.
 
-### The properties column
+### The parameters window
 
-The **Document** section is always at the top of the column. The controls for the selected layer appear below it, along with a description of that layer.
+![The parameters window of a String layer](./strata_parameters_window.jpg)
+
+The controls for the selected layer are in a window that opens beside its row. The name of the layer is at the top of the window. Click **ABOUT** beside the name to read a description of the layer, and click **BACK** to return to the controls. Use the mouse wheel or drag the scrollbar to access controls that do not fit in the window.
+
+To close the window, do one of the following:
+
+- Click the cross in its upper right corner.
+- Press `Escape` while the mouse is over the module.
+- Click the display beside the window or the empty space below the layers.
+- Click the row of the selected layer again.
+
+To see the controls of a different layer, click its row. You do not need to close the window first.
 
 To change a value, do one of the following:
 
 - Drag the slider. The sound updates while you drag.
-- Click the number box, type a value, and press `Enter`. Press `Escape` to cancel.
+- Click the number, type a value, and press `Enter`. Press `Escape` to cancel.
 - Click the checkbox on controls that are either on or off.
 
 ### Blend
 
-Each source has a **Blend** setting that controls how Strata combines that layer with the layers below it. Click the Blend row to choose one of eight settings.
+Each source has a **Blend** setting that controls how Strata combines that layer with the layers above it. Click the box beside Blend to choose one of eight settings.
 
 | Setting | What Strata does |
 |---|---|
 | `add` | Adds the two together. This is the default. |
 | `multiply` | Keeps sound only where both layers have energy at the same frequency. |
 | `max` | Takes the louder of the two at each point. |
-| `subtract` | Removes this layer from the layers below it. |
+| `subtract` | Removes this layer from the layers above it. |
 | `min` | Keeps sound only where both layers have energy, at the quieter of the two levels. |
 | `screen` | Adds the two together with less build-up in level than `add`. |
-| `gate` | Plays this layer only where the layers below it have energy. The layer you hear is this one. The layers below it control when it sounds. |
+| `gate` | Outputs only the sound from this layer, limited to regions where the layers above it have energy. The layers above it determine when this layer produces sound. |
 | `difference` | Keeps sound where the two layers differ in level. |
 
 A **Transient** layer adds no frequency content, only a short attack sound. Setting a Transient layer to `multiply`, `min`, or `gate` therefore silences the whole sound. Use `add` with Transient layers.
 
 ### Masks
 
-Every layer has a **Mask** section, closed by default. Click the Mask heading to open it, then click the checkbox to turn the mask on.
+Every layer has a **Mask** section at the end of its controls. This section is closed by default. Click the Mask heading to open it, then click the **Use Mask** checkbox to turn the mask on. The heading then reads `MASK: ON`, even when the section is closed.
 
 A mask limits a layer to a range of frequencies and a period of time. On a source, it limits where that layer adds sound. On a transform, it limits where that transform takes effect.
 
@@ -155,36 +169,36 @@ Use a mask to apply a transform to only part of a sound, or to make a layer soun
 
 ### Transpose
 
-Every source has a **Transpose** control that moves that layer up or down in semitones. The box beside it names the interval as you drag, so you can stop at `P5` or `8ve` without counting semitones.
+Every source has a **Transpose** control that adjusts the pitch of the layer up or down in semitones. The text beside the number displays the interval as you drag, allowing you to select intervals such as `P5` or `OCTAVE` without counting semitones.
 
 Strata places the layer's partials at their new frequencies rather than shifting a finished sound, so the interval stays in tune at any distance. To play a sound in fifths, add two **Partials** layers with the same settings and set one to `P5`.
 
 ### The document settings
 
-The **Document** section sets the properties of the whole sound.
+Four knobs and a button along the top of the panel set the properties of the whole sound. To type an exact value, right-click a knob.
 
-- **Length**: how long the sound is, from `0.25` to `8` seconds.
-- **Base Pitch**: the pitch you designed the sound at, from `30` to `2000 Hz`. Strata reproduces the sound exactly at this pitch and transposes it for other pitches.
-- **Loop Start** and **Loop End**: the part of the sound that repeats while you hold a key, measured as a fraction of the length.
-- **Loop Release**: how a note ends. See below.
+- **LENGTH**: the duration of the sound, from `0.25` to `8` seconds.
+- **BASE PITCH**: the pitch at which you designed the sound, from `30` to `2000 Hz`. Strata reproduces the sound exactly at this pitch and transposes it for other pitches.
+- **LOOP START** and **LOOP END**: the part of the sound that repeats while you hold a key, measured as a percentage of the length.
+- **LOOP RELEASE**: controls how a note ends. The button is lit when it is on. See below.
 
 ***
 
 ## How a note ends
 
-The loop region divides the sound into two parts. The part between **Loop Start** and **Loop End** repeats while you hold a key. The part after **Loop End** is the release, which you hear only after you let go. Releasing a key jumps directly to it.
+The loop region divides the sound into two parts. The part between **LOOP START** and **LOOP END** repeats while you hold a key. The part after **LOOP END** is the release, which you hear only after you release the key. Releasing a key skips directly to the release region.
 
-This is why each source has its own **Release** control below its Decay control, rather than one release control for the whole sound. Each layer fades through the release at its own rate. A ringing layer can continue while a breath layer stops immediately. Combine this with a layer's time mask to make a layer sound only during the release.
+Each source therefore has its own **Release** control, the last one above its Mask section, rather than one release control for the whole sound. Each layer fades during the release at its own rate. A ringing layer can continue while a breath layer stops immediately. Combine this with a layer's time mask to make a layer sound only during the release.
 
-The release can last no longer than the audio remaining after the loop, which is `Length × (1 - Loop End)`. A two second sound with Loop End at `0.90` leaves 200 milliseconds, so a four second Release setting on a layer is cut short. To lengthen it, raise **Length** or lower **Loop End**.
+The release can last no longer than the audio remaining after the loop, which is `LENGTH × (100% - LOOP END)`. A two second sound with **LOOP END** at `90%` leaves 200 milliseconds, so a four second Release setting on a layer is cut short. To lengthen it, raise **LENGTH** or lower **LOOP END**.
 
-**Loop Release** in the Document section offers another solution. Leave it off and releasing a key jumps to the part after the loop. Turn it on and Strata continues to repeat the loop region while the sound fades, so the release lasts as long as you set it. Use it when the loop region is near the end of the sound.
+The **LOOP RELEASE** button allows the release to continue beyond the audio remaining after the loop. When it is off, releasing a key skips to the part after the loop. When it is on, Strata continues to repeat the loop region while the sound fades, allowing the full release duration. All layers fade together over the longest Release setting among them. Use it when the loop region is near the end of the sound.
 
 ***
 
 ## Working with layers
 
-**To hear what one layer contributes,** hold a note and click that layer's dot to bypass it, then click it again.
+**To hear what one layer contributes,** hold a note and click that layer's square to bypass it, then click it again.
 
 **Layer order changes the result.** A Blur placed before an EQ produces a different sound than a Blur placed after it. Drag rows to compare.
 
@@ -192,7 +206,7 @@ The release can last no longer than the audio remaining after the loop, which is
 
 **Arpeggio works on tonal material.** Shifting noise blurs it and the steps become indistinct. Use the layer's mask to limit Arpeggio to the tonal part of the sound.
 
-**Set Transient to `Time 0`** unless you want a separate attack sound later in the note. At `0` it sharpens the start of the note. Any other value places the sound later, at `Time × Length` seconds after the note begins.
+**Set Transient to `Time 0`** unless you want a separate attack sound later in the note. At `0`, it adds a sharper attack at the start of the note. Any other value places the sound later, at `Time × LENGTH` seconds after the note begins.
 
 ***
 
@@ -216,7 +230,7 @@ Removes every layer and returns Strata to its empty state. Strata does not ask f
 
 ### Sources
 
-A source adds sound to the layers below it.
+A source adds sound to the layers above it.
 
 | Layer | What it does | Controls |
 |---|---|---|
@@ -259,21 +273,21 @@ A transform changes the sound that reaches it from the layers above.
 
 ## Troubleshooting
 
-**No sound at all.** A new Strata is empty. Add a source layer with **+ Add** or load a preset. If you have layers already, check that their dots are lit. A bypassed layer makes no sound.
+**No sound at all.** A new Strata is empty. Add a source layer with **+ ADD** or load a preset. If you have layers already, check that the squares at the left of their rows are filled. A bypassed layer makes no sound.
 
 **A layer went silent after changing Blend.** A Transient layer set to `multiply`, `min`, or `gate` silences the whole sound, because a Transient layer contains no frequency content. Set it to `add`.
 
-**The release is shorter than the Release control.** The release can last no longer than `Length × (1 - Loop End)`. Raise **Length**, lower **Loop End**, or turn on **Loop Release**.
+**The release is shorter than the Release control.** The release can last no longer than `LENGTH × (100% - LOOP END)`. Raise **LENGTH**, lower **LOOP END**, or turn on **LOOP RELEASE**.
 
-**Strata is out of tune with the rest of the patch.** Check **Base Pitch**. Strata reproduces the sound exactly at that pitch and transposes it for every other pitch.
+**Strata is out of tune with the rest of the patch.** Check **BASE PITCH**. Strata reproduces the sound exactly at that pitch and transposes it for every other pitch.
 
 **A polyphonic cable plays only one note.** Strata reads the first channel of **V/OCT** and **GATE**. Its eight voices are internal, and they let released notes finish fading rather than accepting eight channels of input. Use one Strata per note to play chords.
 
 **Changing V/OCT during a held note does nothing.** Strata reads the pitch when the gate rises. Send a new gate to play the new pitch.
 
-**Editing feels slow.** Strata rebuilds the whole sound after each change. Longer **Length** settings and more layers take longer. The audio is not interrupted, but the display trails your control.
+**Editing feels slow.** Strata rebuilds the whole sound after each change. Longer **LENGTH** settings and more layers increase the processing time. The audio is not interrupted, but the display takes longer to update after a change.
 
-**Undo does not reverse a layer edit.** Rack's undo does not cover changes made inside the layer editor. Your work is saved with the patch, but deleting a layer or using **Clear all layers** cannot be undone.
+**Undo does not reverse a layer edit.** Rack's undo covers the knobs and the **LOOP RELEASE** button on the panel, but not changes made to the layers on the screen. Your work is saved with the patch, but deleting a layer or using **Clear all layers** cannot be undone.
 
 ***
 

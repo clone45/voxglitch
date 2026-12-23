@@ -65,7 +65,7 @@ Samples are loaded into memory as separate left and right float buffers. Mono fi
 ## Tips
 
 - Load a drum break and use a step sequencer to send different SLICE CV values on each beat, rearranging the break into new patterns in classic breakbeat style.
-- Pair with a GAClock or external clock sending triggers at the original tempo of the loop to keep sliced playback rhythmically aligned.
+- Use a GABPMClock or external clock sending triggers at the original tempo of the loop to keep sliced playback in sync.
 - Use a random or sample-and-hold module to generate random SLICE CV values for glitchy, unpredictable rearrangements of a drum loop.
 - Since the module always loops, you can use it without any triggers as a simple continuous sample looper -- just load a sample and it plays.
 - Send triggers at faster divisions than the original loop tempo to create rapid-fire stutter and roll effects on individual slices.

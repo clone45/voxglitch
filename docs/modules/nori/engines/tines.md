@@ -27,111 +27,126 @@ Tines plays up to 8 notes at once. In Legato play mode, playing a note while ano
 
 ## The screen
 
-The screen is divided into sections, each with a heading bar. The sections are arranged from top to bottom as follows:
+The screen has five views. Use the scroll bar at the right edge of the screen to move between them.
 
-- **INSTRUMENT**, containing the model and pickup keys and a picture of the mechanism
-- **HAMMER** and **BAR**, side by side
-- **PICKUP**, **KEYBOARD** and **AMP**, side by side
-- **PHASER**, **CHORUS** and **TREMOLO**, side by side
-- **REVERB** and **OUTPUT**, side by side
+1. **The mechanism**: INSTRUMENT (the model keys), PICKUP (the pickup keys, CLOSE and OFFSET) and HAMMER
+2. **The keyboard**: KEYBOARD and BAR
+3. **The amp**: AMP and SPEAKER
+4. **The pedals**: PHASER, CHORUS and TREMOLO
+5. **The room**: REVERB and OUTPUT
 
-Use the scroll bar at the right edge of the screen to access the lower sections.
+Each view has a picture above its controls. The pictures reflect the current settings and are animated while you play. The hammer and bar animations are slowed down to make their movement visible.
 
-In addition to knobs, the screen has two types of control:
-
-- **Rows of keys.** The three model keys (TINE, REED and PLUCK) and the two pickup keys (COIL and PLATE) allow you to select an option directly. Click a key to select it. The selected key has a thick outline.
-- **Step boxes.** The SPEAKER, MOVES and TYPE boxes display the current setting. Each click selects the next setting. Clicking the box at the last setting returns it to the first setting.
+The model, pickup, speaker, tremolo type and reverb type are selected using groups of keys, with one key for each available setting. Click a key to select the corresponding setting. The selected key is dark. You can also select a speaker or room by clicking its picture.
 
 The **OCTAVE** knob has five fixed positions, each indicated by a tick mark.
 
-When you hover over a control, the title line displays its full name and current value. Some full names differ from the labels on the screen. For example, the HARD knob is shown as HAMMER, the phaser's DEPTH knob as PHASER, and the TYPE box as REVERB TYPE.
+When you hover over a control, the title line displays its full name and current value. Some control names differ from their on-screen labels. For example, the HARD knob is displayed as HAMMER, the phaser's DEPTH knob as PHASER, the MOVES keys as TREMOLO TYPE, and the reverb keys as REVERB TYPE.
 
-Some controls determine how each note is struck. Changes to these controls affect only notes played after the adjustment. These controls are HARD, TOUCH, VEL, KNOCK, BELL and TONEBAR. All other controls also affect notes that are already sounding.
+Some controls determine how each note is struck. Changes to HARD, TOUCH, VEL, KNOCK, BELL and TONEBAR affect only notes played after the adjustment. All other controls also affect notes that are already sounding.
 
-On the routing screen, the engine's controls are grouped under the tabs INSTRUMENT, HAMMER, BAR, PICKUP, AMP, PHASER, CHORUS, TREMOLO, REVERB and OUTPUT. OCTAVE and SCATTER are under the INSTRUMENT tab, although they appear in the KEYBOARD section on the screen. Tines has no trigger functions for P1 and P2.
+On the routing screen, the engine's controls are organized under the tabs INSTRUMENT, HAMMER, BAR, PICKUP, AMP, PHASER, CHORUS, TREMOLO, REVERB and OUTPUT. OCTAVE and SCATTER are under the INSTRUMENT tab, although they appear under KEYBOARD on the main screen. The pickup type is also under the INSTRUMENT tab, although its keys appear under PICKUP. Tines has no trigger functions for P1 and P2.
 
 ## INSTRUMENT
 
-The INSTRUMENT section contains the model keys, the pickup keys and a picture of the mechanism.
+The first view contains the model keys, the pickup keys and an illustration of the mechanism.
 
 | Control | What it does |
 |---|---|
 | **TINE / REED / PLUCK** | Selects the model. The title line displays the full name (**Tine**, **Reed** or **Plucked reed**). See the table below. |
-| **COIL / PLATE** | Selects the pickup type. The title line displays **Coil (magnetic)** or **Plate (electrostatic)**. **COIL** responds to the speed of the bar's movement, producing a bright tone with prominent high overtones (the bell-like sound controlled by BELL). **PLATE** responds to the bar's position and produces a more hollow, darker tone. On low notes, PLATE increases the level of the harmonics relative to the fundamental (the note's main pitch). |
+| **COIL / PLATE** | Selects the pickup type. The title line displays **Coil (magnetic)** or **Plate (electrostatic)**. **COIL** responds to the speed of the bar's movement and produces a bright tone with prominent high overtones (the bell-like sound controlled by BELL). **PLATE** responds to the bar's position and produces a more hollow, darker tone. On low notes, PLATE increases the level of the harmonics relative to the fundamental (the note's main pitch). |
 
 Each model has its own overtone pitches, overtone levels, hammer characteristics and decay times.
 
 | Model | What it is |
 |---|---|
-| **TINE** | A thin tine joined to a tonebar and struck by a hammer. The overtones are strong and decay relatively slowly, producing a clear bell-like attack. Notes sustain longer than in the other models. At DECAY's centre setting, a low bass note takes about 26 seconds to fade away, a note near middle C takes about 10 seconds, and the highest notes take about 1.5 seconds. |
-| **REED** | A flat steel reed struck by a hammer. The reed has a small tuning weight at its tip, which raises the pitches of its overtones. Its overtones are weaker and decay faster than those of the tine, and its hammer is softer. After a hard strike, the note's level initially decreases more quickly than in the TINE model. At DECAY's centre setting, notes take about 10 seconds to fade away in the bass, about 5.5 seconds near middle C and about 1.2 seconds at the highest pitches. |
-| **PLUCK** | A reed that is bent by a sticky pad and then released rather than struck. The overtones are much weaker, and the attack is gentler because the bar is initially stationary. The hammer thump set by KNOCK is half as strong as in the other models. At DECAY's centre setting, notes take about 6.5 seconds to fade away in the bass, about 3.5 seconds near middle C and about 1 second at the highest pitches. |
+| **TINE** | A thin tine attached to a tonebar and struck by a hammer. The overtones are strong and decay relatively slowly, producing a clear bell-like attack. Notes sustain longer than in the other models. At DECAY's centre setting, a low bass note takes about 26 seconds to decay, a note near middle C takes about 10 seconds, and the highest notes take about 1.5 seconds. |
+| **REED** | A flat steel reed struck by a hammer. The reed has a small tuning weight at its tip, which raises the pitches of its overtones. The overtones are weaker and decay faster than those of the TINE model. The hammer is also softer. After a hard strike, the note's level initially decreases faster than in the TINE model. At DECAY's centre setting, notes take about 10 seconds to decay in the bass, about 5.5 seconds near middle C and about 1.2 seconds at the highest pitches. |
+| **PLUCK** | A reed that is bent by a sticky pad and then released instead of being struck. The overtones are much weaker, and the attack is gentler because the bar is initially stationary. The hammer thump controlled by KNOCK is half as strong as in the other models. At DECAY's centre setting, notes take about 6.5 seconds to decay in the bass, about 3.5 seconds near middle C and about 1 second at the highest pitches. |
 
 ### The picture
 
-The picture to the right of the keys displays the mechanism, the pickup's response and the resulting waveform. It updates when you change the model, the pickup, HARD, TOUCH, CLOSE or OFFSET.
+The picture in the first view shows the mechanism, the pickup's response and the resulting waveform, arranged from left to right.
 
-- **The mechanism** (on the left): The bar is clamped to a post at its left end. A dotted horizontal line indicates the centre of the pickup. The bar's resting position is above this line by the distance set by OFFSET. Two faint lines around the bar indicate its range of movement. The TINE model shows the tonebar above the tine and a small tuning spring. The REED model shows the tuning weight as a dot at the reed's tip. The TINE and REED models show a hammer below the bar. Higher HARD settings reduce the displayed size of the hammer head. The head is displayed as a solid disc when HARD is above its centre setting and as a ring when it is below. The PLUCK model shows a pad on an arm above the bar instead of a hammer. A coil pickup is shown as a pole piece and coil to the right of the bar's tip. A plate pickup is shown as a shaded slot that the bar's tip enters.
-- **The pickup's curve** (in the middle): The curve shows the strength of the pickup's response at each position of the bar. The curve is oriented sideways and uses the same vertical scale as the mechanism. Each vertical position on the curve therefore corresponds to the same vertical position of the bar. The portion of the curve corresponding to the bar's range of movement is darker and thicker. A short vertical bar to its left indicates this range, and a small tick marks the bar's resting position. If this portion of the curve is nearly straight, the tone has little harmonic distortion. If it includes the bend or peak of the curve, additional harmonics are produced. The coil's response curve has a rounded peak and long sloping sides. The plate's response curve has a flat middle section, sloping sides and rounded corners.
-- **The waveform** (on the right): The display shows two cycles of the pickup's output for the indicated range of movement. The waveform represents only the pickup's effect on the bar's main vibration. It does not include the overtones, the amp or the effects.
+- **The mechanism**: A hand presses a key, causing a hammer with a felt head to strike the bar. The bar vibrates in front of the pickup. The TINE model shows a tine with its tonebar and tuning spring. The REED model shows a reed with its tuning weight. The PLUCK model shows a reed with a sticky pad attached to an arm that is lifted by the key. The coil pickup is represented by a pole piece inside a coil. The plate pickup is represented by a block behind the tip of the bar. OFFSET changes the position of the pickup relative to the bar. Higher HARD settings make the hammer's felt appear smaller and darker. The pale wedge at the bar indicates the amount of movement at full velocity, as set by TOUCH. The darker wedge inside it indicates the amount of movement for a soft strike, as set by VEL. The lines extending from the point of impact become longer as KNOCK is increased.
+- **The pickup's curve**: The curve shows the strength of the pickup's response at each position of the bar. The curve is displayed sideways so that each vertical position on the curve corresponds to the same vertical position at the bar. The section of the curve corresponding to the bar's range of movement is darker. A dot indicates the bar's movement along this section. If this section is nearly straight, the tone contains little harmonic distortion. If it includes the bend or peak of the curve, the pickup produces additional harmonics. The coil's curve has a rounded peak and long sloping sides. The plate's curve has a flat middle section, sloping sides and rounded corners. Increasing CLOSE narrows the curve relative to the bar's range of movement.
+- **The waveform**: The display shows two cycles of the pickup's output for the indicated bar movement. The waveform shows only the pickup's effect on the bar's fundamental vibration. It does not include the overtones, the amp or the effects.
 
-When no note is playing, the picture shows the range of movement produced by a strike at full velocity with the current TOUCH setting. While notes are playing, it shows the range of movement of the most recently played note. This range decreases as the note decays. CLOSE also changes the scale of the picture. Increasing CLOSE makes the pickup's curve narrower relative to the bar's range of movement and moves the displayed coil pickup closer to the bar's tip.
+When no note is playing, the picture shows the movement produced by a strike at full velocity. While notes are playing, it shows the movement of the most recently played note. The amount of movement decreases as the note decays.
 
 ## HAMMER
 
+These controls are in the first view.
+
 | Control | What it does |
 |---|---|
-| **HARD** | Sets the hardness of the hammer tip, from soft felt to hard. The title line displays the setting as HAMMER, from −100 % to +100 %. At 0 %, the hammer uses the selected model's default hardness. A harder tip increases the level of the bar's overtones, producing a more pronounced bell-like attack and a metallic impact sound on bass notes. A softer tip produces a less bright attack. With the PLUCK model, HARD determines how abruptly the pad releases the bar. Harder settings produce more overtones. |
-| **TOUCH** | Sets the strength of the hammer strike at full velocity. A harder strike produces a louder, brighter note and increases the amplitude of the bar's movement across the pickup, resulting in more distortion. The picture shows the resulting range of movement. |
-| **VEL** | Sets how much velocity reduces the strength of the strike. At higher settings, playing softly produces quieter, less bright notes, and playing harder produces louder notes with more distortion. At zero, every note is struck with the same force, regardless of velocity. |
-| **KNOCK** | Sets the level of the hammer's impact sound. This consists of a short, low-frequency thump when the hammer strikes and a short burst of noise that introduces slight variations between strikes. At zero, neither the thump nor the noise is produced. |
+| **HARD** | Sets the hardness of the hammer tip, from soft felt to hard. The title line displays this setting as HAMMER, from −100 % to +100 %. At 0 %, the hammer uses the default hardness of the selected model. A harder tip increases the level of the bar's overtones, producing a more pronounced bell-like attack and a metallic impact sound on bass notes. A softer tip produces a less bright attack. In the PLUCK model, HARD controls how quickly the pad releases the bar. Harder settings produce more overtones. |
+| **TOUCH** | Sets the force of the hammer strike at full velocity. Increasing the force makes the note louder and brighter. It also increases the amplitude of the bar's movement across the pickup, which increases distortion. The picture shows the resulting range of movement. |
+| **VEL** | Controls how much lower velocities reduce the force of the hammer strike. At higher settings, low velocities produce quieter, less bright notes, while high velocities produce louder notes with more distortion. At zero, the hammer strikes every note with the same force, regardless of velocity. |
+| **KNOCK** | Sets the level of the hammer's impact sound. The sound consists of a brief, low-frequency thump when the hammer strikes and a short burst of noise that adds slight variation between strikes. At zero, both components are disabled. |
 
 ## BAR
 
+![The keyboard view of the Tines engine](../images/tines_keyboard.jpg)
+
+These controls are located in the second view. The graph above them shows the overtones at the start of a note, the decay of the note, the beating produced by the tonebar, and the effect of the damper. A bead moves along the graph while the note sounds. The graph is not to scale.
+
 | Control | What it does |
 |---|---|
-| **BELL** | Sets the level of the bar's high overtones, which produce the bell-like sound at the start of each note. The title line shows the level change in decibels, with 0 dB at the centre position and +12 dB at the maximum setting. At the minimum setting, the title line shows **Off** and the overtones are removed. |
-| **RING** | Sets the decay time of the overtones, from a quarter to four times the model's default overtone decay time. The title line shows the multiplier, from x0.25 to x4.00. Higher overtones always decay faster than lower ones. The overtone duration is limited to twice the duration of the note itself, so very high RING settings have less effect when DECAY is low. |
-| **TONEBAR** | Sets the level of a second resonance at a frequency very close to the note's pitch. This resonance produces slow beating, extends the second stage of the note's decay, and remains faintly audible after the damper stops the note. At zero, the second resonance is disabled. TONEBAR works with all three models. |
+| **BELL** | Sets the level of the bar's high overtones, which produce the bell-like sound at the start of each note. The title line shows the level change in decibels, with 0 dB at the centre position and +12 dB at the maximum setting. At the minimum setting, the overtones are disabled and the title line shows **Off**. |
+| **RING** | Sets the decay time of the overtones, from a quarter to four times the model's default overtone decay time. The title line shows the multiplier, from x0.25 to x4.00. Higher overtones always decay faster than lower overtones. The overtone duration cannot exceed twice the duration of the note itself. As a result, very high RING settings have less effect when DECAY is low. |
+| **TONEBAR** | Sets the level of a second resonance at a frequency very close to the note's pitch. This resonance produces slow beating, lengthens the second stage of the note's decay, and remains faintly audible after the damper stops the note. At zero, the second resonance is disabled. TONEBAR works with all three models. |
 | **DECAY** | Sets the decay time of a held note, from a quarter to four times the model's default decay time. The title line shows the multiplier, from x0.25 to x4.00. The model descriptions in the INSTRUMENT section specify the decay times at the centre setting. |
-| **RELEASE** | Sets how quickly the damper stops the bar after you release the key, from 30 milliseconds to 3 seconds. The release time is longer for bass notes, as on a real instrument with larger bars. The damper reduces the overtones more quickly than the note itself. The tonebar resonance is damped least, allowing it to remain faintly audible as described under TONEBAR. |
+| **RELEASE** | Sets how quickly the damper stops the bar after you release the key, from 30 milliseconds to 3 seconds. The release time is longer for bass notes, as on a real instrument with larger bars. The damper reduces the level of the overtones more quickly than the level of the note itself. The damper has the least effect on the tonebar resonance, which remains faintly audible as described under TONEBAR. |
 
 ## PICKUP
 
+These controls are located in the first view, beside the COIL and PLATE keys.
+
 | Control | What it does |
 |---|---|
-| **CLOSE** | Sets the distance between the pickup and the bar. When the pickup is far from the bar, each strike uses only a small portion of the pickup's response, producing a tone with few harmonics at every velocity. When the pickup is close to the bar, soft strikes can still produce a tone with few harmonics, but hard strikes produce a rougher tone with more harmonics (bark). CLOSE changes the tone rather than the level because the engine compensates for changes in level. |
-| **OFFSET** | Sets the resting position of the bar relative to the centre of the pickup. The title line shows the distance in pickup widths. The range depends on the pickup type. Like CLOSE, OFFSET changes the tone rather than the level. See below. |
+| **CLOSE** | Sets the distance between the pickup and the bar. When the pickup is far from the bar, each strike uses a small portion of the pickup's response, producing a tone with few harmonics at all velocities. When the pickup is close to the bar, soft strikes can still produce a tone with few harmonics, while hard strikes produce a rougher tone with more harmonics (bark). CLOSE changes the tone rather than the level because the engine compensates for level changes. |
+| **OFFSET** | Sets the resting position of the bar relative to the centre of the pickup. The title line displays the distance in pickup widths. The range depends on the pickup type. Like CLOSE, OFFSET changes the tone rather than the level. See below. |
 
-**OFFSET with a coil pickup** ranges from 0 to 2.40 widths. At 0, the bar is centred on the pickup. The note has very little fundamental and sounds hollow, with an apparent pitch one octave higher. The default of 30 % (0.24 widths) positions the bar slightly off-centre, producing a typical tine electric piano tone. Increasing OFFSET reduces the octave effect and increases the level of the fundamental. At the maximum setting, the bar is far from the centre, producing a tone dominated by the fundamental.
+**OFFSET with a coil pickup** ranges from 0 to 2.40 widths. At 0, the bar is centred on the pickup. The note has a weak fundamental and sounds hollow, with an apparent pitch one octave higher. At the default setting of 30 % (0.24 widths), the bar is slightly off-centre, producing a typical tine electric piano tone. Increasing OFFSET reduces the octave effect and increases the level of the fundamental. At the maximum setting, the bar is far from the centre, and the fundamental dominates the tone.
 
-**OFFSET with a plate pickup** ranges from 0.25 to 1.50 widths. At low settings, the bar rests within the flat portion of the plate's response curve. At the default of 30 %, the bar rests just beyond the edge of the flat portion. Soft notes have few harmonics. Harder strikes flatten one side of the waveform, producing a hollow, reedy tone. Hard strikes flatten both sides of the waveform, producing bark. At 60 %, the bar rests in the middle of the sloping portion of the response curve. At the maximum setting, it rests at the far edge of the slope.
+**OFFSET with a plate pickup** ranges from 0.25 to 1.50 widths. At low settings, the bar rests within the flat portion of the plate's response curve. At the default setting of 30 %, the bar rests just beyond the edge of the flat portion. Soft strikes produce notes with few harmonics. Harder strikes flatten one side of the waveform, producing a hollow, reedy tone. Hard strikes flatten both sides of the waveform, producing bark. At 60 %, the bar rests in the middle of the sloping portion of the response curve. At the maximum setting, the bar rests at the far edge of the slope.
 
 ## KEYBOARD
 
+The second view displays three octaves of bars above a keyboard. Held keys appear dark, and the bars of sounding notes oscillate. Notes outside the three displayed octaves are represented by bars with the same note name. OCTAVE changes the length of the bars, and SCATTER introduces variations in their lengths.
+
 | Control | What it does |
 |---|---|
-| **OCTAVE** | Transposes every note by up to two octaves in either direction. The knob has five positions, and the title line shows the setting, from −2 to +2. |
-| **SCATTER** | Introduces small variations between keys in tuning (up to 7 cents, or hundredths of a semitone), level, decay time, resting position relative to the pickup, overtone tuning and overtone level. This simulates the variations between keys found in older instruments. The variations are fixed for each key and remain consistent each time the key is played. At zero, the keys are almost identical. |
+| **OCTAVE** | Transposes every note by up to two octaves in either direction. The knob has five positions. The title line displays the current setting, from −2 to +2. |
+| **SCATTER** | Introduces small variations between keys in tuning (up to 7 cents, or hundredths of a semitone), level, decay time, resting position relative to the pickup, overtone tuning and overtone level. This simulates the differences between individual keys in older instruments. The variations are fixed for each key and do not change between successive notes played on that key. At zero, the keys are almost identical. |
 
-## AMP
+## AMP and SPEAKER
+
+![The amp view of the Tines engine](../images/tines_amp.jpg)
+
+The amp view shows the valves, tone curve and connection to the selected speaker. The valves glow in response to the signal and glow more brightly as DRIVE is increased. BASS and TREBLE adjust the shape of the tone curve.
 
 | Control | What it does |
 |---|---|
 | **BASS** | Boosts or cuts the low frequencies by up to 12 dB. The centre position is 0 dB. |
 | **TREBLE** | Boosts or cuts the high frequencies by up to 15 dB. The centre position is 0 dB. |
-| **DRIVE** | Increases the amp's gain by up to 32 dB and passes the signal through a soft clipper. Low settings produce mild saturation, medium settings produce more pronounced distortion, and high settings produce clipping. The lowest frequencies bypass the clipper to preserve the low-frequency content of bass notes and chord roots. High frequencies are gradually attenuated as DRIVE increases. The engine reduces the level to compensate for the additional gain. At zero, the title line shows **Clean** and the amp adds no distortion. |
-| **SPEAKER** (box shows **DIRECT**, **CABINET**, **COMBO** or **SMALL**) | Selects the speaker response applied to the amp output. Click the box to select the next speaker. **DIRECT** applies no speaker response and preserves the full frequency range. **CABINET** (Large cabinet) has a strong bass response with a slight boost around 120 Hz, a small reduction in the middle frequencies and a treble roll-off above about 5 kHz. **COMBO** (Open combo) has less deep bass, reduced low-middle frequencies, a pronounced peak around 2.6 kHz and a treble roll-off above about 4.6 kHz. **SMALL** (Small speakers) removes the deep bass, has a peak around 1 kHz and a treble roll-off above about 3.6 kHz, producing a sound with limited bass and prominent middle frequencies. |
+| **DRIVE** | Increases the amp's gain by up to 32 dB and passes the signal through a soft clipper. Low settings produce mild saturation, medium settings produce more pronounced distortion, and high settings produce clipping. The lowest frequencies bypass the clipper to preserve the low-frequency content of bass notes and chord roots. High frequencies are gradually attenuated as DRIVE increases. The engine reduces the level to compensate for the additional gain. When DRIVE is set to zero, the title line shows **Clean** and the amp adds no distortion. |
+| **SPEAKER** (**DIRECT**, **CABINET**, **COMBO** or **SMALL**) | Selects the speaker response applied to the amp output. Click a key or the picture of a speaker to select it. **DIRECT** applies no speaker response and preserves the full frequency range. **CABINET** (Large cabinet) has a strong bass response with a slight boost around 120 Hz, a small reduction in the middle frequencies and a treble roll-off above about 5 kHz. **COMBO** (Open combo) has less deep bass, reduced low-middle frequencies, a pronounced peak around 2.6 kHz and a treble roll-off above about 4.6 kHz. **SMALL** (Small speakers) removes the deep bass, has a peak around 1 kHz and a treble roll-off above about 3.6 kHz, producing a sound with limited bass and prominent middle frequencies. |
 
 ## PHASER
 
-A **phaser** mixes the original signal with a copy processed through a set of filters whose frequencies vary periodically. This produces notches in the frequency spectrum that gradually shift in frequency.
+![The pedal view of the Tines engine](../images/tines_pedals.jpg)
+
+The phaser, chorus and tremolo are displayed as three pedals. Each pedal has a window that displays its effect. The lamp and the window are animated in time with the sound. When DEPTH is at zero, the window is pale and the lamp is off.
+
+A **phaser** mixes the original signal with a copy processed through a set of filters whose frequencies vary periodically. This creates notches in the frequency spectrum that gradually change position.
 
 | Control | What it does |
 |---|---|
 | **DEPTH** | Sets the amount of the phaser effect. At the maximum setting, the dry and swept signals are mixed in equal amounts, producing the deepest notches. At zero, the phaser is off. |
 | **RATE** | Sets the sweep rate, from 0.05 Hz (one sweep every 20 seconds) to 8 Hz. |
-| **COLOUR** | Sets the phaser's feedback. Higher settings produce more pronounced sweeps and a tone that more closely resembles vowel sounds. |
+| **COLOUR** | Sets the phaser's feedback. Higher settings make the sweeps more pronounced and the tone more similar to vowel sounds. |
 
 ## CHORUS
 
@@ -144,27 +159,31 @@ The **chorus** mixes the original signal with slightly delayed copies whose dela
 
 ## TREMOLO
 
-A **tremolo** varies the volume of the signal in a regular cycle. Tines can also use tremolo to vary the relative levels of the left and right outputs.
+A **tremolo** varies the volume of a signal in a regular cycle. On Tines, tremolo can also vary the relative levels of the left and right outputs.
 
 | Control | What it does |
 |---|---|
-| **DEPTH** | Sets the depth of the tremolo. At the maximum setting, the level falls to zero at the lowest point of each cycle (with LEVEL), or one output falls to zero while the other is at full level (with PAN and CHOP). At zero, the tremolo is off. The average level remains constant as you adjust DEPTH. |
+| **DEPTH** | Sets the depth of the tremolo. At maximum depth, the volume falls to zero at the lowest point of each cycle in LEVEL mode. In PAN and CHOP modes, one output falls to zero while the other is at full level. At zero depth, the tremolo is off. The average level remains constant as you adjust DEPTH. |
 | **RATE** | Sets the tremolo rate, from 0.5 Hz to 12 Hz. |
-| **MOVES** (box shows **LEVEL**, **PAN** or **CHOP**) | Selects how the tremolo affects the outputs. Click the box to select the next setting. **LEVEL** increases and decreases the volume of both outputs together. **PAN** varies the relative levels of the left and right outputs smoothly. **CHOP** (Chopped pan) also varies the relative levels of the two outputs, but the transitions are more abrupt. |
+| **MOVES** (**LEVEL**, **PAN** or **CHOP**) | Selects how the tremolo affects the outputs. **LEVEL** varies the volume of both outputs together. **PAN** smoothly varies the relative levels of the left and right outputs. **CHOP** (Chopped pan) varies the relative levels in the same way, but with more abrupt transitions. |
 
 ## REVERB
+
+![The room view of the Tines engine](../images/tines_room.jpg)
+
+The display shows a spring tank, a room and a hall, each above its corresponding key. Increasing AMOUNT darkens the rings in the selected picture. Increasing DECAY increases the number of rings.
 
 | Control | What it does |
 |---|---|
 | **AMOUNT** | Sets the amount of reverb. Increasing AMOUNT slightly reduces the level of the dry signal. At zero, no reverb is applied. |
-| **DECAY** | Sets the reverb decay time. With ROOM, the range is from 300 milliseconds to 2.4 seconds. With HALL, the range is from 1 second to 8 seconds. With SPRING, the title line shows a percentage. |
-| **TYPE** (box shows **SPRING**, **ROOM** or **HALL**) | Selects the type of reverb. Click the box to select the next type. **SPRING** simulates the spring reverb tank built into many amps. **ROOM** simulates a small space, and **HALL** simulates a large space. |
+| **DECAY** | Sets the reverb decay time. With ROOM, the range is from 300 milliseconds to 2.4 seconds. With HALL, the range is from 1 second to 8 seconds. With SPRING, the title line displays a percentage. |
+| **SPRING**, **ROOM**, **HALL** | Selects the type of reverb. Click a key or the picture above it. **SPRING** simulates the spring reverb tank built into many amplifiers. **ROOM** simulates a small space, and **HALL** simulates a large space. |
 
 ## OUTPUT
 
 | Control | What it does |
 |---|---|
-| **LEVEL** | Sets the output level. Peaks above about 4.5 V are softly clipped to avoid harsh clipping when playing loud chords. |
+| **LEVEL** | Sets the output level. The adjacent meter displays the output level. Peaks above about 4.5 V are softly clipped to prevent harsh clipping when playing loud chords. |
 
 ## Tips
 
